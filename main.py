@@ -37,11 +37,13 @@ Usage:
                               # (see `status`); --allow-stale-membership warns and continues
     python main.py backtest --signal COLUMN --freq D|W|M|<n>D [--start YYYY-MM-DD] [--end YYYY-MM-DD]
                             [--universe index|active] [--quantile 0.2] [--capital 500000]
-                            [--lower-is-better] [--out PATH]
+                            [--lower-is-better] [--out PATH] [--allow-stale-membership]
                               # After-tax backtest of one harness signal (e.g. BASE_MOM_12_1, TECH_SCORE,
                               # SIG_*) vs the equal-weight universe and vs the same run with tax=False;
                               # markdown report to PATH or stdout. Read-only, no network. Exits 1 when
-                              # index_membership differs from the change list (see `status`)
+                              # index_membership differs from the change list (see `status`);
+                              # --allow-stale-membership warns and continues. A BASE_* signal skips the
+                              # TA-Lib feature frame; stderr gets one `runtime:` line
 """
 import math
 import sys
@@ -591,6 +593,9 @@ def cmd_backtest(argv: list[str] | None = None):
                         help="hold the lowest signal values instead of the highest")
     parser.add_argument("--out", default=None, metavar="PATH",
                         help="write the markdown report to PATH instead of stdout")
+    parser.add_argument("--allow-stale-membership", action="store_true",
+                        help="warn instead of exiting when index_membership differs from "
+                             "the change list")
     args = parser.parse_args(argv or [])
 
     from investbot.backtest.runner import render_report, run_backtest
@@ -605,17 +610,21 @@ def cmd_backtest(argv: list[str] | None = None):
         parser.error(str(e))
     logging.getLogger("investbot.scoring").setLevel(logging.WARNING)
     session = SessionLocal()
+    timings: dict[str, float] = {}
     try:
         run = run_backtest(
             session, signal=args.signal, freq=args.freq, start=start, end=end,
             universe=args.universe,
             quantile=DEFAULT_QUANTILE if args.quantile is None else args.quantile,
-            initial_capital=args.capital, higher_is_better=not args.lower_is_better)
+            initial_capital=args.capital, higher_is_better=not args.lower_is_better,
+            allow_stale_membership=args.allow_stale_membership, timings=timings)
     except ValueError as e:
         print(f"backtest: {e}", file=sys.stderr)
         sys.exit(1)
     finally:
         session.close()
+    print(f"runtime: inputs {timings['inputs_s']:.1f}s, features {timings['features_s']:.1f}s, "
+          f"simulate {timings['simulate_s']:.1f}s", file=sys.stderr)
     report = render_report(run)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:

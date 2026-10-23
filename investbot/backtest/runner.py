@@ -7,9 +7,10 @@ Wires ``inputs.load_backtest_inputs`` (wide frames from the DB), ``strategies`` 
 panel -> target weights), ``simulator.simulate`` and ``summary`` (KPIs, go/no-go). It is a
 tool and presumes no decision horizon: ``signal`` and ``freq`` are required.
 
-The signal panel is built **one asset at a time** (``evaluation.panel.asset_features`` on
-that asset's bars up to ``end``, only the requested column kept), so no more than the wide
-daily frames and one asset's feature frame are in memory (8 GB RAM). The features are
+The signal panel is built **one asset at a time** (``signal_features`` on that asset's bars
+up to ``end``: ``compute_baselines`` alone for a ``BASE_*`` signal, otherwise
+``evaluation.panel.asset_features`` with only the requested column kept), so no more than the
+wide daily frames and one asset's feature frame are in memory (8 GB RAM). The features are
 truncation-invariant, so a value at *t* is what was knowable at *t*'s close; together with
 the adapter's timing contract (a row dated *t* executes at the next open) a run with
 ``end=s`` agrees with the full run on every daily row up to *s*.
@@ -22,6 +23,7 @@ from __future__ import annotations
 import functools
 import math
 import sys
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from datetime import date
@@ -83,12 +85,18 @@ class BacktestRun:
 # ──────────────────────────────────────────────────────────
 
 @functools.lru_cache(maxsize=1)
-def valid_signals() -> tuple[str, ...]:
-    """Columns ``run_backtest`` accepts: ``TECH_SCORE``, family scores, ``SIG_*``, ``BASE_*``."""
+def _baseline_names() -> tuple[str, ...]:
+    """Keys of ``compute_baselines`` (the ``BASE_*`` columns), from a 3-bar frame."""
     idx = pd.bdate_range("2020-01-01", periods=3)
     tiny = pd.DataFrame({"open": 1.0, "high": 1.0, "low": 1.0, "close": 1.0, "volume": 1.0},
                         index=idx)
-    base = tuple(compute_baselines(tiny))
+    return tuple(compute_baselines(tiny))
+
+
+@functools.lru_cache(maxsize=1)
+def valid_signals() -> tuple[str, ...]:
+    """Columns ``run_backtest`` accepts: ``TECH_SCORE``, family scores, ``SIG_*``, ``BASE_*``."""
+    base = _baseline_names()
     sig = tuple(SIGNAL_PREFIX + s.name for s in SIGNALS)
     return (*SCORE_COLUMNS, *sig, *base)
 
@@ -99,6 +107,18 @@ def _check_signal(signal: str) -> None:
         raise ValueError(f"unknown signal {signal!r}; valid columns: {', '.join(valid)}")
 
 
+def signal_features(bars: pd.DataFrame, signal: str) -> pd.DataFrame:
+    """One-column frame of ``signal`` indexed like ``bars`` (pure; warmup NaNs kept).
+
+    A ``BASE_*`` signal needs only ``compute_baselines``; the ~285-column TA-Lib/confluence
+    frame (``asset_features``) is built only for the other signals. The values are the same
+    either way: ``asset_features`` takes its ``BASE_*`` columns from ``compute_baselines``.
+    """
+    if signal in _baseline_names():
+        return pd.DataFrame({signal: compute_baselines(bars)[signal]}, index=bars.index)
+    return asset_features(bars)[[signal]]
+
+
 def _signal_series(session: Session, inp: BacktestInputs, signal: str,
                    end: date | None) -> pd.DataFrame:
     """Sessions x asset_id panel of ``signal``, built one asset at a time from its own bars."""
@@ -107,11 +127,8 @@ def _signal_series(session: Session, inp: BacktestInputs, signal: str,
         bars = loader.load_daily_history(session, ticker, end)
         if len(bars) < MIN_BARS:
             continue                                   # too short to score: NaN, never eligible
-        feats = asset_features(bars)
+        frames[ticker] = signal_features(bars, signal)
         del bars
-        if signal in feats.columns:
-            frames[ticker] = feats[[signal]]
-        del feats
     if not frames:
         raise ValueError(f"signal {signal!r} is not available for any asset in the universe")
     stacked = pd.concat(frames, names=["ticker", "date"]).swaplevel().sort_index()
@@ -185,21 +202,29 @@ def run_backtest(
     min_names: int = MIN_NAMES,
     index_code: str = "NIFTY50",
     notice: Callable[[str], None] = _notice,
+    allow_stale_membership: bool = False,
+    timings: dict[str, float] | None = None,
 ) -> BacktestRun:
     """Run ``signal`` at ``freq`` through the after-tax simulator (see the module docstring).
 
     ``universe="index"`` runs the stale-membership pre-flight (exits 1 when
-    ``index_membership`` differs from the change list, as ``main.py evaluate``) and uses
+    ``index_membership`` differs from the change list, as ``main.py evaluate``; with
+    ``allow_stale_membership`` it prints the same WARNING and continues) and uses
     point-in-time members; ``"active"`` uses today's active stocks (survivorship bias).
     ``start`` is clamped (and ``notice`` told) when the first execution session would
     precede ``FIRST_EQUITY_REGIME_DATE``. ``min_names``: fewer eligible names on a
     rebalance session means cash (``strategies``). Raises ValueError for an unknown
     signal (listing the valid columns), an empty window or an unknown universe.
+    ``timings``, if given, accumulates ``inputs_s`` (pre-flight, loading and clamping),
+    ``features_s`` (the signal panel) and ``simulate_s`` (weights and the three simulations).
     """
+    t_inputs = time.perf_counter()
     _check_signal(signal)
     if universe == "index":
         from investbot.data.membership_check import require_membership_sync
-        if require_membership_sync(session, index_code, what="backtest") is None:
+        if require_membership_sync(
+                session, index_code, allow_stale=allow_stale_membership,
+                what="backtest") is None:
             raise ValueError(f"index_membership has no {index_code} rows; run "
                              "`python main.py setup` first")
 
@@ -221,7 +246,9 @@ def run_backtest(
     if len(rebalance_sessions(sessions, freq)) == 0:
         raise ValueError(f"no complete {freq!r} period in the window: nothing to rebalance")
 
+    t_features = time.perf_counter()
     panel = _signal_series(session, inp, signal, end)
+    t_simulate = time.perf_counter()
     weights = top_quantile_weights(panel, inp.membership, freq=freq, quantile=quantile,
                                    min_names=min_names, higher_is_better=higher_is_better)
     bench_w = equal_weight_universe(inp.membership, inp.close, freq=freq, min_names=min_names)
@@ -235,6 +262,11 @@ def run_backtest(
         BENCHMARK: _simulate(BENCHMARK, bench_w, inp.open_, inp.close, inp.dividends, tax=True,
                              **sim),
     }
+    if timings is not None:
+        for key, t0, t1 in (("inputs_s", t_inputs, t_features),
+                            ("features_s", t_features, t_simulate),
+                            ("simulate_s", t_simulate, time.perf_counter())):
+            timings[key] = timings.get(key, 0.0) + t1 - t0
     table = summary.compare(results, benchmark=BENCHMARK)
     params = {
         "signal": signal, "freq": freq, "universe": universe, "index_code": index_code,

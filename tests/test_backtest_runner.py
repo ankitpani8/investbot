@@ -303,3 +303,109 @@ def test_cli_help_exits_zero():
 def test_cli_requires_signal_and_freq():
     r = subprocess.run([sys.executable, "main.py", "backtest"], capture_output=True, text=True)
     assert r.returncode == 2 and "--signal" in r.stderr
+
+
+# --- signal_features (task 640) ---------------------------------------------------------------
+
+from investbot.backtest.runner import signal_features   # noqa: E402
+from investbot.evaluation.panel import asset_features   # noqa: E402
+from investbot.scoring.technical.scorer import MIN_BARS   # noqa: E402
+
+BASE_SIGNALS = [s for s in valid_signals() if s.startswith("BASE_")]
+
+
+@pytest.fixture(scope="module")
+def long_bars():
+    return _bars(pd.bdate_range("2019-01-01", periods=MIN_BARS + 300), 3, 0.0003)
+
+
+@pytest.fixture(scope="module")
+def long_features(long_bars):
+    return asset_features(long_bars)
+
+
+def test_base_signals_exist():
+    assert len(BASE_SIGNALS) > 0
+
+
+@pytest.mark.parametrize("signal", BASE_SIGNALS)
+def test_base_signal_features_bit_identical(long_bars, long_features, signal):
+    got = signal_features(long_bars, signal)
+    want = long_features[[signal]]
+    assert got.isna().any().any()                       # warmup NaNs are kept
+    pd.testing.assert_frame_equal(got, want, check_exact=True)
+    assert got.index.equals(long_bars.index)
+
+
+def test_base_signal_skips_compute_daily_frame(long_bars, monkeypatch):
+    from investbot.evaluation import panel
+
+    def boom(*a, **k):
+        raise AssertionError("compute_daily_frame must not run for a BASE_* signal")
+
+    monkeypatch.setattr(panel, "compute_daily_frame", boom)
+    out = signal_features(long_bars, BASE_SIGNALS[0])
+    assert list(out.columns) == [BASE_SIGNALS[0]]
+
+
+@pytest.mark.parametrize("signal", ["TECH_SCORE", next(s for s in valid_signals()
+                                                       if s.startswith("SIG_"))])
+def test_non_base_signal_goes_through_asset_features(long_bars, monkeypatch, signal):
+    calls = []
+    real = runner.asset_features
+
+    def spy(bars, *a, **k):
+        calls.append(1)
+        return real(bars, *a, **k)
+
+    monkeypatch.setattr(runner, "asset_features", spy)
+    out = signal_features(long_bars, signal)
+    assert calls == [1]
+    assert list(out.columns) == [signal]
+    pd.testing.assert_frame_equal(out, real(long_bars)[[signal]], check_exact=True)
+
+
+@pytest.mark.parametrize("signal", BASE_SIGNALS)
+def test_signal_features_truncation_invariant(long_bars, signal):
+    t = len(long_bars) - 120
+    full = signal_features(long_bars, signal)
+    cut = signal_features(long_bars.iloc[:t + 1], signal)
+    pd.testing.assert_frame_equal(full.iloc[:t + 1], cut, check_exact=True)
+
+
+def test_run_backtest_matches_pre_task_path(db, full, monkeypatch):
+    """BASE_* via the fast path gives the same BacktestRun as the old asset_features path."""
+    s, _ = db
+    monkeypatch.setattr(runner, "signal_features",
+                        lambda bars, signal: asset_features(bars)[[signal]])
+    old = run_backtest(s, freq="M", start=None, end=None, **KW)
+    new = full["M"]
+    for label in ("strategy", "strategy_tax_naive", "benchmark"):
+        pd.testing.assert_frame_equal(getattr(new, label).daily, getattr(old, label).daily,
+                                      check_exact=True)
+    pd.testing.assert_frame_equal(new.weights, old.weights, check_exact=True)
+
+
+def test_run_backtest_timings_accumulate(db):
+    s, _ = db
+    t = {"inputs_s": 1.0}
+    run_backtest(s, freq="M", start=None, end=None, timings=t, **KW)
+    assert t["inputs_s"] > 1.0 and t["features_s"] > 0 and t["simulate_s"] > 0
+
+
+def test_allow_stale_membership_warns_and_runs(db, monkeypatch, capsys):
+    s, _ = db
+    monkeypatch.undo()                              # the real pre-flight on the synthetic stints
+    run = run_backtest(s, freq="M", start=None, end=None, allow_stale_membership=True, **KW)
+    assert isinstance(run, BacktestRun)
+    out = capsys.readouterr().out
+    assert "WARNING" in out and "Continuing on stale membership" in out
+    with pytest.raises(SystemExit) as e:
+        run_backtest(s, freq="M", start=None, end=None, allow_stale_membership=False, **KW)
+    assert e.value.code == 1
+
+
+def test_cli_help_lists_allow_stale_membership():
+    r = subprocess.run([sys.executable, "main.py", "backtest", "--help"],
+                       capture_output=True, text=True)
+    assert "--allow-stale-membership" in r.stdout
