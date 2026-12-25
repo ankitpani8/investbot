@@ -90,7 +90,8 @@ and the master plan. The research runs on the panel in `~/investbot_data/nse`, n
    Never edit an existing PREREG file above its last line.
 3. **The judge is fixed:** `investbot/slow/portfolio.py` (after slippage, charges and tax) against an index fund. Don't loosen
    it to make something pass. A model replaces the simple rule only by beating it there.
-4. **Allowed research now:** the fall-reducing overlay, the smallest workable capital, a point-in-time fundamentals source. No third model on
+4. **Allowed research now:** the smallest workable capital, a point-in-time fundamentals source. The fall-reducing rules were tested once
+   (`docs/research/risk_rules_2026-12.md`, none passes): don't retest them on the same history. No third model on
    the same price features: two have failed. A new model needs new information first.
    Settings live in `config/sleeve.yaml` (registered values in `investbot/slow/settings.py`). Agents never edit the yaml:
    only Ankit changes what the paper book runs on.
@@ -98,7 +99,7 @@ and the master plan. The research runs on the panel in `~/investbot_data/nse`, n
    PID execution, any tuning of TECH_SCORE. Also blocked tasks 080, 090, 100-technical-batch-scoring, 370 and 380.
 6. **Fundamentals must be point-in-time**: a filing counts only from its publication date, or period end + 45 days (quarterly) /
    + 60 days (annual), SEBI LODR Reg. 33. Balance-sheet and cash-flow rules follow Ankit's notes. Don't invent them.
-7. **Dynora** (repo `dynora`) is the consumer. Change `investbot/slow/contract.py` only together with
+7. **Dynora** (the family finance app, in its own repo) is the consumer. Change `investbot/slow/contract.py` only together with
    `docs/DYNORA_CONTRACT.md`, and never put household amounts anywhere in this repo.
 
 ## Non-negotiable engineering rules

@@ -61,10 +61,9 @@ A failed audit logs nothing. A month missed is not made up later; the book holds
 
 ## Next, in this order
 1. Paper log every month (the only thing with a deadline; first one 1 to 10 January 2027).
-2. A fall-reducing overlay, pre-registered: the 60% drawdown is the sleeve's worst feature.
-3. Point-in-time quality and value for all companies: new information, where more models on the same prices have stopped helping.
-4. The smallest amount of money the sleeve works with.
-5. Gold and debt tilts for Dynora, only if a pre-registered test passes.
+2. Point-in-time quality and value for all companies: new information, where more models on the same prices have stopped helping.
+3. The smallest amount of money the sleeve works with.
+4. Gold and debt tilts for Dynora, only if a pre-registered test passes.
 
 ## Parked
 Intraday scoring, regime labels, multi-timeframe work, news sentiment, Black-Litterman and PID execution. The code stays
