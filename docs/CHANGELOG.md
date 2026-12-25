@@ -77,4 +77,5 @@
 - 2026-12-25 `docs/BENCHMARK.md`: where the books stand against the known momentum factor (no reliable extra), and four rungs up to a breakthrough.
 - 2026-12-26 Gold beside the stock books (`PREREG_mix.md`, `slow mix`): 9 of 9 mixes pass; the best one is mostly gold and joins the paper report as a watched line. Placebo: 2.7% of wrongly timed spells in cash did as well as the 10-month rule by Sharpe, 11.7% by worst fall.
 - 2026-12-26 Monthly Claude review: `slow review`, `tools/paper/review_prompt.md`, `docs/paper/reviews`. No tools, checked limits, numbers checked against the facts.
+- 2026-12-26 Fixed: `scikit-learn` was missing from requirements.txt (the model needs it).
 - 2026-12-26 Fixed: the first data build stopped when the market-history site answered with a web page; the clerk took a crash for "nothing due".

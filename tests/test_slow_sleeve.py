@@ -313,3 +313,7 @@ def test_capacity_is_set_by_the_thinner_names_and_today():
                       "tv_126": [1.0] * 4 + [1e8, 2e8, 3e8, 9e9]})
     assert paper.capacity(m, ["A", "B", "C"]) == pytest.approx(portfolio.N_NAMES * 0.1 * 1.5e8)
     assert paper.capacity(m, []) == 0.0
+
+
+def test_the_model_can_be_created_from_what_requirements_txt_installs():
+    ml.lgb.LGBMRegressor(**ml.PARAMS)  # raises without scikit-learn, which lightgbm doesn't install
