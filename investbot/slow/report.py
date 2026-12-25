@@ -59,7 +59,7 @@ def render(result: dict, purchasable: list[dict], stress: pd.DataFrame, lag: dic
 
 
 def paper(*, date: str, last: str, failures: list[str], log: list[dict], results: pd.DataFrame, orders: pd.DataFrame,
-          hold: list[str], relevance: pd.DataFrame) -> str:
+          hold: list[str], relevance: pd.DataFrame, capacity: float = 0.0) -> str:
     """The monthly paper report (docs/paper/REPORT.md)."""
     x = log[-1] if log else None
     parts = ["# Paper report", f"Written {date}, prices to {last}. Paper only: no order is placed anywhere. Not investment advice.",
@@ -72,7 +72,8 @@ def paper(*, date: str, last: str, failures: list[str], log: list[dict], results
         f"## Results since the {log[0]['month_end']} month-end ({len(log)} decision{'s' * (len(log) != 1)})",
         _table(results), "Whole shares, dated charges, slippage by liquidity, tax paid each April. The index has no dividends or fund fee. "
         "A few months say nothing about skill.",
-        f"## Champion's portfolio after the {x['month_end']} decision", ", ".join(hold), "### Orders", _table(orders) if len(orders) else
+        f"## Champion's portfolio after the {x['month_end']} decision", ", ".join(hold),
+        f"Room: about Rs {capacity / 1e7:,.0f} crore in total can follow this list before its own orders move the prices.", "### Orders", _table(orders) if len(orders) else
         "None filled yet: they fill at the first open after the decision was logged.",
         "## What the model leans on now", ", ".join(f"{k} {100 * v:.0f}%" for k, v in x["model_leans_on"].items()),
         "## Which features have ranked next-month returns lately", _table(relevance),

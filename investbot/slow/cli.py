@@ -199,7 +199,8 @@ def cmd_paper(_args) -> None:
     table = pd.DataFrame({"feature": r.index, "last 36 months": r["recent"].map("{:+.3f}".format), "before": r["before"].map("{:+.3f}".format),
                           "t (36 months)": r["t_recent"].map("{:+.1f}".format)})
     text = report.paper(date=_now().astimezone(paper.IST).date().isoformat(), last=f"{sessions[-1]:%Y-%m-%d}", failures=_checks(store, months, log), log=log,
-                        results=pd.DataFrame(rows), orders=orders, hold=hold, relevance=table)
+                        results=pd.DataFrame(rows), orders=orders, hold=hold, relevance=table,
+                        capacity=paper.capacity(months, hold) if hold else 0.0)
     out = store.decisions.with_name("REPORT.md")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text)
@@ -224,8 +225,9 @@ def cmd_dynora(args) -> None:
     iima = store.iima()
     total = (iima["MF"] + iima["RF"]).loc["2005-01":]
     risk_free = 100 * ((1 + iima["RF"].tail(12) / 100).prod() - 1)
+    held = paper.target_names(log)[0] if log else []
     row = contract.build(
-        status=status, as_of=date.today(), holdings=paper.target_names(log)[0] if log else [],
+        status=status, as_of=date.today(), holdings=held, capacity=paper.capacity(store.months(), held) if held else 0.0,
         paper_months=max(len(log) - 1, 0), names=portfolio.N_NAMES,
         equity=contract.equity_assumption(risk_free, MARKET_PREMIUM, total.std() * 12**0.5),
         evidence={"report": "docs/research/slow_factors_2026-12.md", "backtest_from": study.START})

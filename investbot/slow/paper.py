@@ -142,6 +142,14 @@ def target_names(log: list[dict], strategy: str = CHAMPION) -> tuple[list[str], 
     return name(held), name([r for r in held if r not in before]), name([r for r in before if r not in held])
 
 
+def capacity(months: pd.DataFrame, held: list[str], share: float = 0.10) -> float:
+    """Rupees that can follow the book: above this, filling a position in one session takes more than ``share`` of a
+    normal day's trading in a quarter of the names. Everyone who follows the sleeve buys the same names the same morning.
+    """
+    now = months[(months["m"] == months["m"].max()) & months["symbol"].isin(held)]
+    return float(portfolio.N_NAMES * share * now["tv_126"].quantile(0.25)) if len(now) else 0.0
+
+
 def feature_relevance(months: pd.DataFrame, window: int = 36) -> pd.DataFrame:
     """Mean monthly rank IC of each feature with the next month's return on LIQ: last ``window`` months and before."""
     d = ml.add_label(months)

@@ -28,6 +28,12 @@ earn much less afterwards. Without the companies behind the 20 best trades the s
 makes 14.8% a year after tax, against 13.6% for the index. A 60% fall happened in
 2008 and can happen again. Plan with the index's return, never with the backtest's.
 
+**Twelve risk rules, tested once (`risk_rules_2026-12.md`): none passes.** The nearest is cash while the market is below its
+10-month average, on the momentum rule: 22.0% a year after tax against 21.3%, worst fall -36% against -73%, but not
+distinguishable from luck (q 0.58). The trend signal is logged with each decision, so new months can settle it.
+
+**It is not a mass product.** The 30 names can absorb about Rs 150 crore in all. Scale review: `docs/SCALE.md` in the Dynora repo.
+
 ## Stages and gates
 1. **Research** (done for the first sleeve).
 2. **Paper**, from the 2026-12-31 month-end: one logged decision a month, committed to git before its outcome is known.

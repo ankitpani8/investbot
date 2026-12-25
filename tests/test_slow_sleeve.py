@@ -306,3 +306,10 @@ def test_external_check_correlates_with_itself():
     zero = pd.DataFrame({"WML": 0.0, "MF": 0.0, "RF": 0.0}, index=[f"{m:%Y-%m}" for m in ENDS[-30:]])
     first = study.external_check(months, zero, "2015-01-01")
     assert list(first["series"]) == ["wml", "market"] and (first["months"] == 29).all() and (first["IIMA"] == 0).all()
+
+
+def test_capacity_is_set_by_the_thinner_names_and_today():
+    m = pd.DataFrame({"m": pd.to_datetime(["2020-01-31"] * 4 + ["2020-02-28"] * 4), "symbol": list("ABCD") * 2,
+                      "tv_126": [1.0] * 4 + [1e8, 2e8, 3e8, 9e9]})
+    assert paper.capacity(m, ["A", "B", "C"]) == pytest.approx(portfolio.N_NAMES * 0.1 * 1.5e8)
+    assert paper.capacity(m, []) == 0.0

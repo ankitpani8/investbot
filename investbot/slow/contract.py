@@ -24,7 +24,7 @@ def equity_assumption(risk_free: float, premium: float, vol: float) -> dict:
 
 def build(
     *, status: str, as_of: date, holdings: list[str], equity: dict, evidence: dict, views: dict | None = None,
-    paper_months: int = 0, names: int = 30,
+    paper_months: int = 0, names: int = 30, capacity: float = 0.0,
 ) -> dict:
     if status not in STATUSES:
         raise ValueError(f"status must be one of {STATUSES}")
@@ -40,6 +40,7 @@ def build(
             "sleeve": {
                 "name": f"Steady momentum, {names} NSE companies", "benchmark": "NIFTY 500",
                 "max_share_of_equity": MAX_SHARE_OF_EQUITY, "paper_months": paper_months, "holdings": holdings,
+                "capacity_crore": round(capacity / 1e7),
             },
             "evidence": evidence,
         },

@@ -72,3 +72,4 @@
 - 2026-12-25 Risk rules (`PREREG_risk_rules.md`): 0 of 12 pass; a settings grid shows the result does not hang on one number. Each paper decision now also logs the market trend.
 - 2026-12-25 NSE download tested live (243 sessions of 2026). Fixed: closed days answered with a copy of the last session were counted as sessions; a second build failed because DuckDB's own scratch file had the same name as ours.
 - 2026-12-25 Family Kosh is now Dynora: `slow kosh` is `slow dynora`, `docs/DYNORA_CONTRACT.md`.
+- 2026-12-25 Scale review for a million users (Dynora `docs/SCALE.md`). InvestBot runs once for everyone; its limit is money, not servers: the Dynora row and the paper report now state the sleeve's capacity.

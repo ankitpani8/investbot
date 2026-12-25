@@ -21,7 +21,7 @@ step "2/6 Python packages (in .venv, not in Ubuntu's Python)"
 step "3/6 Tests (about 4 minutes)"
 .venv/bin/python -m pytest -q 2>&1 | tail -3; [ "${PIPESTATUS[0]}" = 0 ] || die "tests failed"
 
-step "4/6 Data: all NSE companies (first time: about 3 GB, 15 to 25 minutes)"
+step "4/6 Data: all NSE companies (first time: about 3 GB, 30 to 45 minutes)"
 .venv/bin/python main.py universe || die "the data build failed; run this script again, it resumes"
 
 step "5/6 Paper decision rehearsal (logs nothing)"

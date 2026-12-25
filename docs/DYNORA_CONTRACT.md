@@ -8,6 +8,7 @@
 | `status` | `research`, `paper` or `live`. Dynora acts only on `live`, at most 45 days old, for users who opted in |
 | `views` | percentage-point tilts per bucket, at most ±10. Always 0 unless live |
 | `payload.sleeve.holdings` | company symbols, no weights in rupees |
+| `payload.sleeve.capacity_crore` | rupees (crore) that can follow the list in total before its own orders move prices; 0 while nothing is held |
 | `payload.sleeve.max_share_of_equity` | 25: the rest of equity stays in an index fund |
 | `payload.assumptions.equity` | return and volatility of the **index**, percent a year |
 
