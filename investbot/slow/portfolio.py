@@ -19,18 +19,21 @@ from investbot.trading import tax_rules
 from investbot.trading.lot_tracker import Lot, Realisation, sell_fifo
 from investbot.trading.tax_ledger import CarryForward, compute_fiscal_year_tax
 from investbot.trading.transaction_costs import estimate_costs
+from investbot.slow.settings import S
 
-N_NAMES, KEEP_RANK, CAPITAL = 30, 60, 500_000.0
-BROKERAGE_CAP, BROKERAGE_RATE, DP_CHARGE, GST = 20.0, 0.001, 20.0, 0.18
-SLIPPAGE = ((50e7, 0.0010), (5e7, 0.0025), (1e7, 0.0050), (0.0, 0.0100))  # daily value in 2026 rupees, one way
-INFLATION, BASE_YEAR = 0.06, 2026
-MIN_ORDER = 1_000.0
-DELIST_HAIRCUT, DELIST_BELOW_HIGH = 0.5, 0.5
+_P, _C = S["portfolio"], S["costs"]
+N_NAMES, KEEP_RANK, CAPITAL = _P["names"], _P["keep_rank"], float(_P["capital"])
+BROKERAGE_CAP, BROKERAGE_RATE, DP_CHARGE, GST = _C["brokerage_cap"], _C["brokerage_rate"], _C["dp_charge"], _C["gst"]
+SLIPPAGE = tuple((float(floor), rate) for floor, rate in _C["slippage"])  # daily value in 2026 rupees, one way
+# DEFLATOR restates the liquidity floors over history (registered at 6%); it is not the inflation used for real returns
+DEFLATOR, BASE_YEAR = 0.06, 2026
+MIN_ORDER = float(_P["min_order"])
+DELIST_HAIRCUT, DELIST_BELOW_HIGH = _C["delisting_haircut"], 0.5
 
 
 def real_value(tv, when) -> np.ndarray | float:
     """Traded value restated in 2026 rupees."""
-    return tv * (1 + INFLATION) ** (BASE_YEAR - pd.DatetimeIndex(np.atleast_1d(when)).year.to_numpy())
+    return tv * (1 + DEFLATOR) ** (BASE_YEAR - pd.DatetimeIndex(np.atleast_1d(when)).year.to_numpy())
 
 
 def slippage(tv_real: float) -> float:
@@ -119,6 +122,11 @@ def simulate(
     slip_multiple: float = 1.0,
     respect_circuits: bool = False,
     whole_shares: bool = False,
+    exposure: dict | None = None,
+    no_buy: set | None = None,
+    weights: dict | None = None,
+    fill_slots: bool = False,
+    cash_rate: dict | None = None,
 ) -> Run:
     """Run one strategy. ``ranks[m]``: column indices of the eligible companies, best first.
 
@@ -126,6 +134,11 @@ def simulate(
     ``whole_shares``: buy whole shares and pass over a company whose share costs more than its slot. Only
     meaningful for recent months, where adjusted prices are still what a share costs.
     ``respect_circuits``: no buy in a session locked at the upper circuit, no sale in one locked at the lower.
+
+    Optional rules (PREREG_risk_rules.md), all off by default, keyed by month-end: ``exposure``: share of ``n_names``
+    to hold (the lowest-ranked go first; a new buy gets at most 1/``n_names`` of the book); ``no_buy``: months
+    without new buys; ``weights``: per-company shares of the new money; ``fill_slots``: split the cash over all free
+    slots, so unfilled ones stay cash; ``cash_rate``: after-tax interest earned on cash in the month that ends there.
     """
     slip = market.slip * slip_multiple
     can_sell = np.isfinite(market.fill) & ~(respect_circuits & (market.locked < 0))
@@ -159,6 +172,8 @@ def simulate(
         return out.estimated_tax_liability
 
     for t in range(t0, t1 + 1):
+        if cash_rate is not None and t > t0 and cash > 0:
+            cash *= 1 + cash_rate.get(market.ends[t], 0.0)
         for r in lots:
             if np.isfinite(market.close[t, r]):
                 last_px[r] = market.close[t, r]
@@ -188,15 +203,30 @@ def simulate(
                     break
                 if can_sell[t, r]:
                     sell(r, market.fill[t, r] * (1 - slip[t, r]), day)
-        if order is not None:
-            free = max(n_names - len(lots), 0)
+        target = n_names if exposure is None else int(round(exposure.get(market.ends[t], 1.0) * n_names))
+        if order is not None and len(lots) > target:
+            place = {r: i for i, r in enumerate(order)}
+            for r in sorted(lots, key=lambda r: -place.get(r, 10**9)):
+                if len(lots) <= target:
+                    break
+                if can_sell[t, r]:
+                    sell(r, market.fill[t, r] * (1 - slip[t, r]), day)
+        if order is not None and not (no_buy and market.ends[t] in no_buy):
+            free = max(target - len(lots), 0)
             new = [r for r in order.tolist() if r not in lots and can_buy[t, r]]
             if whole_shares and free:
                 new = [r for r in new if market.fill[t, r] * (1 + slip[t, r]) * 1.002 <= cash / free]
             new = new[:free]
             if new and cash / len(new) >= MIN_ORDER:
-                each = cash / len(new)
+                slot = cash / (free if fill_slots else len(new))
+                if exposure is not None:
+                    slot = min(slot, nav[market.ends[t]] / n_names)
+                split = None
+                if weights is not None:
+                    w = weights[market.ends[t]][new]
+                    split = dict(zip(new, cash * w / w.sum()))
                 for r in new:
+                    each = slot if split is None else split[r]
                     cost = _order_cost("BUY", each / 1.002, day)  # sized so value + charges fit the budget
                     value = each - cost.total
                     price = market.fill[t, r] * (1 + slip[t, r])

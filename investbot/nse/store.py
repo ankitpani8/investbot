@@ -9,7 +9,7 @@ import duckdb
 import pandas as pd
 
 from investbot.nse import panel, raw, sources
-from investbot.slow import features
+from investbot.slow import features, settings
 
 # In git on purpose: the commit date proves each paper decision was made before its outcome was known.
 DECISIONS = Path(__file__).resolve().parents[2] / "docs" / "paper" / "decisions.jsonl"
@@ -89,9 +89,21 @@ class Store:
             out += [features.company_months(g, sessions, ends) for _, g in d.groupby("root", sort=False)]
         months = pd.concat(out, ignore_index=True)
         months.to_parquet(self.months_file)
+        self._made_with().write_text(settings.fingerprint(settings.S, ("signals",)))
         return months
 
+    def _made_with(self) -> Path:
+        return self.months_file.with_suffix(".settings")
+
     def months(self) -> pd.DataFrame:
+        """The monthly table, rebuilt first when the signal settings are not the ones it was made with."""
+        stamp, now = self._made_with(), settings.fingerprint(settings.S, ("signals",))
+        made = stamp.read_text() if stamp.exists() else settings.fingerprint(settings.DEFAULTS, ("signals",))
+        if made != now and self.months_file.exists():
+            if os.environ.get("INVESTBOT_AGENT") and self.folder == sources.DATA_DIR:
+                raise ValueError("agents may not rebuild the shared monthly table for other signal settings")
+            print("Signal settings changed: rebuilding the monthly table (a few minutes)")
+            return self.build_months()
         return pd.read_parquet(self.months_file)
 
     def index_level(self, name: str) -> pd.Series:
@@ -125,3 +137,25 @@ class Store:
             r = total.get(f"{b:%Y-%m}", n500[b] / n500[a] - 1)
             level.append(level[-1] * (1 + r))
         return pd.Series(level, ends)
+
+    def market_daily(self, weights: pd.DataFrame) -> pd.Series:
+        """Daily return of the market series; ``weights`` from ``overlays.month_weights`` (root, m2, w)."""
+        con = self._connect()
+        con.register("w", weights.assign(ym=weights["m2"].dt.strftime("%Y-%m"))[["root", "ym", "w"]])
+        d = con.execute(f"""
+            with r as (select root, d, c / lag(c) over (partition by root order by d) - 1 as ret from '{self.panel}')
+            select r.d, sum(w.w * greatest(least(r.ret, 0.5), -0.5)) / sum(w.w) as ret
+            from r join w on r.root = w.root and strftime(r.d, '%Y-%m') = w.ym
+            where r.ret is not null group by r.d order by r.d""").df()
+        return d.set_index("d")["ret"].astype(float)
+
+    def alternative_signals(self) -> pd.DataFrame:
+        """Month-end momentum over other windows and 126-day volatility, for the sensitivity table (root, month)."""
+        return self._connect().execute(f"""
+            with r as (select root, d, c, c / lag(c) over (partition by root order by d) - 1 as ret from '{self.panel}'),
+            f as (select root, d, lag(c, 21) over w / lag(c, 126) over w - 1 as mom_6_1,
+                         lag(c, 21) over w / lag(c, 189) over w - 1 as mom_9_1, c / lag(c, 252) over w - 1 as mom_12_0,
+                         stddev_samp(ret) over (partition by root order by d rows between 125 preceding and current row) as vol_126
+                  from r window w as (partition by root order by d))
+            select root, strftime(d, '%Y-%m') as ym, mom_6_1, mom_9_1, mom_12_0, vol_126 from f
+            qualify row_number() over (partition by root, strftime(d, '%Y-%m') order by d desc) = 1""").df()

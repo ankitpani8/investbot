@@ -1,7 +1,7 @@
 """
-What InvestBot hands to Kosh: one row of its ``signals`` table. See docs/KOSH_CONTRACT.md.
+What InvestBot hands to Dynora: one row of its ``signals`` table. See docs/DYNORA_CONTRACT.md.
 
-Kosh owns the household plan (emergency money, goals, how much equity). InvestBot owns two things only:
+Dynora owns the household plan (emergency money, goals, how much equity). InvestBot owns two things only:
 what sits *inside* the equity bucket, and long-run return and risk assumptions for it. It never sends rupees.
 """
 
@@ -24,7 +24,7 @@ def equity_assumption(risk_free: float, premium: float, vol: float) -> dict:
 
 def build(
     *, status: str, as_of: date, holdings: list[str], equity: dict, evidence: dict, views: dict | None = None,
-    paper_months: int = 0,
+    paper_months: int = 0, names: int = 30,
 ) -> dict:
     if status not in STATUSES:
         raise ValueError(f"status must be one of {STATUSES}")
@@ -38,7 +38,7 @@ def build(
         "payload": {
             "version": VERSION, "assumptions": {"equity": equity},
             "sleeve": {
-                "name": "Steady momentum, 30 NSE companies", "benchmark": "NIFTY 500",
+                "name": f"Steady momentum, {names} NSE companies", "benchmark": "NIFTY 500",
                 "max_share_of_equity": MAX_SHARE_OF_EQUITY, "paper_months": paper_months, "holdings": holdings,
             },
             "evidence": evidence,
@@ -47,7 +47,7 @@ def build(
 
 
 def to_sql(row: dict) -> str:
-    """An insert for the Supabase SQL editor (literals quoted; needs Kosh migration 0002)."""
+    """An insert for the Supabase SQL editor (literals quoted; needs Dynora migration 0002)."""
     q = lambda s: "'" + s.replace("'", "''") + "'"  # noqa: E731
     return (
         "insert into public.signals (source, as_of, status, views, payload) values ("

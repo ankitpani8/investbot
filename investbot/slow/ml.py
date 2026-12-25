@@ -13,14 +13,18 @@ import numpy as np
 import pandas as pd
 
 from investbot.slow.features import ML
+from investbot.slow.settings import S
+
+_M = S["model"]
 
 PARAMS = dict(
-    objective="regression", n_estimators=300, learning_rate=0.03, num_leaves=15, min_child_samples=200,
-    subsample=0.7, subsample_freq=1, colsample_bytree=0.5, random_state=20261225, n_jobs=2, verbose=-1,
+    objective="regression", n_estimators=_M["trees"], learning_rate=_M["learning_rate"], num_leaves=_M["leaves"],
+    min_child_samples=_M["min_rows_per_leaf"], subsample=_M["row_sample"], subsample_freq=1,
+    colsample_bytree=_M["feature_sample"], random_state=20261225, n_jobs=2, verbose=-1,
 )
 FIRST_YEAR, MIN_NAMES = 2008, 50
 # Version 2 (docs/research/PREREG_ml_v2.md): a longer label and averaged scores, so that it trades less.
-V2 = dict(horizon=6, smooth=3)
+V2 = dict(horizon=_M["horizon_months"], smooth=_M["smooth_months"])
 
 
 def add_label(months: pd.DataFrame, horizon: int = 1) -> pd.DataFrame:

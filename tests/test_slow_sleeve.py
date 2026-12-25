@@ -1,4 +1,4 @@
-"""Slow-factor sleeve: features without lookahead, the taxed simulator, ranks, ML purge, paper log, Kosh row."""
+"""Slow-factor sleeve: features without lookahead, the taxed simulator, ranks, ML purge, paper log, Dynora row."""
 
 from datetime import date, datetime, timezone
 
@@ -231,6 +231,7 @@ def fake_rankings(months, m):
 def test_paper_log_is_append_only_and_refuses_hindsight(tmp_path, monkeypatch):
     monkeypatch.delenv("INVESTBOT_AGENT", raising=False)
     monkeypatch.setattr(paper, "rankings", fake_rankings)
+    monkeypatch.setattr(paper, "market_trend", lambda months, m: True)
     with pytest.raises(ValueError, match="hindsight"):
         paper.make_decision(None, ENDS[-1], ist(2020, 1, 20, 8))
     rec = paper.make_decision(None, ENDS[-1], ist(2020, 1, 1, 8))

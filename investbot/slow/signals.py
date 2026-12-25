@@ -7,10 +7,12 @@ import pandas as pd
 
 from investbot.slow.features import MIN_HISTORY
 from investbot.slow.portfolio import real_value
+from investbot.slow.settings import S
 
-FLOORS = {"ALL": 50e5, "LIQ": 5e7}  # median daily traded value, 2026 rupees
+FLOORS = {"ALL": S["universe"]["floor_all"], "LIQ": S["universe"]["floor_liq"]}  # median daily traded value, 2026 rupees
 SIGNALS = ("MOM", "MOMVOL", "HI52", "LOWVOL", "COMBO")
-MIN_PRICE, MIN_TRADED = 5.0, 0.8
+MIN_PRICE, MIN_TRADED = S["universe"]["min_price"], S["universe"]["min_days_traded"]
+W = S["signals"]["combo_momvol_weight"]
 
 
 def in_universe(months: pd.DataFrame, floor: float) -> pd.Series:
@@ -25,7 +27,7 @@ def add_signals(u: pd.DataFrame) -> pd.DataFrame:
     """Signals for rows already restricted to the universe (COMBO ranks within it)."""
     u = u.assign(MOM=u["mom_12_1"], MOMVOL=u["mom_12_1"] / u["vol_252"], HI52=u["hi52"], LOWVOL=-u["vol_252"])
     by = u.groupby("m")
-    return u.assign(COMBO=(by["MOMVOL"].rank(pct=True) + by["LOWVOL"].rank(pct=True)) / 2)
+    return u.assign(COMBO=W * by["MOMVOL"].rank(pct=True) + (1 - W) * by["LOWVOL"].rank(pct=True))
 
 
 def rank_lists(u: pd.DataFrame, signal: str, roots: np.ndarray) -> dict[pd.Timestamp, np.ndarray]:

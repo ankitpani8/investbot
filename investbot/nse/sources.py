@@ -85,6 +85,12 @@ def _get(url: str) -> bytes | None:
     return None
 
 
+def _is_for(body: bytes | None, day: date) -> bool:
+    """NSE answers some closed days with a copy of an earlier session's file, so the date inside is what counts."""
+    lines = (body or b"").split(b"\n", 2)
+    return len(lines) > 1 and b"SYMBOL" in lines[0] and f"{day:%d-%b-%Y}".lower().encode() in lines[1].lower()
+
+
 def fetch_recent(data_dir: Path = DATA_DIR, today: date | None = None, get=None, log=print) -> int:
     """Download the daily reports still missing since ``RECENT_FROM``. Returns the number of new sessions.
 
@@ -101,9 +107,11 @@ def fetch_recent(data_dir: Path = DATA_DIR, today: date | None = None, get=None,
         iso, target = day.isoformat(), folder / f"sec_{day.isoformat()}.csv"
         if iso not in holidays and not target.exists():
             body = get(f"{NSE}/products/content/sec_bhavdata_full_{day:%d%m%Y}.csv")
-            if body and b"SYMBOL" in body[:200]:
+            if _is_for(body, day):
                 target.write_bytes(body)
                 new += 1
+                if new % 25 == 0:
+                    log(f"  downloaded up to {iso}")
                 index = get(f"{NSE}/content/indices/ind_close_all_{day:%d%m%Y}.csv")
                 if index and b"Index Name" in index[:200]:
                     (folder / f"index_{iso}.csv").write_bytes(index)

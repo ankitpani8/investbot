@@ -64,6 +64,8 @@ def paper(*, date: str, last: str, failures: list[str], log: list[dict], results
     x = log[-1] if log else None
     parts = ["# Paper report", f"Written {date}, prices to {last}. Paper only: no order is placed anywhere. Not investment advice.",
              "**Data checks:** " + ("all passed." if not failures else "FAILED. " + "; ".join(failures) + ".")]
+    if len({d.get("settings") for d in log}) > 1:
+        parts.append("**The settings changed during this record:** months before and after a change are not one strategy.")
     if x is None:
         return "\n\n".join(parts + ["No decision logged yet."]) + "\n"
     parts += [
@@ -75,5 +77,45 @@ def paper(*, date: str, last: str, failures: list[str], log: list[dict], results
         "## What the model leans on now", ", ".join(f"{k} {100 * v:.0f}%" for k, v in x["model_leans_on"].items()),
         "## Which features have ranked next-month returns lately", _table(relevance),
         "Average monthly rank correlation. For reading, not for hand-picking features (PREREG_ml_v2.md).",
+    ]
+    return "\n\n".join(parts) + "\n"
+
+
+def _changed(changed: dict) -> str:
+    return ("Settings: the registered ones." if not changed else
+            "**Settings that differ from the registered ones:** " + ", ".join(f"{k} = {v}" for k, v in changed.items()) + ".")
+
+
+def risk(tests: pd.DataFrame, grid: pd.DataFrame, index: dict, meta: dict) -> str:
+    """docs/research/risk_rules_<month>.md."""
+    def verdict(x) -> str:
+        if x["idea"] == "(base)":
+            return "–"
+        if not x["passes"]:
+            return "no"
+        return "higher return" if x["cagr"] > x["base_cagr"] else "calmer"
+
+    t = pd.DataFrame({
+        "base": tests["base"], "rule": tests["idea"], "after tax": tests["cagr"].map(pct), "real": tests["real_cagr"].map(pct),
+        "volatility": tests["vol"].map(pct), "Sharpe": tests["sharpe"].map("{:.2f}".format),
+        "2005–15": tests["sharpe 2005–15"].map("{:.2f}".format), "2016–26": tests["sharpe 2016–26"].map("{:.2f}".format),
+        "Sortino": tests["sortino"].map("{:.2f}".format), "worst fall": tests["worst_fall"].map(lambda x: pct(x, 0)),
+        "return / fall": tests["return_per_fall"].map("{:.2f}".format),
+        "q (BH)": tests["q"].map(lambda x: "–" if pd.isna(x) else f"{x:.3f}"), "passes": tests.apply(verdict, axis=1),
+    })
+    g = grid.copy()
+    for c in g.columns[1:]:
+        g[c] = g[c].map("{:.2f}".format if c.endswith("Sharpe") else (lambda x: pct(x, 0)) if c.endswith("fall") else pct)
+    parts = [
+        "# Risk rules on the slow-factor sleeve: results",
+        f"Generated {meta['date']}, prices to {meta['last']}. Rules: `PREREG_risk_rules.md`, committed first. "
+        "Reproduce with `python main.py slow risk`.",
+        _changed(meta["changed"]),
+        f"All figures are after charges, slippage and capital-gains tax; idle cash earns the T-bill less tax. "
+        f"Real = after {pct(meta['inflation'], 0)} inflation. Sharpe is over the T-bill.",
+        f"The index fund over the same window: **{pct(index['cagr'])}** after tax, volatility {pct(index['vol'])}, "
+        f"Sharpe {index['sharpe']:.2f} (before tax), worst fall {pct(index['worst_fall'], 0)}. It includes dividends; the strategies do not.",
+        "## The twelve registered tests", _table(t),
+        "## One setting changed at a time (descriptive; nothing is chosen from it)", _table(g),
     ]
     return "\n\n".join(parts) + "\n"

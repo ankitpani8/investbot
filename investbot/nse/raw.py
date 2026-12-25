@@ -78,7 +78,8 @@ def _read(job: tuple[str, Path]) -> pd.DataFrame | str:
 def build_raw(files: dict[str, Iterable[Path]], out: Path, workers: int = 2) -> dict[str, int]:
     """Stream every file into ``out``; returns {reason: count} for the files that were skipped."""
     jobs = [(src, p) for src, paths in files.items() for p in paths]
-    tmp, skipped, writer, batch = out.with_name("tmp_" + out.name), {}, None, []
+    # not "tmp_": DuckDB's COPY uses tmp_<name> itself when <name> exists, so a second build would destroy its own input
+    tmp, skipped, writer, batch = out.with_name("parts_" + out.name), {}, None, []
 
     def flush() -> None:
         nonlocal writer

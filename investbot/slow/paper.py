@@ -19,13 +19,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from investbot.slow import features, ml, portfolio, signals
+from investbot.slow import features, ml, overlays, portfolio, settings, signals
 
-CHAMPION, UNIVERSE = "COMBO", "LIQ"
+CHAMPION, UNIVERSE = settings.S["paper"]["champion"], settings.S["paper"]["universe"]
 STRATEGIES = ("COMBO", "MOMVOL", "MODEL")
-NAMES = {"COMBO": "Champion: momentum + low volatility", "MOMVOL": "Challenger: momentum / volatility",
-         "MODEL": "Challenger: the model, refitted monthly"}
-MAX_AGE_DAYS = 10
+_LABELS = {"COMBO": "momentum + low volatility", "MOMVOL": "momentum / volatility", "MODEL": "the model, refitted monthly"}
+NAMES = {s: f"{'Champion' if s == CHAMPION else 'Challenger'}: {_LABELS[s]}" for s in STRATEGIES}
+MAX_AGE_DAYS = settings.S["paper"]["max_days_late"]
 IST, OPENS = timezone(timedelta(hours=5, minutes=30)), time(9, 15)
 
 
@@ -54,6 +54,14 @@ def rankings(months: pd.DataFrame, m: pd.Timestamp) -> tuple[dict[str, list], in
     return top, len(now), gain
 
 
+def market_trend(months: pd.DataFrame, m: pd.Timestamp) -> bool:
+    """TREND of PREREG_risk_rules.md at ``m``. Logged for a later test on unseen months; it changes no order."""
+    known = months[months["m"] <= m]
+    ends = pd.DatetimeIndex(np.sort(known["m"].unique()))
+    weights = overlays.month_weights(known[signals.in_universe(known, signals.FLOORS["LIQ"])], ends)
+    return bool(overlays.trend_on(overlays.market_monthly(known, weights)).iloc[-1])
+
+
 def make_decision(months: pd.DataFrame, m: pd.Timestamp, now: datetime) -> dict:
     age = (now.astimezone(IST).date() - m.date()).days
     if age > MAX_AGE_DAYS:
@@ -62,6 +70,8 @@ def make_decision(months: pd.DataFrame, m: pd.Timestamp, now: datetime) -> dict:
     return {
         "month_end": f"{m:%Y-%m-%d}", "logged_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
         "universe": UNIVERSE, "eligible": eligible, **top,
+        "settings": settings.fingerprint(settings.S), "changed_from_registered": settings.differences(settings.S),
+        "market_above_10m_average": market_trend(months, m),
         "model_leans_on": {k: round(float(v), 3) for k, v in gain.nlargest(8).items()},
     }
 

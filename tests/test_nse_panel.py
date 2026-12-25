@@ -197,7 +197,7 @@ def _nse(calls, sessions):
         calls.append(url)
         for d in sessions:
             if f"sec_bhavdata_full_{d:%d%m%Y}" in url:
-                return b"SYMBOL, SERIES, DATE1, PREV_CLOSE\n"
+                return f"SYMBOL, SERIES, DATE1, PREV_CLOSE\nABC, EQ, {d:%d-%b-%Y}, 10\n".encode()
             if f"ind_close_all_{d:%d%m%Y}" in url:
                 return b"Index Name,Index Date,Closing Index Value\nNifty 500,x,100\n"
             if f"historical/EQUITIES/{d:%Y}/{d:%b}".upper() in url.upper() and f"PR{d:%d%m%y}" in url:
@@ -222,6 +222,16 @@ def test_recent_reports_are_asked_for_once_and_holidays_only_when_settled(tmp_pa
     a = sources.recent_actions(tmp_path / "bhav_recent")
     assert a.to_dict("records") == [{"name": "ABC", "subject": "FV SPLIT RS.10 TO RS.2", "d": pd.Timestamp("2026-01-05")}]
     assert adjust.subject_factor(a["subject"].iat[0]) == 5
+
+
+def test_a_copy_of_an_earlier_session_is_a_holiday_not_a_session(tmp_path):
+    from datetime import date
+
+    def get(url):  # NSE answering Saturday with Friday's file
+        return b"SYMBOL, SERIES, DATE1, PREV_CLOSE\nABC, EQ, 02-Jan-2026, 10\n" if "sec_bhavdata" in url else None
+
+    assert sources.fetch_recent(tmp_path, date(2026, 1, 3), get, log=lambda *_: None) == 1
+    assert [p.name for p in (tmp_path / "bhav_recent").glob("sec_*.csv")] == ["sec_2026-01-02.csv"]
 
 
 def test_a_refusal_by_nse_is_not_taken_for_a_holiday(tmp_path):
@@ -284,3 +294,13 @@ def test_every_implementing_agent_is_the_latest_sonnet_at_high_effort():
     run = (root / "run.sh").read_text()
     assert "\nWORKER_MODEL=sonnet\nWORKER_EFFORT=high\n" in run and "model=$WORKER_MODEL; effort=$WORKER_EFFORT" in run
     assert "s/^model:" not in run and "\nmodel:" not in (root / "prompts/planner.md").read_text()
+
+
+def test_the_raw_file_can_be_built_again_over_an_existing_one(tmp_path):
+    head = "SYMBOL, SERIES, DATE1, PREV_CLOSE, OPEN_PRICE, HIGH_PRICE, LOW_PRICE, LAST_PRICE, CLOSE_PRICE, AVG_PRICE, TTL_TRD_QNTY, TURNOVER_LACS, NO_OF_TRADES, DELIV_QTY, DELIV_PER\n"
+    f = tmp_path / "sec_2026-01-02.csv"
+    f.write_text(head + "ABC, EQ, 02-Jan-2026, 10, 10, 11, 9, 10, 10.5, 10, 1000, 0.1, 5, 500, 50\n")
+    for _ in range(3):
+        raw.build_raw({"sec": [f]}, tmp_path / "raw_recent.parquet")
+    assert len(pd.read_parquet(tmp_path / "raw_recent.parquet")) == 1
+    assert sorted(p.name for p in tmp_path.glob("*.parquet")) == ["raw_recent.parquet"]

@@ -1,4 +1,4 @@
-"""``python main.py universe`` and ``python main.py slow study|decide|paper|kosh``."""
+"""``python main.py universe`` and ``python main.py slow study|decide|paper|risk|try|dynora``."""
 
 from __future__ import annotations
 
@@ -13,9 +13,10 @@ import pandas as pd
 
 from investbot.nse import audit
 from investbot.nse.store import DECISIONS, Store
-from investbot.slow import contract, ml, paper, portfolio, report, signals, study
+from investbot.slow import contract, metrics, ml, overlays, paper, portfolio, report, risk, settings, signals, study
 
-MARKET_PREMIUM = 4.8  # geometric mean of Rm - Rf since January 1994, percent a year (IIMA library, Sep 2026)
+# geometric mean of Rm - Rf since January 1994 is 4.8% a year (IIMA library, Sep 2026)
+MARKET_PREMIUM = settings.S["assumptions"]["market_premium"]
 FUNDS = ("nifty 500", "nifty200 momentum 30", "nifty midcap150 momentum 50")
 
 
@@ -87,6 +88,48 @@ def cmd_study(args) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text)
     print(f"written: {out}")
+
+
+def _context(store: Store) -> risk.Context:
+    return risk.Context(store.months(), store.sessions(), store.iima())
+
+
+def cmd_risk(args) -> None:
+    store = Store()
+    ctx = _context(store)
+    weights = overlays.month_weights(ctx.universe, ctx.market.ends)
+    benchmark = store.market_level(ctx.market.ends[ctx.market.ends >= pd.Timestamp("2004-12-01")])
+    tests = risk.run_tests(ctx, store.market_daily(weights), weights, benchmark)
+    r = study.monthly(benchmark)
+    index = {"cagr": tests.attrs["index_cagr"], "vol": float(r.std() * 12**0.5), "worst_fall": study.drawdown(benchmark),
+             "sharpe": float(metrics.sharpe(metrics.excess(benchmark, ctx.rates).to_numpy()))}
+    text = report.risk(tests, risk.sensitivity(ctx, store.alternative_signals()), index, {
+        "date": date.today().isoformat(), "last": f"{ctx.sessions[-1]:%Y-%m-%d}",
+        "changed": settings.differences(settings.S), "inflation": settings.S["assumptions"]["inflation"]})
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    print(text)
+
+
+def cmd_try(_args) -> None:
+    """Backtest the current settings and remember the result, so that tries can be compared and counted."""
+    store = Store()
+    ctx, changed = _context(store), settings.differences(settings.S)
+    log_file = store.folder / "tries.jsonl"
+    past = paper.read_log(log_file)
+    now = {"settings": settings.fingerprint(settings.S, ("portfolio", "universe", "signals", "model", "costs", "assumptions")),
+           "changed": changed, "data_to": f"{ctx.sessions[-1]:%Y-%m-%d}",
+           "books": {s: ctx.run(ctx.ranks(s))[1] for s in risk.BASES}}
+    past = [x for x in past if x["settings"] != now["settings"]] + [now]
+    log_file.write_text("".join(json.dumps(x) + "\n" for x in past))
+    rows = [{"settings": ", ".join(f"{k}={v}" for k, v in x["changed"].items()) or "registered", "book": s,
+             "after tax": report.pct(m["cagr"]), "real": report.pct(m["real_cagr"]), "volatility": report.pct(m["vol"]),
+             "Sharpe": f"{m['sharpe']:.2f}", "worst fall": report.pct(m["worst_fall"], 0), "data to": x["data_to"]}
+            for x in past for s, m in x["books"].items()]
+    print(pd.DataFrame(rows).to_string(index=False))
+    print(f"\n{len(past)} different settings tried. The best of many tries flatters itself: "
+          "a change earns trust only on months it has not seen (the paper log).")
 
 
 def _now() -> datetime:
@@ -174,7 +217,7 @@ def cmd_due(_args) -> None:
     raise SystemExit(0 if unlogged or stale else 1)
 
 
-def cmd_kosh(args) -> None:
+def cmd_dynora(args) -> None:
     store = Store()
     log = paper.read_log(store.decisions)
     status = "paper" if log else "research"
@@ -183,7 +226,7 @@ def cmd_kosh(args) -> None:
     risk_free = 100 * ((1 + iima["RF"].tail(12) / 100).prod() - 1)
     row = contract.build(
         status=status, as_of=date.today(), holdings=paper.target_names(log)[0] if log else [],
-        paper_months=max(len(log) - 1, 0),
+        paper_months=max(len(log) - 1, 0), names=portfolio.N_NAMES,
         equity=contract.equity_assumption(risk_free, MARKET_PREMIUM, total.std() * 12**0.5),
         evidence={"report": "docs/research/slow_factors_2026-12.md", "backtest_from": study.START})
     print(json.dumps(row, indent=2) if args.json else contract.to_sql(row))
@@ -202,9 +245,13 @@ def cmd_slow(argv: list[str]) -> None:
     d.set_defaults(run=cmd_decide)
     sub.add_parser("paper", help="write docs/paper/REPORT.md: results, orders, features").set_defaults(run=cmd_paper)
     sub.add_parser("due", help="exit 0 when the paper clerk has work").set_defaults(run=cmd_due)
-    k = sub.add_parser("kosh", help="print the row for Kosh's signals table")
+    r = sub.add_parser("risk", help="run the risk-rule tests and the settings grid; write the report")
+    r.add_argument("--out", default="docs/research/risk_rules_2026-12.md")
+    r.set_defaults(run=cmd_risk)
+    sub.add_parser("try", help="backtest the current settings and compare with earlier tries").set_defaults(run=cmd_try)
+    k = sub.add_parser("dynora", help="print the row for Dynora's signals table")
     k.add_argument("--json", action="store_true")
-    k.set_defaults(run=cmd_kosh)
+    k.set_defaults(run=cmd_dynora)
     args = p.parse_args(argv)
     try:
         args.run(args)

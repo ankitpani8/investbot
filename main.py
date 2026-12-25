@@ -45,9 +45,9 @@ Usage:
     python main.py universe [--no-fetch]
                               # Build the survivorship-free panel of all NSE companies since 1994 in
                               # ~/investbot_data/nse (git downloads, about 3 GB the first time)
-    python main.py slow study | decide | paper | kosh
+    python main.py slow study | decide | paper | risk | try | dynora
                               # Monthly slow-factor sleeve on that panel: the pre-registered study, this
-                              # month's paper decision, paper results, the row for Kosh. Paper only
+                              # month's paper decision, paper results, the row for Dynora. Paper only
 """
 import math
 import sys

@@ -13,8 +13,13 @@ import numpy as np
 import pandas as pd
 import talib
 
+from investbot.slow.settings import S
+
 YEAR, HALF, MONTH = 252, 126, 21
-MIN_HISTORY = YEAR + 1
+_SIGNAL = S["signals"]
+# The column names below say 12-1 and 252: they are a contract. The settings decide what the columns hold.
+MOM_DAYS, SKIP_DAYS, VOL_DAYS = MONTH * _SIGNAL["momentum_months"], MONTH * _SIGNAL["skip_months"], _SIGNAL["volatility_days"]
+MIN_HISTORY = max(MOM_DAYS, VOL_DAYS) + 1
 STALE_SESSIONS, EXEC_WINDOW = 5, 10
 
 SLOW = ["mom_12_1", "vol_252", "hi52"]
@@ -47,8 +52,8 @@ def daily_features(o, h, l, c, v, tv) -> dict[str, np.ndarray]:
     """Bar-aligned features (warm-up is NaN). Inputs are float64 arrays of one company."""
     f: dict[str, np.ndarray] = {}
     ret = np.r_[np.nan, c[1:] / c[:-1] - 1]
-    f["mom_12_1"] = _lag(c, MONTH) / _lag(c, YEAR) - 1
-    f["vol_252"] = _roll(ret, YEAR, "std")
+    f["mom_12_1"] = (_lag(c, SKIP_DAYS) if SKIP_DAYS else c) / _lag(c, MOM_DAYS) - 1
+    f["vol_252"] = _roll(ret, VOL_DAYS, "std")
     f["hi52"] = c / _roll(c, YEAR, "max")
     f["ret_1m"] = c / _lag(c, MONTH) - 1
     f["ret_3m"] = c / _lag(c, 63) - 1

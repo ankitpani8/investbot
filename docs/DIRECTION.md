@@ -1,7 +1,7 @@
 # Where InvestBot is going (decided 2026-12-25)
 
 ## One sentence
-Kosh decides **how much** of the household's money goes into equity; InvestBot decides **what sits inside a capped
+Dynora decides **how much** of the household's money goes into equity; InvestBot decides **what sits inside a capped
 slice of that equity**, and proves it on paper before a rupee follows it.
 
 ## What changed
@@ -11,7 +11,7 @@ slice of that equity**, and proves it on paper before a rupee follows it.
 | NIFTY 50 | every company listed on NSE since 1994, dead ones included (4,300) |
 | "beats the equal-weight universe" | "beats an index fund after charges, slippage and tax" |
 | technical indicators as hand-weighted signals | indicators as features of a model that must beat a two-line rule |
-| allocation across asset classes inside InvestBot | allocation lives in Kosh; InvestBot supplies a contract |
+| allocation across asset classes inside InvestBot | allocation lives in Dynora; InvestBot supplies a contract |
 
 ## What the evidence says (`docs/research/slow_factors_2026-12.md`)
 - Five of ten pre-registered tests pass. The survivors are all momentum adjusted for risk, or momentum plus low volatility.
@@ -35,7 +35,7 @@ makes 14.8% a year after tax, against 13.6% for the index. A 60% fall happened i
    - 12 or more logged months, none missed or back-filled;
    - replayed fills within 0.5% a side of real opening prices;
    - worst fall no deeper than the backtest's 95th percentile for the same length;
-   - emergency money full, and goals due within 3 years funded outside equity (Kosh shows both).
+   - emergency money full, and goals due within 3 years funded outside equity (Dynora shows both).
 
    Twelve months **cannot** prove an edge: with an information ratio near 0.44 that takes about 20 years. The gate tests that
    the process works and nothing is broken. The edge rests on 22 years of history, which is why the cap is
@@ -58,7 +58,7 @@ A failed audit logs nothing. A month missed is not made up later; the book holds
 2. A fall-reducing overlay, pre-registered: the 60% drawdown is the sleeve's worst feature.
 3. Point-in-time quality and value for all companies: new information, where more models on the same prices have stopped helping.
 4. The smallest amount of money the sleeve works with.
-5. Gold and debt tilts for Kosh, only if a pre-registered test passes.
+5. Gold and debt tilts for Dynora, only if a pre-registered test passes.
 
 ## Parked
 Intraday scoring, regime labels, multi-timeframe work, news sentiment, Black-Litterman and PID execution. The code stays

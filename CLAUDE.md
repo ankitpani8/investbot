@@ -29,7 +29,7 @@ anything that changes the architecture.
 ```
 main.py                         CLI: setup | ingest | run | status | gaps | dq | score | evaluate | constituents | coverage | backtest | universe | slow
 investbot/nse/                  survivorship-free panel of all NSE companies (python main.py universe)
-investbot/slow/                 monthly slow-factor sleeve: features, simulator, study, ML, paper log, Kosh contract
+investbot/slow/                 monthly slow-factor sleeve: features, simulator, study, ML, paper log, Dynora contract
 investbot/config/               settings (.env), tickers, tax regimes
 investbot/data/                 SQLAlchemy models, db session, seed, ingestion (yfinance)
 investbot/scheduler/            APScheduler jobs
@@ -56,6 +56,8 @@ python main.py ingest                # incremental ingest, hits yfinance (--full
 python main.py universe              # rebuild the all-NSE panel (git downloads, human step; --no-fetch is offline)
 python main.py slow study            # the pre-registered study, about 3 minutes, read-only on the panel
 python main.py slow decide --dry-run # this month's ranking and the data checks; logs nothing
+python main.py slow risk             # the 12 risk-rule tests and the settings grid
+python main.py slow try              # backtest the settings you have now; keeps count of what was tried
 bash tools/start.sh                  # laptop: update, test, build data, start clerk and agents
 ```
 
@@ -90,12 +92,14 @@ and the master plan. The research runs on the panel in `~/investbot_data/nse`, n
    it to make something pass. A model replaces the simple rule only by beating it there.
 4. **Allowed research now:** the fall-reducing overlay, the smallest workable capital, a point-in-time fundamentals source. No third model on
    the same price features: two have failed. A new model needs new information first.
+   Settings live in `config/sleeve.yaml` (registered values in `investbot/slow/settings.py`). Agents never edit the yaml:
+   only Ankit changes what the paper book runs on.
 5. **Parked, don't schedule:** intraday or daily technical scoring, regime labels, multi-timeframe, sentiment, Black-Litterman,
    PID execution, any tuning of TECH_SCORE. Also blocked tasks 080, 090, 100-technical-batch-scoring, 370 and 380.
 6. **Fundamentals must be point-in-time**: a filing counts only from its publication date, or period end + 45 days (quarterly) /
    + 60 days (annual), SEBI LODR Reg. 33. Balance-sheet and cash-flow rules follow Ankit's notes. Don't invent them.
-7. **Kosh** (repo `family-kosh`) is the consumer. Change `investbot/slow/contract.py` only together with
-   `docs/KOSH_CONTRACT.md`, and never put household amounts anywhere in this repo.
+7. **Dynora** (repo `dynora`) is the consumer. Change `investbot/slow/contract.py` only together with
+   `docs/DYNORA_CONTRACT.md`, and never put household amounts anywhere in this repo.
 
 ## Non-negotiable engineering rules
 

@@ -1,0 +1,54 @@
+# Settings of the monthly sleeve. The values here are the pre-registered ones.
+# To try other values without touching this file: copy it, edit the copy, then
+#   INVESTBOT_SLEEVE=my.yaml python main.py slow try
+# A change made here applies to the next paper decision, and the paper log records that the settings changed.
+
+portfolio:
+  names: 30                 # companies held
+  keep_rank: 60             # a holding stays while it ranks this high (fewer trades, less tax)
+  capital: 500000           # rupees, paper book and backtests
+  min_order: 1000           # rupees
+
+universe:                   # which companies may be bought
+  floor_all: 5_000_000      # median daily traded value, 2026 rupees
+  floor_liq: 50_000_000
+  min_price: 5.0
+  min_days_traded: 0.8      # share of the last 126 sessions
+
+signals:                    # a change to the first three rebuilds the monthly table on the next run (a few minutes)
+  momentum_months: 12
+  skip_months: 1            # newest month left out of momentum
+  volatility_days: 252
+  combo_momvol_weight: 0.5  # COMBO = this much momentum/volatility rank, the rest low-volatility rank
+
+model:                      # the challenger (LightGBM)
+  horizon_months: 6
+  smooth_months: 3
+  trees: 300
+  learning_rate: 0.03
+  leaves: 15
+  min_rows_per_leaf: 200
+  row_sample: 0.7
+  feature_sample: 0.5
+
+costs:                      # assumptions, not law. Lowering them flatters every result.
+  brokerage_cap: 20.0
+  brokerage_rate: 0.001
+  dp_charge: 20.0
+  gst: 0.18
+  delisting_haircut: 0.5    # loss taken on a collapsed company that stops trading
+  slippage:                 # [daily traded value at least, one-way cost]
+    - [500_000_000, 0.001]
+    - [50_000_000, 0.0025]
+    - [10_000_000, 0.005]
+    - [0, 0.01]
+
+assumptions:
+  inflation: 0.06           # for real (after-inflation) returns
+  cash_tax: 0.30            # tax on interest earned by idle cash
+  market_premium: 4.8       # long-run equity premium sent to Dynora, percent a year
+
+paper:
+  champion: COMBO           # COMBO, MOMVOL or MODEL. PREREG_ml_v2.md says when it may change.
+  universe: LIQ             # ALL or LIQ
+  max_days_late: 10         # a decision later than this after month-end is never logged
