@@ -1,0 +1,58 @@
+"""Markdown report of the slow-factor study. Rendering only: no statistic is computed here."""
+
+from __future__ import annotations
+
+import pandas as pd
+
+
+def _table(d: pd.DataFrame) -> str:
+    head = "| " + " | ".join(d.columns) + " |\n|" + "---|" * len(d.columns)
+    return head + "\n" + "\n".join("| " + " | ".join(str(x) for x in r) + " |" for r in d.itertuples(index=False))
+
+
+def pct(x: float, digits: int = 1) -> str:
+    return "–" if pd.isna(x) else f"{100 * x:.{digits}f}%"
+
+
+def render(result: dict, purchasable: list[dict], stress: pd.DataFrame, lag: dict, ml: pd.DataFrame | None,
+           check: pd.DataFrame, meta: dict) -> str:
+    t, base = result["tests"], result["index"]
+    main = pd.DataFrame({
+        "universe": t["universe"], "signal": t["strategy"], "after tax": t["cagr_after_tax"].map(pct),
+        "2005–15": t["cagr_2005_15"].map(pct), "2016–26": t["cagr_2016_26"].map(pct),
+        "before tax": t["cagr_before_tax"].map(pct), "worst fall": t["max_drawdown"].map(lambda x: pct(x, 0)),
+        "turnover/yr": t["turnover"].map("{:.1f}×".format), "excess/yr": t["excess_per_year"].map(pct),
+        "info ratio": t["info_ratio"].map("{:.2f}".format), "q (BH)": t["q"].map("{:.3f}".format),
+        "beats random": t["beats_random"].map(lambda x: pct(x, 0)), "passes": t["passes"].map({True: "yes", False: "no"}),
+    })
+    rnd = pd.DataFrame([
+        {"universe": k, "median": pct(v["cagr"].median()), "95th percentile": pct(v["cagr"].quantile(0.95)),
+         "turnover/yr": f"{v['turnover'].median():.1f}×"} for k, v in result["random"].items()])
+    buy = pd.DataFrame([
+        {"index (price only, no fund fee)": x["strategy"], "from": x["from"], "after tax": pct(x["cagr_after_tax"]),
+         "before tax": pct(x["cagr_before_tax"]), "worst fall": pct(x["max_drawdown"], 0),
+         "COMBO LIQ, same dates, after tax": pct(x["combo"]), "MOMVOL LIQ": pct(x["momvol"])} for x in purchasable])
+    parts = [
+        "# Slow factors on every NSE-listed company: results",
+        f"Generated {meta['date']} from the all-NSE panel ({meta['companies']:,} companies, "
+        f"{meta['first']} to {meta['last']}). Rules: `PREREG_slow_factors.md`, committed first. "
+        "Reproduce with `python main.py slow study`.",
+        "## Is the data right?",
+        _table(check.assign(correlation=check["correlation"].map("{:.2f}".format), ours=check["ours"].map(pct),
+                            IIMA=check["IIMA"].map(pct)).rename(columns={"ours": "ours/yr", "IIMA": "IIMA/yr"})),
+        "Registered floor for the momentum correlation: 0.80. Weights are traded value, not market cap, so the means differ.",
+        "## The ten registered tests",
+        f"Index to beat (IIMA survivorship-adjusted market, bought once, taxed at the end): **{pct(base['cagr_after_tax'])}** "
+        f"after tax, {pct(base['cagr_2005_15'])} and {pct(base['cagr_2016_26'])} in the halves, worst fall "
+        f"{pct(base['max_drawdown'], 0)}. It includes dividends; the strategies do not.",
+        _table(main), "Random portfolios under the same rules (after tax):", _table(rnd),
+        "## Against indices with funds you can buy", _table(buy),
+        "## How often the sleeve disappoints",
+        "\n".join(f"- {k}: behind the index in {pct(v['w12'], 0)} of 12-month and {pct(v['w36'], 0)} of 36-month windows; "
+                  f"longest time below a previous peak {v['under']} months." for k, v in lag.items()),
+        "## Stress (after-tax CAGR; descriptive)",
+        _table(stress.map(pct).reset_index().rename(columns={"index": "assumption"})),
+    ]
+    if ml is not None:
+        parts += ["## Machine learning (LightGBM, walk-forward from 2008, no tuning)", _table(ml)]
+    return "\n\n".join(parts) + "\n"

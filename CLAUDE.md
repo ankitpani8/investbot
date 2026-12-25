@@ -2,7 +2,7 @@
 
 An automated portfolio allocation and rebalancing system for Indian retail investors.
 It answers one continuous question: *given the capital available right now, where should it be?*
-It starts with NIFTY50 on NSE, paper trading only. The data model is asset-class agnostic from day one.
+It covers every NSE-listed company, paper trading only. The data model is asset-class agnostic from day one.
 
 Ankit is the project manager and domain expert. He decides when there are real options.
 You are the lead developer. When a design choice is open and the plan doesn't settle it,
@@ -27,7 +27,9 @@ anything that changes the architecture.
 ## Layout
 
 ```
-main.py                         CLI: setup | ingest | run | status | gaps | dq | score | evaluate | constituents | coverage | backtest
+main.py                         CLI: setup | ingest | run | status | gaps | dq | score | evaluate | constituents | coverage | backtest | universe | slow
+investbot/nse/                  survivorship-free panel of all NSE companies (python main.py universe)
+investbot/slow/                 monthly slow-factor sleeve: features, simulator, study, ML, paper log, Kosh contract
 investbot/config/               settings (.env), tickers, tax regimes
 investbot/data/                 SQLAlchemy models, db session, seed, ingestion (yfinance)
 investbot/scheduler/            APScheduler jobs
@@ -51,6 +53,8 @@ python -m pytest -q                  # must pass before every commit
 python -m scripts.smoke_indicators   # needs an ingested DB
 python main.py status                # DB row counts
 python main.py ingest                # incremental ingest, hits yfinance (--full: full history; --members: past index members)
+python main.py universe              # rebuild the all-NSE panel (git downloads, human step; --no-fetch is offline)
+python main.py slow study            # the pre-registered study, about 3 minutes, read-only on the panel
 ```
 
 ## Build order (Phase 2 and on)
@@ -69,27 +73,26 @@ the allocation layer (Black-Litterman ↔ risk parity blended by regime_confiden
 tax layer, backtesting, Streamlit dashboard.
 Open tasks are tracked in `docs/BACKLOG.md`. If it doesn't exist yet, create it from this list.
 
-## Current priorities (updated 2026-10-20; the planner must follow these)
+## Current priorities (updated 2026-12-25; the planner must follow these)
 
-The harness works, and on the data we have, nothing beats a trivial baseline after costs (eval_2026101x/20,
-regime_study_*). The bottleneck is now **data, not methodology**: 5 years of history, 20 past index members
-with no prices, and an empty `corporate_actions` table (so total-return labels equal price-only labels).
-Only a human ingest can fix that, since agents must not bulk-download.
+Ankit decided the direction: **monthly decisions (weekly at most), slow factors, every NSE-listed company, survivorship
+bias fixed, a model with indicators as features.** Read `docs/DIRECTION.md` first; it overrides the build order above
+and the master plan. The research runs on the panel in `~/investbot_data/nse`, not on the SQLite DB.
 
-1. **Human step (Ankit):** `python main.py ingest --full && python main.py ingest --members --full && python main.py dq`
-   (DAILY_PERIOD is now "max"). Until it has run, don't schedule tasks that need more history.
-2. **Task 400:** re-run the harness and the regime study on the full history; write what changed vs the 5-year runs.
-3. **No more inference-method work on the current dataset.** Robust IC, bootstrap and BH are done.
-   More statistics on the same 5 years won't change the answer.
-4. **Allocation work is frozen** (Black-Litterman, PID, 370/380 parked). With no signal that survives costs,
-   there are no views to allocate on. It unfreezes when a signal passes the harness out of sample, net of costs.
-5. **Direction decision pending (Ankit):** move the decision horizon to monthly/weekly and research slow factors
-   (momentum, low-vol, point-in-time quality/value) instead of intraday technical scoring. See docs/DECISIONS_PENDING.md.
-   Don't schedule work that presumes either answer.
-6. **Fundamentals are paused** until they are **point-in-time**: a filing's numbers count only from its publication
-   date, or conservatively from period end + 45 days (quarterly) / + 60 days (annual), per SEBI LODR Reg. 33.
-   yfinance statements carry period-end dates, so using them as of period end is lookahead. Balance-sheet and
-   cash-flow rules also wait for Ankit's notes from *How to Read Financial Statements*. Don't invent them.
+1. **Paper log.** One `python main.py slow decide` in the first 10 days of each month. A human or the workflow runs it.
+   Agents never write, edit or back-fill `docs/paper/decisions.jsonl`.
+2. **Pre-register before testing.** New rule, feature set or model: commit `docs/research/PREREG_<name>.md` (universe,
+   costs, tax, benchmark, pass rule, number of tests) *before* the code that computes a result. One shot, null results are kept.
+   Never edit an existing PREREG file above its last line.
+3. **The judge is fixed:** `investbot/slow/portfolio.py` (after slippage, charges and tax) against an index fund. Don't loosen
+   it to make something pass. A model replaces the simple rule only by beating it there.
+4. **Allowed research now:** the fall-reducing overlay, a low-turnover model, a point-in-time fundamentals source.
+5. **Parked, don't schedule:** intraday or daily technical scoring, regime labels, multi-timeframe, sentiment, Black-Litterman,
+   PID execution, any tuning of TECH_SCORE. Also blocked tasks 080, 090, 100-technical-batch-scoring, 370 and 380.
+6. **Fundamentals must be point-in-time**: a filing counts only from its publication date, or period end + 45 days (quarterly) /
+   + 60 days (annual), SEBI LODR Reg. 33. Balance-sheet and cash-flow rules follow Ankit's notes. Don't invent them.
+7. **Kosh** (repo `family-kosh`) is the consumer. Change `investbot/slow/contract.py` only together with
+   `docs/KOSH_CONTRACT.md`, and never put household amounts anywhere in this repo.
 
 ## Non-negotiable engineering rules
 

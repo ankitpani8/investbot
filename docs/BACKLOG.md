@@ -2,6 +2,14 @@
 
 Status: `[ ]` open · `[~]` in progress (put the agent branch name next to it) · `[x]` done
 
+## Slow-factor sleeve (the current work, see DIRECTION.md)
+- [x] All-NSE panel, monthly features, simulator, pre-registered study, ML baseline, paper log, Kosh contract (2026-12-25)
+- [ ] **Human step (Ankit), once:** `pip install -r requirements.txt && python main.py universe` (about 3 GB of downloads, 5 to 15 minutes)
+- [ ] **Monthly, days 1 to 10:** `python main.py universe && python main.py slow decide`, then commit `docs/paper/decisions.jsonl`; or turn on the schedule in `.github/workflows/paper.yml`
+- [ ] 700-drawdown-overlay, 710-low-turnover-model, 720-fundamentals-source, 730-panel-audit (task files in `tools/agents/inbox/`)
+- [ ] The raw mirrors stop on 2025-12-31. Since then the panel uses the adjusted feed and keeps names it later drops. If that feed stops, read NSE's daily UDiFF bhavcopies directly.
+- [ ] Dividends are left out of strategy returns (about 1% a year, understated). Rupee dividends exist from 2005 in the actions file, mostly for surviving names, so adding them naively would bring survivorship bias back.
+
 ## Housekeeping
 - [x] Replace TATAMOTORS.NS with TMPV.NS; seed deactivates `RETIRED_TICKERS` without deleting history (`agent/005-housekeeping`)
 - [x] Sync `NIFTY50_TICKERS` with the current index: duplicate WIPRO removed; WIPRO, BPCL, BRITANNIA, DIVISLAB, HEROMOTOCO, INDUSINDBK moved to `RETIRED_TICKERS`; BSE, ETERNAL, INDIGO, JIOFIN, MAXHEALTH added; list as of 2026-10-18 (`agent/140-nifty50-constituents-sync`)

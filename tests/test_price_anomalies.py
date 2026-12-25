@@ -202,9 +202,11 @@ def test_truncation_invariance_except_for_the_next_bar_of_a_spike():
         expected = [a for a in full if a.end <= cut_day and a.kind != "stale_run"]
         got = [a for a in part if a.kind != "stale_run"]
         # spikes at the last bar cannot be judged; extremes never depend on later bars
-        assert [a for a in got if a.kind == "extreme_move"] == [a for a in expected if a.kind == "extreme_move"]
-        assert [a for a in got if a.kind == "spike_reversal"] == [
-            a for a in expected if a.kind == "spike_reversal" and a.start < cut_day]
+        assert [repr(a) for a in got if a.kind == "extreme_move"] == [
+            repr(a) for a in expected if a.kind == "extreme_move"]
+        # compared as text: market_share is NaN, and NaN != NaN unless it is the very same object
+        assert [repr(a) for a in got if a.kind == "spike_reversal"] == [
+            repr(a) for a in expected if a.kind == "spike_reversal" and a.start < cut_day]
 
 
 def test_summary_counts_by_year_and_distinct_tickers():

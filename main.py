@@ -42,6 +42,12 @@ Usage:
                               # SIG_*) vs the equal-weight universe and vs the same run with tax=False;
                               # markdown report to PATH or stdout. Read-only, no network. Exits 1 when
                               # index_membership differs from the change list (see `status`)
+    python main.py universe [--no-fetch]
+                              # Build the survivorship-free panel of all NSE companies since 1994 in
+                              # ~/investbot_data/nse (git downloads, about 3 GB the first time)
+    python main.py slow study | decide | paper | kosh
+                              # Monthly slow-factor sleeve on that panel: the pre-registered study, this
+                              # month's paper decision, paper results, the row for Kosh. Paper only
 """
 import math
 import sys
@@ -641,11 +647,15 @@ COMMANDS = {
 }
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+    if len(sys.argv) < 2 or sys.argv[1] not in (*COMMANDS, "universe", "slow"):
         print(__doc__)
         sys.exit(1)
 
-    if sys.argv[1] == "ingest":
+    if sys.argv[1] in ("universe", "slow"):
+        from investbot.slow import cli
+
+        (cli.cmd_universe if sys.argv[1] == "universe" else cli.cmd_slow)(sys.argv[2:])
+    elif sys.argv[1] == "ingest":
         cmd_ingest(sys.argv[2:])
     elif sys.argv[1] == "coverage":
         cmd_coverage(sys.argv[2:])

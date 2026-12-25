@@ -1,0 +1,202 @@
+"""Slow-factor sleeve: features without lookahead, the taxed simulator, ranks, ML purge, paper log, Kosh row."""
+
+from datetime import date
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from investbot.slow import contract, features, ml, paper, portfolio, signals, study
+from investbot.trading import tax_rules
+
+SESSIONS = pd.bdate_range("2015-01-01", "2019-12-31")
+ENDS = features.month_ends(SESSIONS)
+
+
+def bars(root="A", seed=0, n=None, drift=0.0004):
+    rng = np.random.default_rng(seed)
+    d = SESSIONS[:n]
+    c = 100 * np.exp(np.cumsum(drift + 0.015 * rng.standard_normal(len(d))))
+    o = c * (1 + 0.003 * rng.standard_normal(len(d)))
+    v = rng.integers(1e5, 1e6, len(d)).astype(float)
+    return pd.DataFrame({"root": root, "symbol": root, "d": d, "o": o, "h": np.maximum(o, c) * 1.005, "l": np.minimum(o, c) * 0.995,
+                         "c": c, "raw": c, "v": v, "tv": v * c, "ser": "EQ"})
+
+
+def test_features_are_truncation_invariant():
+    g, cut = bars(), ENDS[40]
+    full = features.company_months(g, SESSIONS, ENDS).set_index("m")
+    s = SESSIONS[SESSIONS <= cut]
+    part = features.company_months(g[g["d"] <= cut], s, features.month_ends(s)).set_index("m")
+    cols = features.ML + ["c", "raw", "tv_126", "traded"]
+    pd.testing.assert_frame_equal(full.loc[:cut, cols], part[cols])
+    assert np.isfinite(full.loc[cut, features.ML].to_numpy(float)).all()
+
+
+def test_momentum_skips_the_last_month():
+    f = features.daily_features(*(bars()[x].to_numpy(float) for x in ("o", "h", "l", "c", "v", "tv")))
+    c = bars()["c"].to_numpy()
+    assert f["mom_12_1"][600] == pytest.approx(c[579] / c[348] - 1)
+    assert np.isnan(f["mom_12_1"][251])
+
+
+def test_next_open_is_the_fill_and_a_dead_company_has_none():
+    g = bars(n=500)
+    m = features.company_months(g, SESSIONS, ENDS)
+    row = m.iloc[5]
+    assert row["exec_open"] == g.loc[g["d"] > row["m"], "o"].iloc[0]
+    assert m["ended"].sum() <= 1 and m["m"].max() <= g["d"].max() + pd.Timedelta(days=10)
+
+
+def market(paths: dict[str, np.ndarray], fills: dict | None = None, slip=0.0, ends=None):
+    ends = ENDS[-len(next(iter(paths.values()))):] if ends is None else ends
+    roots = np.array(sorted(paths))
+    close = np.column_stack([paths[r] for r in roots]).astype(float)
+    fill = close.copy() if fills is None else np.column_stack([fills[r] for r in roots]).astype(float)
+    return portfolio.Market(
+        ends, [(d + pd.Timedelta(days=1)).date() for d in ends], roots, close, fill, np.full(close.shape, slip),
+        np.ones(close.shape), len(ends) - 1 - np.argmax(np.isfinite(close)[::-1], axis=0),
+        np.full(len(roots), np.nan), np.zeros(close.shape))
+
+
+def test_one_holding_matches_hand_computed_cost_and_tax():
+    px = np.linspace(100, 200, 7)  # held under a year: STCG at 15% plus 4% cess in FY 2019-20
+    m = market({"A": px}, ends=ENDS[-7:])
+    held = portfolio.simulate(m, {e: np.array([0]) for e in ENDS[-7:]}, f"{ENDS[-7]:%Y-%m-%d}", n_names=1, keep_rank=1)
+    regime = tax_rules.regime_for("equity", date(2019, 7, 1))
+    buy = portfolio._order_cost("BUY", 500_000 / 1.002, date(2019, 7, 1)).total
+    qty = (500_000 - buy) / 100
+    sell = portfolio._order_cost("SELL", qty * 200, ENDS[-1].date())
+    gain = qty * 200 - 500_000 - (sell.total - sell.stt)
+    assert held.trades == 2 and regime.stcg_rate == 0.15
+    assert held.final == pytest.approx(qty * 200 - sell.total - 0.15 * 1.04 * gain, rel=1e-9)
+    assert held.tax == pytest.approx(0.15 * 1.04 * gain, rel=1e-9)
+
+
+def test_buffer_keeps_a_holding_until_it_leaves_the_keep_rank():
+    m = market({r: np.full(6, 100.0) for r in "ABC"})
+    e = m.ends
+    ranks = {e[0]: np.array([0, 1, 2]), e[1]: np.array([1, 0, 2]), e[2]: np.array([1, 2, 0])}
+    ranks |= {x: ranks[e[2]] for x in e[3:]}
+    run = portfolio.simulate(m, ranks, f"{e[0]:%Y-%m-%d}", n_names=1, keep_rank=2)
+    assert [run.holdings[x] for x in e[:3]] == [[0], [0], [1]]
+
+
+def test_random_trading_stays_solvent_within_the_name_limit():
+    rng = np.random.default_rng(3)
+    m = market({f"S{i:02d}": 100 * np.exp(np.cumsum(0.08 * rng.standard_normal(48))) for i in range(20)}, slip=0.0025)
+    ranks = {e: rng.permutation(20) for e in m.ends}
+    run = portfolio.simulate(m, ranks, f"{m.ends[0]:%Y-%m-%d}", n_names=5, keep_rank=8)
+    assert (run.nav > 0).all() and run.final > 0
+    free = portfolio.simulate(m, ranks, f"{m.ends[0]:%Y-%m-%d}", n_names=5, keep_rank=8, tax=False)
+    assert free.tax == 0 and all(len(h) <= 5 for h in run.holdings.values())
+    # gains already carry every cost except the securities tax on sales, which is not deductible
+    stt = 0.001 * sum(r.sale_value for r in free.realised)
+    assert free.final == pytest.approx(500_000 + sum(r.gain for r in free.realised) - stt, rel=1e-6)
+
+
+def test_delisted_holding_is_written_down_only_when_it_had_collapsed():
+    a = np.r_[100.0, 100.0, 30.0, [np.nan] * 3]
+    for high, expected in ((0.3, 0.5), (0.9, 1.0)):
+        m = market({"A": a, "B": np.full(6, 100.0)})
+        m.hi52[:, 0] = high
+        run = portfolio.simulate(m, {m.ends[0]: np.array([0])} | {e: np.array([0]) for e in m.ends[1:]},
+                                 f"{m.ends[0]:%Y-%m-%d}", n_names=1, keep_rank=1, tax=False)
+        assert run.realised[0].sale_value / (30 * run.realised[0].quantity) == pytest.approx(expected)
+
+
+def test_circuit_locked_orders_do_not_fill():
+    m = market({"A": np.full(5, 100.0)})
+    m.locked[0, 0] = 1
+    run = portfolio.simulate(m, {e: np.array([0]) for e in m.ends}, f"{m.ends[0]:%Y-%m-%d}", n_names=1, keep_rank=1, respect_circuits=True)
+    assert run.holdings[m.ends[0]] == [] and run.holdings[m.ends[1]] == [0]
+
+
+def frame(n=80, months=6):
+    rng = np.random.default_rng(1)
+    d = pd.DataFrame([{"root": f"R{i:03d}", "symbol": f"R{i:03d}", "m": m} for m in ENDS[-months:] for i in range(n)])
+    d["ser"], d["raw"], d["age"], d["traded"], d["tv_126"] = "EQ", 100.0, 500.0, 1.0, 1e9
+    for c in features.ML:
+        if c not in d:
+            d[c] = rng.random(len(d)) + 0.01
+    d["exec_open"], d["c"] = 100 + rng.random(len(d)), 100.0
+    return d
+
+
+def test_universe_filter_and_rank_order():
+    d = frame()
+    d.loc[0, "raw"], d.loc[1, "tv_126"], d.loc[2, "age"], d.loc[3, "ser"] = 4.0, 1e5, 100, "BZ"
+    keep = signals.in_universe(d, signals.FLOORS["LIQ"])
+    assert not keep[:4].any() and keep[4:].all()
+    u = signals.add_signals(d[keep])
+    roots = np.sort(d["root"].unique())
+    top = signals.rank_lists(u, "COMBO", roots)[ENDS[-1]]
+    month = u[u["m"] == ENDS[-1]].set_index("root")["COMBO"]
+    assert month[roots[top[0]]] == month.max() and len(top) == len(month)
+
+
+def test_ml_label_spans_open_to_open_and_training_is_purged(monkeypatch):
+    d = ml.add_label(frame(months=30))
+    a, b = d[(d["root"] == "R005") & d["m"].isin(ENDS[-30:-28])].sort_values("m")["exec_open"]
+    assert d[(d["root"] == "R005") & (d["m"] == ENDS[-30])]["fwd"].iat[0] == pytest.approx(b / a - 1)
+    seen = []
+
+    class Fake:
+        booster_ = type("B", (), {"feature_importance": staticmethod(lambda kind: np.ones(len(features.ML)))})
+
+        def __init__(self, **kw): ...
+        def fit(self, x, y):
+            seen.append(x.index)
+            return self
+
+        def predict(self, x):
+            return np.zeros(len(x))
+
+    import lightgbm
+    monkeypatch.setattr(lightgbm, "LGBMRegressor", Fake)
+    big = pd.concat([d.assign(root=d["root"] + str(i)) for i in range(4)], ignore_index=True)
+    score, _ = ml.walk_forward(big, first_year=2019)
+    assert big.loc[seen[0], "m"].max() < pd.Timestamp("2018-12-01")  # its label ends in early December
+    assert score[big["m"].dt.year == 2019].notna().all() and score[big["m"].dt.year < 2019].isna().all()
+
+
+def test_bootstrap_p_separates_signal_from_noise():
+    rng = np.random.default_rng(0)
+    assert study.bootstrap_p(0.02 + 0.03 * rng.standard_normal(200)) < 0.01
+    assert study.bootstrap_p(-0.01 + 0.03 * rng.standard_normal(200)) > 0.9
+
+
+def test_paper_log_is_append_only_and_refuses_hindsight(tmp_path):
+    d, m = frame(), ENDS[-1]
+    with pytest.raises(ValueError, match="hindsight"):
+        paper.make_decision(d, m, date(2020, 1, 20))
+    rec = paper.make_decision(d, m, date(2020, 1, 2))
+    path = tmp_path / "paper" / "log.jsonl"
+    paper.append(path, rec)
+    with pytest.raises(ValueError, match="append-only"):
+        paper.append(path, rec)
+    hold, buy, sell = paper.target_names(paper.read_log(path))
+    assert len(hold) == portfolio.N_NAMES and buy == hold and sell == []
+    assert paper.last_complete_month(ENDS, date(2019, 12, 31)) == ENDS[-2]
+
+
+def test_only_a_live_signal_may_tilt():
+    kw = dict(as_of=date(2027, 1, 1), holdings=["O'NEIL"], equity={"ret": 10.1, "vol": 21.6}, evidence={})
+    with pytest.raises(ValueError, match="only a live"):
+        contract.build(status="paper", views={"equity": 2}, **kw)
+    with pytest.raises(ValueError, match="may not exceed"):
+        contract.build(status="live", views={"equity": 25}, **kw)
+    sql = contract.to_sql(contract.build(status="paper", **kw))
+    assert "O''NEIL" in sql and sql.count(";") == 1
+
+
+def test_external_check_correlates_with_itself():
+    rng, d = np.random.default_rng(5), []
+    for i in range(300):
+        c = 100 * np.exp(np.cumsum(0.05 * rng.standard_normal(30)))
+        d.append(pd.DataFrame({"root": f"R{i:02d}", "m": ENDS[-30:], "c": c, "mom_12_1": rng.random(30), "tv_126": 1e8 + 1e6 * i,
+                               "traded": 1.0, "age": 500, "raw": 50.0}))
+    months = pd.concat(d, ignore_index=True)
+    zero = pd.DataFrame({"WML": 0.0, "MF": 0.0, "RF": 0.0}, index=[f"{m:%Y-%m}" for m in ENDS[-30:]])
+    first = study.external_check(months, zero, "2015-01-01")
+    assert list(first["series"]) == ["wml", "market"] and (first["months"] == 29).all() and (first["IIMA"] == 0).all()
