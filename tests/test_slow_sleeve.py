@@ -316,4 +316,6 @@ def test_capacity_is_set_by_the_thinner_names_and_today():
 
 
 def test_the_model_can_be_created_from_what_requirements_txt_installs():
-    ml.lgb.LGBMRegressor(**ml.PARAMS)  # raises without scikit-learn, which lightgbm doesn't install
+    import lightgbm
+
+    lightgbm.LGBMRegressor(**ml.PARAMS)  # raises without scikit-learn, which lightgbm doesn't install
