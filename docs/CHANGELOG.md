@@ -75,3 +75,6 @@
 - 2026-12-25 Scale review for a million users (Dynora `docs/SCALE.md`). InvestBot runs once for everyone; its limit is money, not servers: the Dynora row and the paper report now state the sleeve's capacity.
 - 2026-12-25 Digital twins (`slow twins`, `PREREG_twins.md`): 2,000 households x 180 settings through 2005-2026 and, from the first decision on, every paper month. Dynora's rule is copied exactly (400 cases from its engine in `tests/fixtures/dynora_rule.json`). Fourth paper book `MOMTREND`; all paper books earn T-bill interest on idle cash.
 - 2026-12-25 `docs/BENCHMARK.md`: where the books stand against the known momentum factor (no reliable extra), and four rungs up to a breakthrough.
+- 2026-12-26 Gold beside the stock books (`PREREG_mix.md`, `slow mix`): 9 of 9 mixes pass; the best one is mostly gold and joins the paper report as a watched line. Placebo: 2.7% of wrongly timed spells in cash did as well as the 10-month rule by Sharpe, 11.7% by worst fall.
+- 2026-12-26 Monthly Claude review: `slow review`, `tools/paper/review_prompt.md`, `docs/paper/reviews`. No tools, checked limits, numbers checked against the facts.
+- 2026-12-26 Fixed: the first data build stopped when the market-history site answered with a web page; the clerk took a crash for "nothing due".

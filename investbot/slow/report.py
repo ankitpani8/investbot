@@ -196,3 +196,38 @@ def _row(t: pd.DataFrame, wanted: dict) -> pd.Series:
     for k, v in wanted.items():
         t = t[t[k] == v]
     return t.iloc[0]
+
+
+def mix(tests: pd.DataFrame, gold: pd.DataFrame, placebo: pd.DataFrame, meta: dict) -> str:
+    """docs/research/mix_<month>.md."""
+    two, yes = "{:.2f}".format, lambda v: "–" if pd.isna(v) else "yes" if v else "no"
+    t = pd.DataFrame({
+        "stocks in": tests["book"], "mix (stocks/gold/T-bills)": tests["mix"], "return": tests["cagr"].map(pct), "volatility": tests["vol"].map(pct),
+        "worst fall": tests["worst_fall"].map(lambda x: pct(x, 0)), "Sharpe": tests["sharpe all"].map(two),
+        "2005–15": tests["sharpe 2005–15"].map(two), "2016–26": tests["sharpe 2016–26"].map(two),
+        "Sharpe under stress": tests["stressed"].map(lambda v: "–" if pd.isna(v) else two(v)),
+        "1 better in both halves": tests["halves"].map(yes), "2 q": tests["q"].map(lambda v: "–" if pd.isna(v) else f"{v:.3f}"),
+        "3 beats the index-fund mix": tests["beats_index_mix"].map(yes), "4 holds under stress": tests["holds_stress"].map(yes),
+        "passes": [("**yes**" if ok else "no") if pd.notna(p) else "–" for ok, p in zip(tests["passes"], tests["p"])],
+    })
+    real, shifted = placebo.iloc[0], placebo.iloc[1:]
+    as_good = {k: (shifted[k] >= real[k]).mean() for k in ("sharpe all", "worst_fall", "cagr")}
+    return "\n\n".join([
+        "# Gold and T-bills beside the stock books",
+        f"Generated {meta['date']}, returns to {meta['last']}. Rules: `PREREG_mix.md`, committed first. Reproduce with `python main.py slow mix`.",
+        "After costs and tax, the tax on rebalancing included; the tax on selling everything at the end is not. Two of these mixes had been looked at "
+        "before the plan was written, so a pass here is weaker evidence than it looks.",
+        "## Part A: nine tests", _table(t),
+        "Stress = the book keeps half its lead over the index and gold half its lead over the T-bill.",
+        "## How much of this is a bet on gold? (added after the results; not part of the registered test)", _table(gold.assign(**{
+            "average gold share": gold["average gold share"].map(lambda x: pct(x, 0)), "gold share now": gold["gold share now"].map(lambda x: pct(x, 0))})),
+        "RISK splits the money by volatility, and gold is the calmer one, so it holds more gold than shares. Return / Sharpe / worst fall if gold had kept its whole "
+        f"lead over T-bills ({pct(meta['gold_lead'])} a year here), half of it, or none. The smaller fall survives in every case; the higher Sharpe needs gold to go on earning.",
+        "## Part B: is the move to cash more than luck?",
+        f"The real 10-month rule on the momentum book: {pct(real['cagr'])} a year, Sharpe {two(real['sharpe all'])}, worst fall {pct(real['worst_fall'], 0)}. "
+        f"The same spells in cash at {len(shifted)} other times: middle result {pct(shifted['cagr'].median())}, Sharpe {two(shifted['sharpe all'].median())}, "
+        f"worst fall {pct(shifted['worst_fall'].median(), 0)}.",
+        _table(pd.DataFrame([{"measure": label, "wrong timing did at least as well": pct(as_good[k])} for k, label in
+                             (("sharpe all", "Sharpe"), ("worst_fall", "worst fall"), ("cagr", "return"))])),
+        "This says the signal was well timed on this history. It doesn't say it will be next time: the rule was known before, and 2008 counts for much of it.",
+    ]) + "\n"

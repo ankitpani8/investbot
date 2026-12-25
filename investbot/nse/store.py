@@ -165,3 +165,9 @@ class Store:
         return self._connect().execute(f"""
             select strftime(date, '%Y-%m') as ym, arg_max(close, date) as c from '{self.raw}' where symbol = ? group by 1 order by 1""",
             [symbol]).df().set_index("ym")["c"].astype(float)
+
+    def daily(self, roots: list[str], first: pd.Timestamp, last: pd.Timestamp) -> pd.DataFrame:
+        """Adjusted and raw closes of some companies between two sessions, both included."""
+        return self._connect().execute(f"""
+            select root, d, c, raw from '{self.panel}' where d between ? and ? and root in (select unnest(?)) order by root, d""",
+            [first, last, list(roots)]).df()

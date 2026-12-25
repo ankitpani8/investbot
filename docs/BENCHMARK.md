@@ -32,7 +32,9 @@ A monthly, long-only, taxed, unleveraged book can't get there, and trying would 
 
 ## What could move us up
 1. **More things that don't move together**, rather than a better single one. Gold had a correlation of about -0.1 with every book.
-   60% MOMTREND, 20% gold, 20% T-bills would have had a Sharpe of 0.88 and a worst fall of -21% (looked at after the fact: an idea to register, not a result).
+   Tested on 2026-12-26 (`docs/research/mix_2026-12.md`): 9 of 9 mixes pass. Shares and gold split by volatility reach Sharpe 1.00 and a worst fall
+   of -14% with MOMTREND, which would be rung 4 **if it happened live**. Three reasons not to celebrate: that mix is 56% gold on average; with gold earning
+   no more than T-bills the Sharpe is 0.70, below the book alone; and a plain index fund with gold already gets 0.72 and -21% without InvestBot.
 2. **New information**: published accounts of all companies, dated by filing. Prices alone are used up.
 3. **Fewer own goals**: yearly rebalancing, tax timing, not selling in a crash. Small, but certain.
 4. Not: more models or settings on the same prices.

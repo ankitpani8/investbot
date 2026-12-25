@@ -58,6 +58,7 @@ python main.py slow study            # the pre-registered study, about 3 minutes
 python main.py slow decide --dry-run # this month's ranking and the data checks; logs nothing
 python main.py slow risk             # the 12 risk-rule tests and the settings grid
 python main.py slow twins            # 360,000 digital twins under every setting, about 6 minutes
+python main.py slow mix              # gold and T-bills beside the books, about 5 minutes
 python main.py slow try              # backtest the settings you have now; keeps count of what was tried
 bash tools/start.sh                  # laptop: update, test, build data, start clerk and agents
 ```
@@ -85,7 +86,7 @@ bias fixed, a model with indicators as features.** Read `docs/DIRECTION.md` firs
 and the master plan. The research runs on the panel in `~/investbot_data/nse`, not on the SQLite DB.
 
 1. **Paper log.** The clerk (`tools/paper/monthly.sh`) logs one decision in the first 10 days of each month.
-   Agents never write, edit or back-fill `docs/paper/decisions.jsonl`.
+   Agents never write, edit or back-fill `docs/paper/decisions.jsonl`, `docs/paper/reviews` or `docs/paper/proposals`, and never start work from a proposal.
 2. **Pre-register before testing.** New rule, feature set or model: commit `docs/research/PREREG_<name>.md` (universe,
    costs, tax, benchmark, pass rule, number of tests) *before* the code that computes a result. One shot, null results are kept.
    Never edit an existing PREREG file above its last line.

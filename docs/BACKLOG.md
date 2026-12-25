@@ -8,6 +8,8 @@ Status: `[ ]` open Â· `[~]` in progress (put the agent branch name next to it) Â
 - [ ] **Human step (Ankit), once:** `git pull && bash tools/start.sh` (about 3 GB of downloads)
 - [x] Fall-reducing overlay (was task 700): 0 of 12 pre-registered rules pass, `docs/research/risk_rules_2026-12.md`
 - [ ] COMBO has tied scores for 40% of rows; the order of ties alone moves its backtest between 18.0% and 18.5% a year. A finer score needs a new pre-registration.
+- [x] Gold and T-bills beside the books: 9 of 9 pass, mostly by holding gold, `docs/research/mix_2026-12.md`
+- [x] Monthly Claude review (`slow review`); its first real run is after the second paper decision, in February 2027
 - [ ] 720-fundamentals-source, 740-smallest-capital (task files in `tools/agents/inbox/`)
 - [ ] First live check of the NSE downloads happens on Ankit's laptop: they could not be reached from the build session. Known unknown: the exact layout of the corporate-action file inside the PR zip. Without it, splits rest on the price test and small bonuses (1:3 or less) can be missed until `eod2_utils` catches up.
 - [ ] Dividends are left out of strategy returns (about 1% a year, understated). Rupee dividends exist from 2005 in the actions file, mostly for surviving names, so adding them naively would bring survivorship bias back.

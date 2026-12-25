@@ -37,6 +37,9 @@ distinguishable from luck (q 0.58). The trend signal is logged with each decisio
 **Digital twins (`twins_2026-12.md`)**: under every setting tried, an InvestBot book at half its historical lead helped the unlucky tenth of households
 or left them equal (within 0.01x). Yearly rebalancing made falls smaller without needing any edge. The test can't judge the size of the emergency fund.
 
+**Gold (`mix_2026-12.md`)** makes falls much smaller whatever it earns; it lifts the return per unit of risk only while it keeps beating T-bills.
+**The move to cash** is probably more than luck: of 264 wrongly timed versions, 7 had as good a Sharpe.
+
 **It is not a mass product.** The 30 names can absorb about Rs 150 crore in all. Scale review: `docs/SCALE.md` in the Dynora repo.
 
 ## Stages and gates
