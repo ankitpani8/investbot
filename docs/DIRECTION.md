@@ -32,6 +32,11 @@ makes 14.8% a year after tax, against 13.6% for the index. A 60% fall happened i
 10-month average, on the momentum rule: 22.0% a year after tax against 21.3%, worst fall -36% against -73%, but not
 distinguishable from luck (q 0.58). The trend signal is logged with each decision, so new months can settle it.
 
+**Is it a breakthrough? No** (`docs/BENCHMARK.md`): it is a careful version of the known momentum effect. That file sets the bar to beat.
+
+**Digital twins (`twins_2026-12.md`)**: under every setting tried, an InvestBot book at half its historical lead helped the unlucky tenth of households
+or left them equal (within 0.01x). Yearly rebalancing made falls smaller without needing any edge. The test can't judge the size of the emergency fund.
+
 **It is not a mass product.** The 30 names can absorb about Rs 150 crore in all. Scale review: `docs/SCALE.md` in the Dynora repo.
 
 ## Stages and gates

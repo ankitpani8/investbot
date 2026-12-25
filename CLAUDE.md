@@ -57,6 +57,7 @@ python main.py universe              # rebuild the all-NSE panel (git downloads,
 python main.py slow study            # the pre-registered study, about 3 minutes, read-only on the panel
 python main.py slow decide --dry-run # this month's ranking and the data checks; logs nothing
 python main.py slow risk             # the 12 risk-rule tests and the settings grid
+python main.py slow twins            # 360,000 digital twins under every setting, about 6 minutes
 python main.py slow try              # backtest the settings you have now; keeps count of what was tried
 bash tools/start.sh                  # laptop: update, test, build data, start clerk and agents
 ```

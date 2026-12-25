@@ -59,7 +59,7 @@ def render(result: dict, purchasable: list[dict], stress: pd.DataFrame, lag: dic
 
 
 def paper(*, date: str, last: str, failures: list[str], log: list[dict], results: pd.DataFrame, orders: pd.DataFrame,
-          hold: list[str], relevance: pd.DataFrame, capacity: float = 0.0) -> str:
+          hold: list[str], relevance: pd.DataFrame, capacity: float = 0.0, lives: pd.DataFrame | None = None) -> str:
     """The monthly paper report (docs/paper/REPORT.md)."""
     x = log[-1] if log else None
     parts = ["# Paper report", f"Written {date}, prices to {last}. Paper only: no order is placed anywhere. Not investment advice.",
@@ -70,11 +70,12 @@ def paper(*, date: str, last: str, failures: list[str], log: list[dict], results
         return "\n\n".join(parts + ["No decision logged yet."]) + "\n"
     parts += [
         f"## Results since the {log[0]['month_end']} month-end ({len(log)} decision{'s' * (len(log) != 1)})",
-        _table(results), "Whole shares, dated charges, slippage by liquidity, tax paid each April. The index has no dividends or fund fee. "
+        _table(results), "Whole shares, dated charges, slippage by liquidity, tax paid each April, T-bill interest on idle cash. The index has no dividends or fund fee. "
         "A few months say nothing about skill.",
         f"## Champion's portfolio after the {x['month_end']} decision", ", ".join(hold),
         f"Room: about Rs {capacity / 1e7:,.0f} crore in total can follow this list before its own orders move the prices.", "### Orders", _table(orders) if len(orders) else
         "None filled yet: they fill at the first open after the decision was logged.",
+        *_paper_lives(lives),
         "## What the model leans on now", ", ".join(f"{k} {100 * v:.0f}%" for k, v in x["model_leans_on"].items()),
         "## Which features have ranked next-month returns lately", _table(relevance),
         "Average monthly rank correlation. For reading, not for hand-picking features (PREREG_ml_v2.md).",
@@ -120,3 +121,78 @@ def risk(tests: pd.DataFrame, grid: pd.DataFrame, index: dict, meta: dict) -> st
         "## One setting changed at a time (descriptive; nothing is chosen from it)", _table(g),
     ]
     return "\n\n".join(parts) + "\n"
+
+
+def _setting(x) -> str:
+    equity = "index fund only" if x["book"] == "INDEX" else f"{x['share']}% of equity in {x['book']}"
+    return f"{x['emergency']} months, {equity}, {x['rebalance']}"
+
+
+def _lives(rows: list[tuple[str, pd.Series]]) -> str:
+    times = "{:.2f}×".format
+    return _table(pd.DataFrame([{
+        "setting": name, "unlucky tenth": times(x["unlucky"]), "middle": times(x["middle"]), "lucky tenth": times(x["lucky"]),
+        "lost buying power": pct(x["lost_money"], 0), "worst fall, middle": pct(x["usual_fall"], 0), "worst fall, 1 in 20": pct(x["fall"], 0),
+        "goals met": pct(x["goals_met"]), "ran out of money": pct(x["broke"]), "sold shares when jobless": pct(x["forced"]),
+    } for name, x in rows]))
+
+
+def _paper_lives(lives: pd.DataFrame | None) -> list[str]:
+    if lives is None:
+        return []
+    base = {"risk": "balanced", "emergency": 6, "book": "INDEX", "share": 0, "rebalance": "new money only"}
+    rows = [("today's default", _row(lives, base))]
+    rows += [(f"{s}% of equity in {b}", _row(lives, base | {"book": b, "share": s})) for b in ("COMBO", "MOMVOL", "MOMTREND") for s in (25, 40, 60)]
+    return ["## Digital twins since the first decision (balanced; 360,000 in all)", _lives(rows),
+            "No default is changed from this table before 24 months (PREREG_twins.md)."]
+
+
+def twins(scores: dict, choice: dict, whole: dict, meta: dict) -> str:
+    """docs/research/twins_<month>.md. ``scores``: (edge, half) -> table of ``twins.score``."""
+    names = {"early": "2005–2015 (chosen on)", "late": "2016–2026 (checked on)"}
+    parts = [
+        "# Digital twins: which settings hold up for whom",
+        f"Generated {meta['date']}, returns to {meta['last']}. Rules: `PREREG_twins.md`, committed first. Reproduce with `python main.py slow twins`.",
+        f"{meta['households']:,} invented households x {meta['settings']} settings = {meta['households'] * meta['settings']:,} twins, each living four "
+        "stretches of 5 to 11 years: a real one and a resampled one in each half. All of them share one market history, so the number of twins "
+        "is not evidence for an edge.",
+        "Figures are real final wealth plus what was paid out, per real rupee put in. Taxes and costs are paid. Books keep **half** their lead over the index unless stated.",
+        "## What this test can't tell",
+        "- **Emergency money.** Hardly any household ran out of money or missed its goal under *any* setting, because in this test everything a household "
+        "owns can be sold to help. So it can't judge 3 against 6 or 12 months; it only sees that cash earns less. The rule's pick of 3 months is not evidence. "
+        "**Six months stays.**\n"
+        "- **The edge.** The three books were found on this same history. Halving their lead is a guess at the honest size, not a measurement.",
+        "## One pot of Rs 10 lakh through all of it (2005 to today; nothing added, six months rule not needed)",
+        _table(pd.DataFrame([{
+            "risk": r, "equity in": "index fund" if b == "INDEX" else f"{s}% {b}", "rebalance": how,
+            **{f"{label}": f"{pct(x['cagr'])} / {pct(x['fall'], 0)}" for k, label in ((0.0, "no lead: return / worst real fall"), (0.5, "half the lead"), (1.0, "the full lead"))
+               for x in [_row(whole[k], {"risk": r, "book": b, "share": s, "rebalance": how})]},
+        } for r in ("balanced", "growth") for b, s in (("INDEX", 0), ("COMBO", 60), ("MOMVOL", 60), ("MOMTREND", 25), ("MOMTREND", 60)) for how in ("new money only", "yearly")])),
+        "Returns are nominal, after tax and costs.",
+        "## The settings the registered rule picks",
+    ]
+    for risk, c in choice.items():
+        verdict = "**confirmed on the second half**" if c["confirmed"] else "**not confirmed: the present default stays**"
+        parts += [f"### {risk.capitalize()}: {_setting(c['pick'])}: {verdict}",
+                  f"{c['eligible']} of 60 settings were within the limits on the first half.",
+                  _lives([(f"{names[h]}: {who}", c[key]) for h, a, b in (("early", "early", "early_base"), ("late", "late", "late_base"))
+                          for who, key in (("chosen", a), ("today's default", b))])]
+    pick = choice["balanced"]["pick"]
+    parts += ["## What if the books' lead disappears, or lasts in full? (balanced, the chosen setting)", _lives([
+        (f"{names[h][:9]}, {label}", _row(scores[k, h], pick)) for h in names for k, label in ((0.0, "no lead"), (0.5, "half"), (1.0, "in full"))])]
+    base = {"risk": "balanced", "emergency": 6, "book": "INDEX", "share": 0, "rebalance": "new money only"}
+    late = scores[0.5, "late"]
+    def change(**kw):
+        return _row(late, base | kw)
+    one = [("today's default", change())]
+    one += [(f"emergency money {m} months", change(emergency=m)) for m in (3, 12)] + [("yearly rebalance", change(rebalance="yearly"))]
+    one += [(f"{s}% of equity in {b}", change(book=b, share=s)) for b in ("COMBO", "MOMVOL", "MOMTREND") for s in (25, 40, 60)]
+    parts += ["## One setting changed at a time (balanced, 2016–2026)", _lives(one)]
+    parts += ["## The same table for 2005–2015, which holds 2008", _lives([(n, _row(scores[0.5, "early"], {k: x[k] for k in base})) for n, x in one])]
+    return "\n\n".join(parts) + "\n"
+
+
+def _row(t: pd.DataFrame, wanted: dict) -> pd.Series:
+    for k, v in wanted.items():
+        t = t[t[k] == v]
+    return t.iloc[0]

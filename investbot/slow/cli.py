@@ -13,7 +13,7 @@ import pandas as pd
 
 from investbot.nse import audit
 from investbot.nse.store import DECISIONS, Store
-from investbot.slow import contract, metrics, ml, overlays, paper, portfolio, report, risk, settings, signals, study
+from investbot.slow import contract, metrics, ml, overlays, paper, portfolio, report, risk, settings, signals, study, twins
 
 # geometric mean of Rm - Rf since January 1994 is 4.8% a year (IIMA library, Sep 2026)
 MARKET_PREMIUM = settings.S["assumptions"]["market_premium"]
@@ -112,6 +112,56 @@ def cmd_risk(args) -> None:
     print(text)
 
 
+GOLD_INTL = Path(__file__).resolve().parents[1] / "config" / "asset_history" / "gold_intl_monthly.csv"
+FUND_FEE = 0.003  # a year, taken from the index
+
+
+def _twin_returns(store: Store, ctx: risk.Context) -> twins.Returns:
+    """Monthly returns since January 2005: index, debt, gold, cash, international, and every book at every size."""
+    ends = ctx.market.ends[ctx.market.ends >= pd.Timestamp("2004-12-01")]
+    level = store.market_level(ends)
+    weights = overlays.month_weights(ctx.universe, ctx.market.ends)
+    on = overlays.trend_on(overlays.market_monthly(ctx.months, weights))
+    trend = {m: 1.0 if on.get(m, True) else 0.0 for m in ctx.market.ends}
+    navs, kept = [], []
+    for book in twins.BOOKS:
+        rules = {"exposure": trend} if book == "MOMTREND" else {}
+        ranks = ctx.ranks("MOMVOL" if book == "MOMTREND" else book)
+        runs = [ctx.run(ranks, capital=size, **rules)[0] for size in twins.BANDS]
+        navs.append([study.monthly(r.nav).to_numpy() for r in runs])
+        kept.append(np.mean([r.final / r.nav.iloc[-1] for r in runs]))
+    months = [f"{m:%Y-%m}" for m in ends[1:]]
+    other = pd.read_csv(GOLD_INTL, index_col="m").reindex(months)
+    for name, etf in (("gold", "GOLDBEES"), ("intl", "MON100")):  # months after the shipped history
+        if other[name].isna().any():
+            c = store.etf_months(etf)
+            r = c / c.shift() - 1
+            other[name] = other[name].fillna(r.where(r.abs() < 0.3)).fillna(0.0)
+    rate = ctx.rates.reindex(ends[1:]).to_numpy()
+    return twins.Returns(months, study.monthly(level).to_numpy() - FUND_FEE / 12, rate, other["gold"].to_numpy(),
+                         rate * (1 - settings.S["assumptions"]["cash_tax"]), other["intl"].to_numpy(), np.array(navs), np.array(kept))
+
+
+def cmd_twins(args) -> None:
+    store = Store()
+    ret = _twin_returns(store, _context(store))
+    homes, table = twins.households(args.households), twins.settings()
+    half = ret.months.index("2016-01")
+    spans = {"early": (0, half), "late": (half, len(ret.months))}
+    scores, whole = {}, {k: twins.lump_sum(ret.with_edge(k)) for k in (0.0, 0.5, 1.0)}
+    for k in (0.5, 1.0, 0.0):
+        for span, (a, b) in spans.items():
+            runs = [twins.live(homes, table, ret.with_edge(k), twins.paths(homes, a, b, again)) for again in (False, True)]
+            scores[k, span] = twins.score(runs, table)
+    text = report.twins(scores, {r: twins.choose(scores[0.5, "early"], scores[0.5, "late"], r) for r in twins.TARGETS}, whole, {
+        "date": date.today().isoformat(), "last": ret.months[-1], "households": args.households, "settings": len(table)})
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    pd.concat({f"{k}|{s}": t for (k, s), t in scores.items()}, names=["run"]).to_csv(store.folder / "twins.csv")
+    print(text)
+
+
 def cmd_try(_args) -> None:
     """Backtest the current settings and remember the result, so that tries can be compared and counted."""
     store = Store()
@@ -173,14 +223,36 @@ def cmd_decide(args) -> None:
     print(f"BUY ({len(buy)}): {', '.join(buy) or '-'}\nSELL ({len(sell)}): {', '.join(sell) or '-'}")
 
 
+def _paper_twins(store: Store, navs: dict[str, pd.Series], index: pd.Series, rates: pd.Series) -> pd.DataFrame | None:
+    """The registered households, all starting at the first paper decision, on the paper books' own results."""
+    ends = index.index
+    if len(ends) < 2:
+        return None
+    etf = {}
+    for name, symbol in (("gold", "GOLDBEES"), ("intl", "MON100")):
+        c = store.etf_months(symbol)
+        r = (c / c.shift() - 1).reindex([f"{m:%Y-%m}" for m in ends[1:]])
+        etf[name] = r.where(r.abs() < 0.3).fillna(0.0).to_numpy()  # a bigger jump is a unit split, not a return
+    rate = rates.reindex(ends[1:]).to_numpy()
+    books = np.array([[study.monthly(navs[b]).to_numpy()] * len(twins.BANDS) for b in twins.BOOKS])
+    ret = twins.Returns([f"{m:%Y-%m}" for m in ends[1:]], study.monthly(index).to_numpy() - FUND_FEE / 12, rate, etf["gold"],
+                        rate * (1 - settings.S["assumptions"]["cash_tax"]), etf["intl"], books, np.ones(len(twins.BOOKS)))
+    longest = max(len(ends), 132)
+    return twins.score([twins.since(twins.households(longest=longest), twins.settings(), ret)], twins.settings())
+
+
 def cmd_paper(_args) -> None:
     store = Store()
     months, sessions, log = store.months(), store.sessions(), paper.read_log(store.decisions)
-    rows, orders, hold = [], pd.DataFrame(), []
+    rows, orders, hold, lives = [], pd.DataFrame(), [], None
     if log:
         market = portfolio.Market.from_months(months, sessions)
-        for s in paper.STRATEGIES:
-            run = paper.replay(log, market, sessions, store.opens_on, s)
+        rates = metrics.monthly_rates(store.iima(), market.ends)
+        cash = {m: float(r) * (1 - settings.S["assumptions"]["cash_tax"]) for m, r in rates.items()}
+        navs = {}
+        for s in paper.BOOKS:
+            run = paper.replay(log, market, sessions, store.opens_on, s, cash)
+            navs[s] = run.nav
             rows.append({"book": paper.NAMES[s], "value": f"Rs {run.nav.iloc[-1]:,.0f}",
                          "return": report.pct(run.nav.iloc[-1] / portfolio.CAPITAL - 1), "worst fall": report.pct(study.drawdown(run.nav)),
                          "costs": f"Rs {sum(o[5] for o in run.orders):,.0f}"})
@@ -194,13 +266,14 @@ def cmd_paper(_args) -> None:
         rows.append({"book": "NIFTY 500 (price index)", "value": f"Rs {portfolio.CAPITAL * n.iloc[-1] / n.iloc[0]:,.0f}",
                      "return": report.pct(n.iloc[-1] / n.iloc[0] - 1), "worst fall": report.pct(study.drawdown(n)), "costs": "–"})
         hold = paper.target_names(log)[0]
+        lives = _paper_twins(store, navs, n, rates)
     r = paper.feature_relevance(months)
     r = r.reindex(r["recent"].abs().sort_values(ascending=False).index).head(10)
     table = pd.DataFrame({"feature": r.index, "last 36 months": r["recent"].map("{:+.3f}".format), "before": r["before"].map("{:+.3f}".format),
                           "t (36 months)": r["t_recent"].map("{:+.1f}".format)})
     text = report.paper(date=_now().astimezone(paper.IST).date().isoformat(), last=f"{sessions[-1]:%Y-%m-%d}", failures=_checks(store, months, log), log=log,
                         results=pd.DataFrame(rows), orders=orders, hold=hold, relevance=table,
-                        capacity=paper.capacity(months, hold) if hold else 0.0)
+                        capacity=paper.capacity(months, hold) if hold else 0.0, lives=lives)
     out = store.decisions.with_name("REPORT.md")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text)
@@ -250,6 +323,10 @@ def cmd_slow(argv: list[str]) -> None:
     r = sub.add_parser("risk", help="run the risk-rule tests and the settings grid; write the report")
     r.add_argument("--out", default="docs/research/risk_rules_2026-12.md")
     r.set_defaults(run=cmd_risk)
+    t = sub.add_parser("twins", help="invented households through 2005-2026 under every setting; write the report (about 6 minutes)")
+    t.add_argument("--households", type=int, default=twins.HOUSEHOLDS)
+    t.add_argument("--out", default="docs/research/twins_2026-12.md")
+    t.set_defaults(run=cmd_twins)
     sub.add_parser("try", help="backtest the current settings and compare with earlier tries").set_defaults(run=cmd_try)
     k = sub.add_parser("dynora", help="print the row for Dynora's signals table")
     k.add_argument("--json", action="store_true")

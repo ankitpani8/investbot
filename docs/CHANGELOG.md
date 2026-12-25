@@ -73,3 +73,5 @@
 - 2026-12-25 NSE download tested live (243 sessions of 2026). Fixed: closed days answered with a copy of the last session were counted as sessions; a second build failed because DuckDB's own scratch file had the same name as ours.
 - 2026-12-25 Family Kosh is now Dynora: `slow kosh` is `slow dynora`, `docs/DYNORA_CONTRACT.md`.
 - 2026-12-25 Scale review for a million users (Dynora `docs/SCALE.md`). InvestBot runs once for everyone; its limit is money, not servers: the Dynora row and the paper report now state the sleeve's capacity.
+- 2026-12-25 Digital twins (`slow twins`, `PREREG_twins.md`): 2,000 households x 180 settings through 2005-2026 and, from the first decision on, every paper month. Dynora's rule is copied exactly (400 cases from its engine in `tests/fixtures/dynora_rule.json`). Fourth paper book `MOMTREND`; all paper books earn T-bill interest on idle cash.
+- 2026-12-25 `docs/BENCHMARK.md`: where the books stand against the known momentum factor (no reliable extra), and four rungs up to a breakthrough.

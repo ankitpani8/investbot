@@ -159,3 +159,9 @@ class Store:
                   from r window w as (partition by root order by d))
             select root, strftime(d, '%Y-%m') as ym, mom_6_1, mom_9_1, mom_12_0, vol_126 from f
             qualify row_number() over (partition by root, strftime(d, '%Y-%m') order by d desc) = 1""").df()
+
+    def etf_months(self, symbol: str) -> pd.Series:
+        """Month-end closes of an exchange-traded fund from NSE's own files, unadjusted."""
+        return self._connect().execute(f"""
+            select strftime(date, '%Y-%m') as ym, arg_max(close, date) as c from '{self.raw}' where symbol = ? group by 1 order by 1""",
+            [symbol]).df().set_index("ym")["c"].astype(float)

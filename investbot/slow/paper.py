@@ -22,9 +22,11 @@ import pandas as pd
 from investbot.slow import features, ml, overlays, portfolio, settings, signals
 
 CHAMPION, UNIVERSE = settings.S["paper"]["champion"], settings.S["paper"]["universe"]
-STRATEGIES = ("COMBO", "MOMVOL", "MODEL")
-_LABELS = {"COMBO": "momentum + low volatility", "MOMVOL": "momentum / volatility", "MODEL": "the model, refitted monthly"}
-NAMES = {s: f"{'Champion' if s == CHAMPION else 'Challenger'}: {_LABELS[s]}" for s in STRATEGIES}
+STRATEGIES = ("COMBO", "MOMVOL", "MODEL")  # each has its own ranking in the log
+BOOKS = (*STRATEGIES, "MOMTREND")  # MOMTREND: MOMVOL's ranking, all in cash after a month-end below the market's 10-month average
+_LABELS = {"COMBO": "momentum + low volatility", "MOMVOL": "momentum / volatility", "MODEL": "the model, refitted monthly",
+           "MOMTREND": "momentum / volatility, in cash below the 10-month average (watched only)"}
+NAMES = {s: f"{'Champion' if s == CHAMPION else 'Challenger'}: {_LABELS[s]}" for s in BOOKS}
 MAX_AGE_DAYS = settings.S["paper"]["max_days_late"]
 IST, OPENS = timezone(timedelta(hours=5, minutes=30)), time(9, 15)
 
@@ -105,23 +107,27 @@ def fill_day(logged_at: str, sessions: pd.DatetimeIndex) -> pd.Timestamp | None:
     return sessions[i] if i < len(sessions) else None
 
 
-def replay(log: list[dict], market: portfolio.Market, sessions: pd.DatetimeIndex, opens_on, strategy: str = CHAMPION) -> portfolio.Run:
+def replay(log: list[dict], market: portfolio.Market, sessions: pd.DatetimeIndex, opens_on, strategy: str = CHAMPION,
+           cash_rate: dict | None = None) -> portfolio.Run:
     """Paper results from the first logged month to the newest price, whole shares, costs and tax included.
 
     ``opens_on(day)``: adjusted opens of that session as a Series by company.
     """
     col = {r: i for i, r in enumerate(market.roots)}
     place = {f"{m:%Y-%m}": i for i, m in enumerate(market.ends)}
+    ranking = "MOMVOL" if strategy == "MOMTREND" else strategy
     fill, exec_day, ranks = market.fill.copy(), list(market.exec_day), {}
     for x in log:
         t = place[x["month_end"][:7]]
-        ranks[market.ends[t]] = np.array([col[r] for r, _ in x[strategy] if r in col], dtype=int)
+        ranks[market.ends[t]] = np.array([col[r] for r, _ in x[ranking] if r in col], dtype=int)
         day = fill_day(x["logged_at"], sessions)
         fill[t] = np.nan if day is None else opens_on(day).reindex(market.roots).to_numpy(float)
         if day is not None:
             exec_day[t] = day.date()
     m = replace(market, fill=fill, exec_day=exec_day)
-    return portfolio.simulate(m, ranks, f"{min(ranks):%Y-%m-%d}", whole_shares=True)
+    exposure = None if strategy != "MOMTREND" else {
+        market.ends[place[x["month_end"][:7]]]: float(x["market_above_10m_average"]) for x in log}
+    return portfolio.simulate(m, ranks, f"{min(ranks):%Y-%m-%d}", whole_shares=True, exposure=exposure, cash_rate=cash_rate)
 
 
 def target_names(log: list[dict], strategy: str = CHAMPION) -> tuple[list[str], list[str], list[str]]:
