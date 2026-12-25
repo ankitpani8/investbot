@@ -55,6 +55,8 @@ python main.py status                # DB row counts
 python main.py ingest                # incremental ingest, hits yfinance (--full: full history; --members: past index members)
 python main.py universe              # rebuild the all-NSE panel (git downloads, human step; --no-fetch is offline)
 python main.py slow study            # the pre-registered study, about 3 minutes, read-only on the panel
+python main.py slow decide --dry-run # this month's ranking and the data checks; logs nothing
+bash tools/start.sh                  # laptop: update, test, build data, start clerk and agents
 ```
 
 ## Build order (Phase 2 and on)
@@ -79,14 +81,15 @@ Ankit decided the direction: **monthly decisions (weekly at most), slow factors,
 bias fixed, a model with indicators as features.** Read `docs/DIRECTION.md` first; it overrides the build order above
 and the master plan. The research runs on the panel in `~/investbot_data/nse`, not on the SQLite DB.
 
-1. **Paper log.** One `python main.py slow decide` in the first 10 days of each month. A human or the workflow runs it.
+1. **Paper log.** The clerk (`tools/paper/monthly.sh`) logs one decision in the first 10 days of each month.
    Agents never write, edit or back-fill `docs/paper/decisions.jsonl`.
 2. **Pre-register before testing.** New rule, feature set or model: commit `docs/research/PREREG_<name>.md` (universe,
    costs, tax, benchmark, pass rule, number of tests) *before* the code that computes a result. One shot, null results are kept.
    Never edit an existing PREREG file above its last line.
 3. **The judge is fixed:** `investbot/slow/portfolio.py` (after slippage, charges and tax) against an index fund. Don't loosen
    it to make something pass. A model replaces the simple rule only by beating it there.
-4. **Allowed research now:** the fall-reducing overlay, a low-turnover model, a point-in-time fundamentals source.
+4. **Allowed research now:** the fall-reducing overlay, the smallest workable capital, a point-in-time fundamentals source. No third model on
+   the same price features: two have failed. A new model needs new information first.
 5. **Parked, don't schedule:** intraday or daily technical scoring, regime labels, multi-timeframe, sentiment, Black-Litterman,
    PID execution, any tuning of TECH_SCORE. Also blocked tasks 080, 090, 100-technical-batch-scoring, 370 and 380.
 6. **Fundamentals must be point-in-time**: a filing counts only from its publication date, or period end + 45 days (quarterly) /

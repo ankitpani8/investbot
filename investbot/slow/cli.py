@@ -89,16 +89,20 @@ def cmd_study(args) -> None:
     print(f"written: {out}")
 
 
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
 def _checks(store: Store, months: pd.DataFrame, log: list[dict]) -> list[str]:
     breadth = store.breadth()
     external = study.external_check(months, store.iima()) if (store.folder / "iima_market.csv").exists() else None
     held = paper.target_names(log)[0] if log else []
     priced = set(months.loc[months["m"] == months["m"].max(), "symbol"])
-    return audit.hard_checks(pd.DatetimeIndex(breadth.index), breadth, external, date.today(), [x for x in held if x not in priced])
+    return audit.hard_checks(pd.DatetimeIndex(breadth.index), breadth, external, _now().astimezone(paper.IST).date(), [x for x in held if x not in priced])
 
 
 def cmd_decide(args) -> None:
-    store, now = Store(), datetime.now(timezone.utc)
+    store, now = Store(), _now()
     months, log = store.months(), paper.read_log(store.decisions)
     if args.dry_run:
         m = pd.Timestamp(np.sort(months["m"].unique())[-1])
@@ -113,6 +117,9 @@ def cmd_decide(args) -> None:
     m = paper.last_complete_month(pd.DatetimeIndex(np.sort(months["m"].unique())), now)
     if paper.is_logged(log, m):
         print(f"{m:%Y-%m} is already logged; nothing to do.")
+        return
+    if (now.astimezone(paper.IST).date() - m.date()).days > paper.MAX_AGE_DAYS:
+        print(f"{m:%Y-%m} was not logged in time and never will be: a late decision would be hindsight. The book holds.")
         return
     failures = _checks(store, months, log)
     if failures:
@@ -133,14 +140,13 @@ def cmd_paper(_args) -> None:
             run = paper.replay(log, market, sessions, store.opens_on, s)
             rows.append({"book": paper.NAMES[s], "value": f"Rs {run.nav.iloc[-1]:,.0f}",
                          "return": report.pct(run.nav.iloc[-1] / portfolio.CAPITAL - 1), "worst fall": report.pct(study.drawdown(run.nav)),
-                         "costs": f"Rs {run.costs:,.0f}"})
+                         "costs": f"Rs {sum(o[5] for o in run.orders):,.0f}"})
             if s == paper.CHAMPION and run.orders:
                 symbol = months.sort_values("m").groupby("root")["symbol"].last()
-                day = max(o[0] for o in run.orders if o[0] <= sessions[-1].date())
-                final = run.nav.index[-1].date()
+                day = max(o[0] for o in run.orders)
                 orders = pd.DataFrame([
                     {"date": o[0], "side": o[1], "company": symbol[market.roots[o[2]]], "shares": f"{o[3]:.0f}", "price": f"{o[4]:,.2f}",
-                     "value": f"Rs {o[3] * o[4]:,.0f}"} for o in run.orders if o[0] == day and not (o[0] == final and o[1] == "SELL")])
+                     "value": f"Rs {o[3] * o[4]:,.0f}"} for o in run.orders if o[0] == day])
         n = store.index_level("nifty 500").reindex(run.nav.index, method="ffill")
         rows.append({"book": "NIFTY 500 (price index)", "value": f"Rs {portfolio.CAPITAL * n.iloc[-1] / n.iloc[0]:,.0f}",
                      "return": report.pct(n.iloc[-1] / n.iloc[0] - 1), "worst fall": report.pct(study.drawdown(n)), "costs": "–"})
@@ -149,7 +155,7 @@ def cmd_paper(_args) -> None:
     r = r.reindex(r["recent"].abs().sort_values(ascending=False).index).head(10)
     table = pd.DataFrame({"feature": r.index, "last 36 months": r["recent"].map("{:+.3f}".format), "before": r["before"].map("{:+.3f}".format),
                           "t (36 months)": r["t_recent"].map("{:+.1f}".format)})
-    text = report.paper(date=date.today().isoformat(), last=f"{sessions[-1]:%Y-%m-%d}", failures=_checks(store, months, log), log=log,
+    text = report.paper(date=_now().astimezone(paper.IST).date().isoformat(), last=f"{sessions[-1]:%Y-%m-%d}", failures=_checks(store, months, log), log=log,
                         results=pd.DataFrame(rows), orders=orders, hold=hold, relevance=table)
     out = store.decisions.with_name("REPORT.md")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -159,7 +165,7 @@ def cmd_paper(_args) -> None:
 
 def cmd_due(_args) -> None:
     """Exit 0 when the paper clerk has something to do: a month to log (days 1 to 10) or a report over a week old."""
-    log, report_file, today = paper.read_log(DECISIONS), DECISIONS.with_name("REPORT.md"), datetime.now(paper.IST).date()
+    log, report_file, today = paper.read_log(DECISIONS), DECISIONS.with_name("REPORT.md"), _now().astimezone(paper.IST).date()
     month = pd.Timestamp(today) - pd.offsets.MonthEnd(1)
     unlogged = today.day <= paper.MAX_AGE_DAYS and not paper.is_logged(log, month)
     written = re.search(r"Written (\d{4}-\d\d-\d\d)", report_file.read_text()) if report_file.exists() else None

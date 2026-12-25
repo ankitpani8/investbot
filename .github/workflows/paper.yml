@@ -1,29 +1,36 @@
-# Logs the month's paper decision so the record doesn't depend on a laptop being on. No orders, no broker, no secrets.
-# Manual for now: Actions -> Paper decision -> Run workflow, on days 1 to 10 of a month.
-# To make it automatic, uncomment the schedule (days 2 and 5; the second run does nothing if the first worked).
+# Optional stand-in for the laptop's paper clerk (tools/paper/monthly.sh). No orders, no broker, no secrets.
+# Manual: Actions -> Paper decision -> Run workflow. It downloads NSE's public daily files from GitHub's servers.
+# If the laptop is often off, add a schedule under `on:`, for example   schedule: [{cron: "17 2 1-5 * *"}]   (07:47 in India)
 name: Paper decision
 on:
   workflow_dispatch:
-  # schedule:
-  #   - cron: "17 3 2,5 * *"
 permissions:
   contents: write
 concurrency: paper
 jobs:
   decide:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/investbot_data/nse/raw_history.parquet
+            ~/investbot_data/nse/reference.parquet
+            ~/investbot_data/nse/bhav_recent
+          key: nse-${{ github.run_id }}
+          restore-keys: nse-
       - run: pip install -r requirements.txt
       - run: python main.py universe
       - run: python main.py slow decide
-      - run: python main.py slow paper
-      - run: |
-          git config user.name "InvestBot paper log"
+      - if: always()
+        run: python main.py slow paper && cat docs/paper/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        run: |
+          git config user.name "InvestBot paper clerk"
           git config user.email "actions@users.noreply.github.com"
           git add docs/paper
-          git diff --cached --quiet || git commit -m "Paper decision $(date -u +%Y-%m)"
-          git push
+          git diff --cached --quiet || { git commit -m "Paper log $(date -u +%F)"; git push; }

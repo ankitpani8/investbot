@@ -92,7 +92,7 @@ class Run:
     trades: int
     holdings: dict = field(default_factory=dict)  # month-end -> names held after the rebalance
     realised: list = field(default_factory=list)
-    orders: list = field(default_factory=list)  # (day, side, column, quantity, price, cost)
+    orders: list = field(default_factory=list)  # rebalancing only: (day, side, column, quantity, price, cost)
 
 
 def _order_cost(side: str, value: float, day: date):
@@ -213,6 +213,7 @@ def simulate(
         held_log[market.ends[t]] = sorted(lots)
 
     series = pd.Series(nav)
+    placed = list(orders)  # without the closing sale below, which only values the book
     day = market.ends[t1].date()
     for r in list(lots):
         s = slip[t1, r]
@@ -224,8 +225,9 @@ def simulate(
         due += settle(tax_rules.fiscal_year(day))
         cash, tax_paid = cash - due, tax_paid + due
     years = (market.ends[t1] - market.ends[t0]).days / 365.25
-    return Run(series, cash, (max(cash, 0) / capital) ** (1 / years) - 1,
-               traded_value / 2 / series.mean() / years, costs, tax_paid, n_trades, held_log, realised, orders)
+    # on the day a paper book opens no time has passed: no yearly figures yet
+    return Run(series, cash, (max(cash, 0) / capital) ** (1 / years) - 1 if years else 0.0,
+               traded_value / 2 / series.mean() / years if years else 0.0, costs, tax_paid, n_trades, held_log, realised, placed)
 
 
 def index_buy_and_hold(level: pd.Series, *, tax: bool = True, capital: float = CAPITAL) -> tuple[float, float]:

@@ -16,7 +16,7 @@ slice of that equity**, and proves it on paper before a rupee follows it.
 ## What the evidence says (`docs/research/slow_factors_2026-12.md`)
 - Five of ten pre-registered tests pass. The survivors are all momentum adjusted for risk, or momentum plus low volatility.
 - The machine-learning model ranks companies slightly better than the rule on the wide universe, and hands the gain back by
-  trading five times as much. **The rule stays; the model has to earn its place.**
+  trading five times as much. A second one trades less and still doesn't win. **The rule stays; a model has to earn its place.**
 - Low volatility alone and closeness to the 52-week high do not beat the index after tax.
 
 **The sleeve:** `COMBO` on `LIQ`: 30 companies, equal parts steady momentum and low volatility, checked monthly.
@@ -43,11 +43,21 @@ makes 14.8% a year after tax, against 13.6% for the index. A 60% fall happened i
 4. **Stop rule:** back to paper if the sleeve trails the index by more than 15 points over 36 months, or a data error
    changed a decision.
 
+## How it follows the market without fooling itself
+Each month the model is refitted on everything known by then and logged beside the champion, with a table of the features that
+have mattered lately. It may replace the champion only under the rule in `docs/research/PREREG_ml_v2.md`, once a year, with
+Ankit's approval. Two models have been tried so far; neither beat the simple rule (`docs/research/ml_v2_2026-12.md`).
+
+## The monthly routine
+`tools/paper/monthly.sh` (daily Windows task, or the agents' runner every 3 hours) refreshes NSE's own files, runs the data audit,
+logs the decision on days 1 to 10, writes `docs/paper/REPORT.md` and pushes both. Orders fill at the first open after the log entry.
+A failed audit logs nothing. A month missed is not made up later; the book holds.
+
 ## Next, in this order
-1. Paper log every month (the only thing with a deadline).
+1. Paper log every month (the only thing with a deadline; first one 1 to 10 January 2027).
 2. A fall-reducing overlay, pre-registered: the 60% drawdown is the sleeve's worst feature.
-3. Point-in-time quality and value for all companies. Needs a data source; see `DECISIONS_PENDING.md`.
-4. A model trained for low turnover. Same data, same judge, one shot.
+3. Point-in-time quality and value for all companies: new information, where more models on the same prices have stopped helping.
+4. The smallest amount of money the sleeve works with.
 5. Gold and debt tilts for Kosh, only if a pre-registered test passes.
 
 ## Parked

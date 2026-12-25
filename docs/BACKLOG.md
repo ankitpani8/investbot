@@ -4,10 +4,10 @@ Status: `[ ]` open Â· `[~]` in progress (put the agent branch name next to it) Â
 
 ## Slow-factor sleeve (the current work, see DIRECTION.md)
 - [x] All-NSE panel, monthly features, simulator, pre-registered study, ML baseline, paper log, Kosh contract (2026-12-25)
-- [ ] **Human step (Ankit), once:** `pip install -r requirements.txt && python main.py universe` (about 3 GB of downloads, 5 to 15 minutes)
-- [ ] **Monthly, days 1 to 10:** `python main.py universe && python main.py slow decide`, then commit `docs/paper/decisions.jsonl`; or turn on the schedule in `.github/workflows/paper.yml`
-- [ ] 700-drawdown-overlay, 710-low-turnover-model, 720-fundamentals-source, 730-panel-audit (task files in `tools/agents/inbox/`)
-- [ ] The raw mirrors stop on 2025-12-31. Since then the panel uses the adjusted feed and keeps names it later drops. If that feed stops, read NSE's daily UDiFF bhavcopies directly.
+- [x] Low-turnover model (fails, kept as challenger), data audit, NSE's own daily files since 2026-01-01, paper clerk and report (2026-12-25)
+- [ ] **Human step (Ankit), once:** `git pull && bash tools/start.sh` (about 3 GB of downloads)
+- [ ] 700-drawdown-overlay, 720-fundamentals-source, 740-smallest-capital (task files in `tools/agents/inbox/`)
+- [ ] First live check of the NSE downloads happens on Ankit's laptop: they could not be reached from the build session. Known unknown: the exact layout of the corporate-action file inside the PR zip. Without it, splits rest on the price test and small bonuses (1:3 or less) can be missed until `eod2_utils` catches up.
 - [ ] Dividends are left out of strategy returns (about 1% a year, understated). Rupee dividends exist from 2005 in the actions file, mostly for surviving names, so adding them naively would bring survivorship bias back.
 
 ## Housekeeping

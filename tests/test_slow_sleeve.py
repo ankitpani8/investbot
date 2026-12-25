@@ -82,6 +82,12 @@ def test_buffer_keeps_a_holding_until_it_leaves_the_keep_rank():
     assert [run.holdings[x] for x in e[:3]] == [[0], [0], [1]]
 
 
+def test_a_book_opened_today_has_no_yearly_figures():
+    m = market({"A": np.full(3, 100.0)})
+    run = portfolio.simulate(m, {m.ends[-1]: np.array([0])}, f"{m.ends[-1]:%Y-%m-%d}")
+    assert (run.cagr, run.turnover, len(run.nav), run.orders) == (0.0, 0.0, 1, [])
+
+
 def test_random_trading_stays_solvent_within_the_name_limit():
     rng = np.random.default_rng(3)
     m = market({f"S{i:02d}": 100 * np.exp(np.cumsum(0.08 * rng.standard_normal(48))) for i in range(20)}, slip=0.0025)
@@ -273,6 +279,7 @@ def test_replay_buys_whole_shares_at_the_first_open_after_the_log_entry():
     run = paper.replay(log, m, SESSIONS, opens_on)
     assert asked == [pd.Timestamp("2019-10-04")]
     buys = [o for o in run.orders if o[1] == "BUY"]
+    assert buys == run.orders  # the sale that values the book at the end is not an order
     assert len(buys) == 30 and all(o[3] == 15 and o[4] == 1100 and o[0] == date(2019, 10, 4) for o in buys)
     assert 0 not in {o[2] for o in buys}  # one share of it costs more than a slot
     assert run.nav.iloc[1] < 500_000 and len(run.holdings[m.ends[2]]) == 30  # later months had no decision: held
