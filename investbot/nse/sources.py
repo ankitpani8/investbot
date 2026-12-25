@@ -174,20 +174,29 @@ def recent_actions(folder: Path) -> pd.DataFrame:
 
 
 def fetch_iima(data_dir: Path = DATA_DIR, today: date | None = None, months_back: int = 12) -> str:
-    """Save the newest monthly file as ``iima_market.csv``; keeps the old copy when the site is unreachable."""
-    month = pd.Period(today or date.today(), "M")
+    """Save the newest monthly file as ``iima_market.csv``; keeps the old copy when the site is unreachable.
+
+    For a month not published yet the site answers with a web page and status 200, so the content decides, not the status.
+    """
+    month, target = pd.Period(today or date.today(), "M"), data_dir / "iima_market.csv"
     for back in range(months_back):
         url = IIMA.format((month - back).to_timestamp())
         try:
             with urllib.request.urlopen(url, timeout=30) as r:
-                d = pd.read_csv(io.BytesIO(r.read()))
+                body = r.read()
         except OSError:  # HTTPError (not published yet) and URLError
             continue
-        if not {"Date", "WML", "MF", "RF"} <= set(d.columns):
-            return f"IIMA file has unexpected columns {list(d.columns)}: kept the old copy"
-        d.rename(columns={"Date": "m"})[["m", "WML", "MF", "RF"]].dropna().to_csv(data_dir / "iima_market.csv", index=False)
-        return f"IIMA market returns to {d['Date'].iloc[-1]}"
-    return "IIMA market returns could not be downloaded: kept the old copy, if any"
+        header = body.split(b"\n", 1)[0].decode("latin-1").replace('"', "")
+        if not {"Date", "WML", "MF", "RF"} <= {c.strip() for c in header.split(",")}:
+            continue
+        d = pd.read_csv(io.BytesIO(body)).rename(columns={"Date": "m"})[["m", "WML", "MF", "RF"]].dropna()
+        d.to_csv(target.with_suffix(".tmp"), index=False)
+        target.with_suffix(".tmp").replace(target)
+        return f"IIMA market returns to {d['m'].iloc[-1]}"
+    if not target.exists():
+        raise ValueError(f"no market history: none of the last {months_back} monthly files could be read from "
+                         f"{IIMA.format(month.to_timestamp())}")
+    return "IIMA market returns could not be downloaded: kept the old copy"
 
 
 def unpack(data_dir: Path) -> None:

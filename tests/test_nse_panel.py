@@ -179,6 +179,8 @@ def test_iima_download_walks_back_to_the_newest_file(tmp_path, monkeypatch):
 
     def urlopen(url, timeout):
         asked.append(url)
+        if "2026-12" in url:  # what the site really does for a month that isn't out yet
+            return io.BytesIO(b"<!DOCTYPE html>\n<html>\n<head>\n<title>IIMA</title>\n<meta content='a, b'>\n")
         if "2026-10" not in url:
             raise urllib.error.URLError("not there")
         return io.BytesIO(b"Date,SMB,HML,WML,MF,RF\n1993-10,1,1,1,NA,NA\n2026-10,1,2,3,4,0.4\n")
@@ -187,6 +189,11 @@ def test_iima_download_walks_back_to_the_newest_file(tmp_path, monkeypatch):
     assert sources.fetch_iima(tmp_path, date(2026, 12, 25)) == "IIMA market returns to 2026-10"
     assert len(asked) == 3
     assert (tmp_path / "iima_market.csv").read_text().split() == ["m,WML,MF,RF", "2026-10,3,4.0,0.4"]
+    monkeypatch.setattr(sources.urllib.request, "urlopen", lambda url, timeout: io.BytesIO(b"<html>"))
+    assert "kept the old copy" in sources.fetch_iima(tmp_path, date(2026, 12, 25))
+    (tmp_path / "iima_market.csv").unlink()
+    with pytest.raises(ValueError, match="no market history"):  # not a late crash in the next step
+        sources.fetch_iima(tmp_path, date(2026, 12, 25))
 
 
 def _nse(calls, sessions):

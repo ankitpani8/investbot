@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command to set up or resume everything on the laptop:   bash tools/start.sh
+# One command to set up or resume everything on the laptop:   bash tools/start.sh   (--no-tests skips step 3)
 # Updates the code and Claude Code, installs packages into .venv, runs the tests, builds the data,
 # rehearses a paper decision, offers a daily Windows task for the paper clerk, starts the agents in tmux.
 set -uo pipefail
@@ -18,8 +18,11 @@ step "2/6 Python packages (in .venv, not in Ubuntu's Python)"
 .venv/bin/python -m pip install -q --upgrade pip && .venv/bin/python -m pip install -q --only-binary=TA-Lib -r requirements.txt || die "package installation failed"
 .venv/bin/python -c "import lightgbm" 2>/dev/null || die "run: sudo apt install -y libgomp1   then this script again"
 
-step "3/6 Tests (about 4 minutes)"
-.venv/bin/python -m pytest -q 2>&1 | tail -3; [ "${PIPESTATUS[0]}" = 0 ] || die "tests failed"
+step "3/6 Tests (about 10 minutes, once per version of the code)"
+tested=".venv/tested_$(git rev-parse HEAD:investbot HEAD:tests HEAD:main.py | sha1sum | cut -c1-12)"
+if [ -e "$tested" ]; then echo "This version already passed here."
+elif [ "${1:-}" = "--no-tests" ]; then echo "Skipped."
+else .venv/bin/python -m pytest -q 2>&1 | tail -3; [ "${PIPESTATUS[0]}" = 0 ] || die "tests failed"; touch "$tested"; fi
 
 step "4/6 Data: all NSE companies (first time: about 3 GB, 30 to 45 minutes)"
 .venv/bin/python main.py universe || die "the data build failed; run this script again, it resumes"
