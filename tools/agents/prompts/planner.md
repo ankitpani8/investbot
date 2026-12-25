@@ -9,7 +9,6 @@ Write 1–4 new task files into the directory {{QUEUE}}. Write only there, and c
 ---
 id: <NNN>-<slug>
 depends: [<ids that must be merged first>]
-model: opus   # ONLY for maths-heavy or lookahead-sensitive work (numerical methods, statistics, portfolio optimisation, backtest engine). Omit this line otherwise.
 ---
 # <title>
 <Goal: 2–4 sentences.>
@@ -21,6 +20,7 @@ model: opus   # ONLY for maths-heavy or lookahead-sensitive work (numerical meth
 Rules:
 - Follow the "Current priorities" section of CLAUDE.md strictly. It overrides the build order.
 - Check `tools/agents/inbox/` on main: tasks there are already scheduled. Don't duplicate them.
+- Every task is done by Sonnet at high effort. For maths-heavy or lookahead-sensitive work, spell out formulas, purge lengths and a hand-computed example in the task instead of asking for another model.
 - One task is roughly 1–3 hours of focused work for one agent, touching one module or a tight group of modules.
 - Don't schedule work whose dependencies aren't done; use `depends`.
 - Tasks that can run in parallel must touch different files.

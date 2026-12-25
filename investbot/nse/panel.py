@@ -54,12 +54,14 @@ def build_reference(eod2_data: Path, out: Path) -> None:
     tmp.replace(out)
 
 
-def load_actions(main_db: Path) -> pd.DataFrame:
+def load_actions(main_db: Path, recent: pd.DataFrame | None = None) -> pd.DataFrame:
     """name, d (ex-date, IST), k, scheme, dividend: splits, bonuses, schemes and rupee dividends."""
     con = sqlite3.connect(f"file:{main_db}?mode=ro", uri=True)
     a = pd.read_sql("select name, subject, exDate from Actions join Stocks on id = stock_id", con).dropna()
     con.close()
     a["d"] = (pd.to_datetime(a["exDate"], unit="s") + pd.Timedelta(minutes=330)).dt.normalize()
+    if recent is not None and len(recent):  # newer than the database; a repeated entry is harmless
+        a = pd.concat([a, recent[["name", "subject", "d"]]], ignore_index=True)
     a["k"] = a["subject"].map(adjust.subject_factor)
     a["scheme"] = a["subject"].map(adjust.is_scheme)
     a["dividend"] = a["subject"].map(adjust.subject_dividend)
@@ -67,7 +69,7 @@ def load_actions(main_db: Path) -> pd.DataFrame:
 
 
 def _match_reference(con, raw: Path, ref: Path, symbols: pd.DataFrame) -> dict[str, str]:
-    """root -> file name in the reference set: same last symbol, else same close and volume on the last raw day."""
+    """root -> file name in the reference set: same last symbol, else same close and volume on the last day both have."""
     names = set(con.execute(f"select distinct f from '{ref}'").df()["f"])
     last_symbol = symbols.sort_values("last").groupby("root")["symbol"].last()
     out = {r: s for r, s in last_symbol.items() if s in names}
@@ -75,7 +77,7 @@ def _match_reference(con, raw: Path, ref: Path, symbols: pd.DataFrame) -> dict[s
     left = [(r, s) for r, s in last_symbol.items() if r not in out]
     con.register("m", pd.DataFrame(left, columns=["root", "symbol"], dtype="object"))
     hit = con.execute(f"""
-        with t as (select max(date) d from '{raw}'),
+        with t as (select max(date) d from '{raw}' where date in (select distinct d from '{ref}')),
         a as (select m.root, close c, qty v from '{raw}' join m using (symbol) where date = (select d from t)),
         b as (select f, c, v from '{ref}' join u using (f) where d = (select d from t))
         select root, f from a join b on abs(a.v - b.v) <= greatest(1, a.v * 1e-6) and a.v > 50""").df()
@@ -124,7 +126,9 @@ def adjust_company(g: pd.DataFrame, ref: pd.DataFrame | None, actions) -> tuple[
     return pd.concat([out, more], ignore_index=True), pd.concat([events, tail_events], ignore_index=True)
 
 
-def build_panel(raw: Path, ref: Path, main_db: Path, isin_map: Path, out: Path, chunk: int = 250) -> dict:
+def build_panel(
+    raw: Path, ref: Path, main_db: Path, isin_map: Path, out: Path, chunk: int = 250, recent: pd.DataFrame | None = None
+) -> dict:
     """Write ``out`` and ``events.parquet`` next to it. Returns counts for the CLI to print."""
     con = _connect(out.parent)
     s = con.execute(f"""
@@ -138,7 +142,7 @@ def build_panel(raw: Path, ref: Path, main_db: Path, isin_map: Path, out: Path, 
     con.register("s", s[["symbol", "root"]])
     files = _match_reference(con, raw, ref, s)
 
-    a = load_actions(main_db)
+    a = load_actions(main_db, recent)
     root_of = dict(zip(s["symbol"], s["root"])) | {f: r for r, f in files.items()}
     a["root"] = a["name"].map(root_of)
     actions = {

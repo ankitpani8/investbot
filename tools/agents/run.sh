@@ -30,11 +30,12 @@ Q="$AG/queue"; A="$AG/active"; D="$AG/done"; B="$AG/blocked"; L="$AG/logs"; WT="
 LOCKS="$AG/locks"
 WORKERS=2
 MAX_TASKS=100
-# Model routing. Workers burn ~95% of tokens, so they default to Sonnet; the planner runs
-# rarely and its task specs steer every worker, so it gets Opus. A task file can override
-# with `model:` / `effort:` header lines (used for the maths-heavy tasks).
-WORKER_MODEL="${WORKER_MODEL:-sonnet}"
-WORKER_EFFORT="${WORKER_EFFORT:-high}"
+# Model routing (Ankit, 2026-12-25): every implementing agent is the latest Sonnet at high effort, always.
+# `sonnet` is Claude Code's alias for the newest Sonnet, and the runner updates Claude Code first so the alias
+# is current. `model:` / `effort:` lines in task files are ignored. The planner writes no code; it stays on Opus.
+WORKER_MODEL=sonnet
+WORKER_EFFORT=high
+claude update >/dev/null 2>&1 || true
 PLANNER_MODEL="${PLANNER_MODEL:-opus}"
 PLANNER_EFFORT="${PLANNER_EFFORT:-high}"
 HAS_EFFORT=0
@@ -237,8 +238,7 @@ $(awk 'NR==1 && /^---$/ {h=1; next} h && /^---$/ {h=0; next} !h' "$task")"
 
   echo "===== $(date '+%F %T') $id =====" >>"$logf"
   local model effort
-  model=$(sed -n 's/^model:[[:space:]]*//p' "$task" | head -1); model=${model:-$WORKER_MODEL}
-  effort=$(sed -n 's/^effort:[[:space:]]*//p' "$task" | head -1); effort=${effort:-$WORKER_EFFORT}
+  model=$WORKER_MODEL; effort=$WORKER_EFFORT
   echo "model=$model effort=$effort" >>"$logf"
   log "  $id → $model/$effort"
   run_claude "$wt" "$prompt" "$logf" "$model" "$effort" || { mv "$task" "$Q"/; log "Stopped during $id (requeued)"; return; }
@@ -320,6 +320,7 @@ worker() {
 }
 
 import_inbox
+log "Claude Code $(claude --version 2>/dev/null | head -1)"
 log "Runner start: repo=$REPO workers=$WORKERS worker=$WORKER_MODEL/$WORKER_EFFORT planner=$PLANNER_MODEL/$PLANNER_EFFORT effort_flag=$HAS_EFFORT max_tasks=$MAX_TASKS"
 if [ -f "$AG/runner.pid" ] && kill -0 "$(cat "$AG/runner.pid")" 2>/dev/null; then
   echo "A runner is already running (pid $(cat "$AG/runner.pid")). Stop it with: touch $AG/STOP"; exit 1
@@ -333,6 +334,10 @@ echo $$ > "$AG/runner.pid"
 trap 'rm -f "$AG/runner.pid"' EXIT
 trap 'log "Interrupted: stopping all workers and agents"; trap - INT TERM; kill 0' INT TERM
 rm -f "$AG/STOP" "$AG/PLANNER_EMPTY"
-for i in $(seq 1 "$WORKERS"); do worker "$i" & sleep 20; done
-wait
+( while :; do bash "$REPO/tools/paper/monthly.sh" >/dev/null 2>&1; sleep 10800; done ) &   # paper clerk, every 3 h
+CLERK=$!
+PIDS=()
+for i in $(seq 1 "$WORKERS"); do worker "$i" & PIDS+=($!); sleep 20; done
+wait "${PIDS[@]}"
+kill "$CLERK" 2>/dev/null
 log "Runner finished. done=$(ls "$D" | wc -l) blocked=$(ls "$B" | wc -l) queued=$(ls "$Q" | wc -l)"

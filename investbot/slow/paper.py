@@ -1,48 +1,69 @@
 """
-The paper book of the slow-factor sleeve: an append-only decision log, replayed through the simulator.
+The paper book of the slow-factor sleeve: an append-only decision log, replayed at prices that came later.
 
-A month's ranking is logged once, within ``MAX_AGE_DAYS`` of the month-end, and never rewritten or back-filled.
-That is the whole point: the paper record can contain only what was knowable, whatever happens to the data,
-the code or our opinions later.
+A month's rankings are logged once, within ``MAX_AGE_DAYS`` of the month-end, and never rewritten or back-filled.
+Orders fill at the open of the first session that starts **after** the log entry was made. So the paper record
+holds only what could have been done, whatever happens to the data, the code or our opinions later.
+
+``CHAMPION`` decides the sleeve. The challengers are logged beside it (docs/research/PREREG_ml_v2.md, part 2).
 """
 
 from __future__ import annotations
 
 import json
-from datetime import date
+import os
+from dataclasses import replace
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from investbot.slow import portfolio, signals
+from investbot.slow import features, ml, portfolio, signals
 
-STRATEGY, UNIVERSE, SHADOW = "COMBO", "LIQ", "MOMVOL"  # the sleeve, and a second rule logged for comparison
+CHAMPION, UNIVERSE = "COMBO", "LIQ"
+STRATEGIES = ("COMBO", "MOMVOL", "MODEL")
+NAMES = {"COMBO": "Champion: momentum + low volatility", "MOMVOL": "Challenger: momentum / volatility",
+         "MODEL": "Challenger: the model, refitted monthly"}
 MAX_AGE_DAYS = 10
-MIN_PAPER_MONTHS = 12
+IST, OPENS = timezone(timedelta(hours=5, minutes=30)), time(9, 15)
 
 
-def last_complete_month(ends: pd.DatetimeIndex, today: date) -> pd.Timestamp:
-    """Latest month-end of a calendar month that is over."""
+def last_complete_month(ends: pd.DatetimeIndex, now: datetime) -> pd.Timestamp:
+    """Latest month-end of a calendar month that is over in India."""
+    today = now.astimezone(IST).date()
     done = [m for m in ends if (m.year, m.month) < (today.year, today.month)]
     if not done:
         raise ValueError("no complete month in the data")
     return done[-1]
 
 
-def make_decision(months: pd.DataFrame, m: pd.Timestamp, today: date) -> dict:
-    """The ranking (top ``KEEP_RANK``) for month-end ``m``."""
-    if (today - m.date()).days > MAX_AGE_DAYS:
-        raise ValueError(f"{m:%Y-%m-%d} is more than {MAX_AGE_DAYS} days old: a late decision would be hindsight")
-    now = months[months["m"] == m]
-    u = signals.add_signals(now[signals.in_universe(now, signals.FLOORS[UNIVERSE])])
-    if len(u) < portfolio.KEEP_RANK:
-        raise ValueError(f"only {len(u)} companies pass the universe filter on {m:%Y-%m-%d}: check the data")
-    record = {"month_end": f"{m:%Y-%m-%d}", "logged_on": today.isoformat(), "universe": UNIVERSE, "eligible": len(u)}
-    for s in (STRATEGY, SHADOW):
-        top = u.sort_values([s, "root"], ascending=[False, True]).head(portfolio.KEEP_RANK)
-        record[s] = [[r, x] for r, x in zip(top["root"], top["symbol"])]
-    return record
+def rankings(months: pd.DataFrame, m: pd.Timestamp) -> tuple[dict[str, list], int, pd.Series]:
+    """(top ``KEEP_RANK`` per strategy, number of eligible companies, the refitted model's gain shares) at ``m``."""
+    known = months[months["m"] <= m]
+    labelled = ml.add_label(known, ml.V2["horizon"])
+    u = signals.add_signals(labelled[signals.in_universe(labelled, signals.FLOORS[UNIVERSE])].reset_index(drop=True))
+    score, gain = ml.fit_latest(u)
+    now = u[u["m"] == m].assign(MODEL=score)
+    if len(now) < portfolio.KEEP_RANK:
+        raise ValueError(f"only {len(now)} companies pass the universe filter on {m:%Y-%m-%d}: check the data")
+    top = {}
+    for s in STRATEGIES:
+        best = now.sort_values([s, "root"], ascending=[False, True]).head(portfolio.KEEP_RANK)
+        top[s] = [[r, x] for r, x in zip(best["root"], best["symbol"])]
+    return top, len(now), gain
+
+
+def make_decision(months: pd.DataFrame, m: pd.Timestamp, now: datetime) -> dict:
+    age = (now.astimezone(IST).date() - m.date()).days
+    if age > MAX_AGE_DAYS:
+        raise ValueError(f"{m:%Y-%m-%d} is {age} days old, more than {MAX_AGE_DAYS}: a late decision would be hindsight")
+    top, eligible, gain = rankings(months, m)
+    return {
+        "month_end": f"{m:%Y-%m-%d}", "logged_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
+        "universe": UNIVERSE, "eligible": eligible, **top,
+        "model_leans_on": {k: round(float(v), 3) for k, v in gain.nlargest(8).items()},
+    }
 
 
 def read_log(path: Path) -> list[dict]:
@@ -51,26 +72,49 @@ def read_log(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
+def is_logged(log: list[dict], m: pd.Timestamp) -> bool:
+    return any(x["month_end"][:7] == f"{m:%Y-%m}" for x in log)
+
+
 def append(path: Path, record: dict) -> None:
+    if os.environ.get("INVESTBOT_AGENT"):
+        raise ValueError("agents never write the paper log")
     log = read_log(path)
-    if log and record["month_end"] <= log[-1]["month_end"]:
-        raise ValueError(f"{record['month_end']} is already logged (or older than the last entry): the log is append-only")
+    if log and record["month_end"][:7] <= log[-1]["month_end"][:7]:
+        raise ValueError(f"{record['month_end'][:7]} is already logged (or older than the last entry): the log is append-only")
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as f:
         f.write(json.dumps(record) + "\n")
 
 
-def replay(log: list[dict], market: portfolio.Market, strategy: str = STRATEGY) -> portfolio.Run:
-    """Paper results since the first logged month, on the simulator's costs and tax."""
+def fill_day(logged_at: str, sessions: pd.DatetimeIndex) -> pd.Timestamp | None:
+    """First session whose opening bell came after the entry was logged; None while it is still to come."""
+    at = datetime.fromisoformat(logged_at).astimezone(IST)
+    first = at.date() if at.time() < OPENS else at.date() + timedelta(days=1)
+    i = sessions.searchsorted(pd.Timestamp(first))
+    return sessions[i] if i < len(sessions) else None
+
+
+def replay(log: list[dict], market: portfolio.Market, sessions: pd.DatetimeIndex, opens_on, strategy: str = CHAMPION) -> portfolio.Run:
+    """Paper results from the first logged month to the newest price, whole shares, costs and tax included.
+
+    ``opens_on(day)``: adjusted opens of that session as a Series by company.
+    """
     col = {r: i for i, r in enumerate(market.roots)}
-    by_month = {f"{m:%Y-%m}": m for m in market.ends}
-    ranks = {
-        by_month[x["month_end"][:7]]: np.array([col[r] for r, _ in x[strategy] if r in col], dtype=int) for x in log
-    }
-    return portfolio.simulate(market, ranks, f"{min(ranks):%Y-%m-%d}")
+    place = {f"{m:%Y-%m}": i for i, m in enumerate(market.ends)}
+    fill, exec_day, ranks = market.fill.copy(), list(market.exec_day), {}
+    for x in log:
+        t = place[x["month_end"][:7]]
+        ranks[market.ends[t]] = np.array([col[r] for r, _ in x[strategy] if r in col], dtype=int)
+        day = fill_day(x["logged_at"], sessions)
+        fill[t] = np.nan if day is None else opens_on(day).reindex(market.roots).to_numpy(float)
+        if day is not None:
+            exec_day[t] = day.date()
+    m = replace(market, fill=fill, exec_day=exec_day)
+    return portfolio.simulate(m, ranks, f"{min(ranks):%Y-%m-%d}", whole_shares=True)
 
 
-def target_names(log: list[dict], strategy: str = STRATEGY) -> tuple[list[str], list[str], list[str]]:
+def target_names(log: list[dict], strategy: str = CHAMPION) -> tuple[list[str], list[str], list[str]]:
     """(hold, buy, sell) symbols after the last decision, by replaying the buffer rule over the log.
 
     Assumes every order fills. The dated, costed version is ``replay``.
@@ -86,3 +130,12 @@ def target_names(log: list[dict], strategy: str = STRATEGY) -> tuple[list[str], 
         held = keep + [r for r in order if r not in keep][:portfolio.N_NAMES - len(keep)]
     name = lambda rs: [symbols[r] for r in rs]  # noqa: E731
     return name(held), name([r for r in held if r not in before]), name([r for r in before if r not in held])
+
+
+def feature_relevance(months: pd.DataFrame, window: int = 36) -> pd.DataFrame:
+    """Mean monthly rank IC of each feature with the next month's return on LIQ: last ``window`` months and before."""
+    d = ml.add_label(months)
+    d = d[signals.in_universe(d, signals.FLOORS[UNIVERSE]) & d["fwd"].notna()]
+    ic = d.groupby("m")[[*features.ML, "fwd"]].apply(lambda g: g[features.ML].corrwith(g["fwd"], method="spearman"))
+    return pd.DataFrame({"recent": ic.iloc[-window:].mean(), "before": ic.iloc[:-window].mean(),
+                         "t_recent": ic.iloc[-window:].mean() / ic.iloc[-window:].std() * window**0.5})

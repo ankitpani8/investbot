@@ -187,3 +187,100 @@ def test_iima_download_walks_back_to_the_newest_file(tmp_path, monkeypatch):
     assert sources.fetch_iima(tmp_path, date(2026, 12, 25)) == "IIMA market returns to 2026-10"
     assert len(asked) == 3
     assert (tmp_path / "iima_market.csv").read_text().split() == ["m,WML,MF,RF", "2026-10,3,4.0,0.4"]
+
+
+def _nse(calls, sessions):
+    import io
+    import zipfile
+
+    def get(url):
+        calls.append(url)
+        for d in sessions:
+            if f"sec_bhavdata_full_{d:%d%m%Y}" in url:
+                return b"SYMBOL, SERIES, DATE1, PREV_CLOSE\n"
+            if f"ind_close_all_{d:%d%m%Y}" in url:
+                return b"Index Name,Index Date,Closing Index Value\nNifty 500,x,100\n"
+            if f"historical/EQUITIES/{d:%Y}/{d:%b}".upper() in url.upper() and f"PR{d:%d%m%y}" in url:
+                z = io.BytesIO()
+                with zipfile.ZipFile(z, "w") as f:
+                    f.writestr(f"Bc{d:%d%m%y}.csv", "SERIES,SYMBOL,SECURITY,RECORD_DT,BC_STRT_DT,BC_END_DT,EX_DT,ND_STRT_DT,ND_END_DT,PURPOSE\n"
+                               "EQ,ABC ,ABC LTD,05/01/2026,,,05/01/2026,,,FV SPLIT RS.10 TO RS.2\nEQ,XYZ,XYZ LTD,,,,,,,AGM\n")
+                return z.getvalue()
+        return None
+
+    return get
+
+
+def test_recent_reports_are_asked_for_once_and_holidays_only_when_settled(tmp_path):
+    from datetime import date
+    calls, sessions = [], [date(2026, 1, 1), date(2026, 1, 2), date(2026, 1, 5)]
+    assert sources.fetch_recent(tmp_path, date(2026, 1, 7), _nse(calls, sessions), log=lambda *_: None) == 3
+    assert (tmp_path / "bhav_recent/holidays.txt").read_text().split() == ["2026-01-03"]  # 4 to 7 January are asked for again
+    calls.clear()
+    assert sources.fetch_recent(tmp_path, date(2026, 1, 7), _nse(calls, sessions), log=lambda *_: None) == 0
+    assert sum("sec_bhavdata" in c for c in calls) == 3 and not any("PR" in c for c in calls)
+    a = sources.recent_actions(tmp_path / "bhav_recent")
+    assert a.to_dict("records") == [{"name": "ABC", "subject": "FV SPLIT RS.10 TO RS.2", "d": pd.Timestamp("2026-01-05")}]
+    assert adjust.subject_factor(a["subject"].iat[0]) == 5
+
+
+def test_a_refusal_by_nse_is_not_taken_for_a_holiday(tmp_path):
+    import urllib.error
+    from datetime import date
+
+    def get(url):
+        raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+
+    with pytest.raises(urllib.error.HTTPError):
+        sources.fetch_recent(tmp_path, date(2026, 1, 7), get)
+    assert not (tmp_path / "bhav_recent/holidays.txt").exists()
+
+
+def test_recent_actions_without_a_header_are_read_by_position(tmp_path):
+    (tmp_path / "actions_2026-01-01.csv").write_text("EQ,ABC,ABC LTD,02/01/2026, , ,13/01/2026,,,BONUS 1:1\n")
+    a = sources.recent_actions(tmp_path)
+    assert a["d"].iat[0] == pd.Timestamp("2026-01-13") and a["name"].iat[0] == "ABC"
+    assert sources.recent_actions(tmp_path / "none").empty
+
+
+def test_agents_may_not_rebuild_the_shared_panel(monkeypatch):
+    from investbot.nse.store import Store
+    monkeypatch.setenv("INVESTBOT_AGENT", "1")
+    with pytest.raises(ValueError, match="agents may read"):
+        Store().build(fetch=False)
+
+
+def _audit(**kw):
+    from datetime import date
+
+    from investbot.nse import audit
+    s = pd.bdate_range("2023-01-02", "2026-12-31")
+    base = dict(sessions=s, breadth=pd.Series(2500, s), external=pd.DataFrame(
+        {"series": ["wml", "market"], "correlation": [0.86, 0.96]}), today=date(2027, 1, 1))
+    return audit.hard_checks(**(base | kw))
+
+
+def test_audit_passes_good_data_and_names_each_fault():
+    from datetime import date
+    s = pd.bdate_range("2023-01-02", "2026-12-31")
+    assert _audit() == []
+    assert "days old" in _audit(today=date(2027, 1, 8))[0]
+    short = s[s <= "2026-12-23"]
+    faults = _audit(sessions=short, breadth=pd.Series(2500, short))
+    assert any("2026-12 is incomplete" in f for f in faults)
+    hole = s[~((s.year == 2025) & (s.month < 3))]
+    assert _audit(sessions=hole, breadth=pd.Series(2500, hole)) == ["2025 has only 218 sessions"]
+    b = pd.Series(2500, s)
+    b.iloc[-1] = 1900
+    assert "usual 2500" in _audit(breadth=b)[0]
+    weak = pd.DataFrame({"series": ["wml", "market"], "correlation": [0.5, float("nan")]})
+    assert len(_audit(external=weak)) == 2
+    assert "OLDCO" in _audit(held_missing=["OLDCO"])[0]
+
+
+def test_every_implementing_agent_is_the_latest_sonnet_at_high_effort():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "tools/agents"
+    run = (root / "run.sh").read_text()
+    assert "\nWORKER_MODEL=sonnet\nWORKER_EFFORT=high\n" in run and "model=$WORKER_MODEL; effort=$WORKER_EFFORT" in run
+    assert "s/^model:" not in run and "\nmodel:" not in (root / "prompts/planner.md").read_text()

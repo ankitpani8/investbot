@@ -1,7 +1,6 @@
 ---
 id: 700-drawdown-overlay
 depends: []
-model: opus
 ---
 # Can a simple rule cut the sleeve's 60% fall?
 

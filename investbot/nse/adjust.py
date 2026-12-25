@@ -39,7 +39,7 @@ MIN_PRICE = 2.0  # below this one 5-paise tick is a 2.5% move and overnight rati
 def subject_factor(subject: str) -> float:
     """Share multiplier in a corporate-action subject; 1.0 when it is not a split or bonus."""
     t, k = subject.lower(), 1.0
-    m = re.search(r"split|sub-?\s?division|\bfv ", t)
+    m = re.search(r"split|splt|sub-?\s?division|\bfv ?spl|\bfv ", t)
     if m and "consolid" not in t:
         x = re.search(r"(\d+\.?\d*)[/\- a-z.]+?(\d+\.?\d*)", t[m.start():])
         if x and float(x[2]) > 0:

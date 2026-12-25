@@ -92,6 +92,7 @@ class Run:
     trades: int
     holdings: dict = field(default_factory=dict)  # month-end -> names held after the rebalance
     realised: list = field(default_factory=list)
+    orders: list = field(default_factory=list)  # (day, side, column, quantity, price, cost)
 
 
 def _order_cost(side: str, value: float, day: date):
@@ -117,9 +118,13 @@ def simulate(
     every: int = 1,
     slip_multiple: float = 1.0,
     respect_circuits: bool = False,
+    whole_shares: bool = False,
 ) -> Run:
     """Run one strategy. ``ranks[m]``: column indices of the eligible companies, best first.
 
+    A month without an entry in ``ranks`` is a month without a decision: everything is held.
+    ``whole_shares``: buy whole shares and pass over a company whose share costs more than its slot. Only
+    meaningful for recent months, where adjusted prices are still what a share costs.
     ``respect_circuits``: no buy in a session locked at the upper circuit, no sale in one locked at the lower.
     """
     slip = market.slip * slip_multiple
@@ -130,7 +135,7 @@ def simulate(
     cash, lots, last_px = capital, {}, {}
     realised: list[Realisation] = []
     carry, paid_fy, costs, traded_value, n_trades, tax_paid = CarryForward(), None, 0.0, 0.0, 0, 0.0
-    nav, held_log = {}, {}
+    nav, held_log, orders = {}, {}, []
 
     def sell(r: int, price: float, day: date, charged: bool = True) -> None:
         nonlocal cash, costs, traded_value, n_trades
@@ -141,6 +146,7 @@ def simulate(
         done, _ = sell_fifo([lot], lot.remaining_qty, price, day, _regime(day), sell_costs=cost,
                             fmv_2018_01_31=float(fmv) if np.isfinite(fmv) else None)
         realised.extend(done)
+        orders.append((day, "SELL", r, lot.remaining_qty, price, cost.total if cost else 0.0))
         cash += value - (cost.total if cost else 0.0)
         costs += cost.total if cost else 0.0
         traded_value += value
@@ -166,7 +172,7 @@ def simulate(
             cash, tax_paid = cash - due, tax_paid + due
         paid_fy = fy
 
-        order = ranks.get(market.ends[t], np.empty(0, int)) if (t - t0) % every == 0 else None
+        order = ranks.get(market.ends[t]) if (t - t0) % every == 0 else None
         # companies that never trade again: out at the last close, less a haircut when they had collapsed
         for r in [r for r in lots if market.last_row[r] <= t]:
             collapsed = market.hi52[market.last_row[r], r] < DELIST_BELOW_HIGH
@@ -183,17 +189,24 @@ def simulate(
                 if can_sell[t, r]:
                     sell(r, market.fill[t, r] * (1 - slip[t, r]), day)
         if order is not None:
-            free = n_names - len(lots)
-            new = [r for r in order.tolist() if r not in lots and can_buy[t, r]][:max(free, 0)]
+            free = max(n_names - len(lots), 0)
+            new = [r for r in order.tolist() if r not in lots and can_buy[t, r]]
+            if whole_shares and free:
+                new = [r for r in new if market.fill[t, r] * (1 + slip[t, r]) * 1.002 <= cash / free]
+            new = new[:free]
             if new and cash / len(new) >= MIN_ORDER:
                 each = cash / len(new)
                 for r in new:
                     cost = _order_cost("BUY", each / 1.002, day)  # sized so value + charges fit the budget
                     value = each - cost.total
                     price = market.fill[t, r] * (1 + slip[t, r])
+                    if whole_shares:
+                        value = np.floor(value / price) * price
+                        cost = _order_cost("BUY", value, day)
                     lots[r] = Lot(f"{r}-{day}", r, day, price, value / price, value / price, cost.total)
                     last_px[r] = market.fill[t, r]
-                    cash -= each
+                    cash -= value + cost.total
+                    orders.append((day, "BUY", r, value / price, price, cost.total))
                     costs += cost.total
                     traded_value += value
                     n_trades += 1
@@ -212,7 +225,7 @@ def simulate(
         cash, tax_paid = cash - due, tax_paid + due
     years = (market.ends[t1] - market.ends[t0]).days / 365.25
     return Run(series, cash, (max(cash, 0) / capital) ** (1 / years) - 1,
-               traded_value / 2 / series.mean() / years, costs, tax_paid, n_trades, held_log, realised)
+               traded_value / 2 / series.mean() / years, costs, tax_paid, n_trades, held_log, realised, orders)
 
 
 def index_buy_and_hold(level: pd.Series, *, tax: bool = True, capital: float = CAPITAL) -> tuple[float, float]:

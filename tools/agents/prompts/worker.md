@@ -6,6 +6,7 @@ Your environment:
 - You are in a git worktree on branch `{{BRANCH}}`, created from the latest `main`.
 - `DATABASE_URL` points to a scratch copy of the real database: {{DB}}. You may read and write it freely. Never touch ~/investbot_data/investbot.db.
 - The venv is already on PATH (`python`, `pytest`). If you truly need a new dependency, `pip install` it and add it to requirements.txt with a lower bound.
+- `~/investbot_data/nse` holds the all-NSE panel. Read it; never write, rebuild or download it. `docs/paper/` belongs to the paper clerk: never touch it.
 - You have NO GitHub credentials. Don't try to push, open PRs or merge. The runner integrates your branch after you finish: it rebases onto main, runs `python -m pytest -q`, and fast-forwards main only if everything is green.
 
 Where these rules differ from CLAUDE.md, these win:

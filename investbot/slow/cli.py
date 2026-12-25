@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import date
+import re
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from investbot.nse.store import Store
+from investbot.nse import audit
+from investbot.nse.store import DECISIONS, Store
 from investbot.slow import contract, ml, paper, portfolio, report, signals, study
 
 MARKET_PREMIUM = 4.8  # geometric mean of Rm - Rf since January 1994, percent a year (IIMA library, Sep 2026)
@@ -87,33 +89,83 @@ def cmd_study(args) -> None:
     print(f"written: {out}")
 
 
+def _checks(store: Store, months: pd.DataFrame, log: list[dict]) -> list[str]:
+    breadth = store.breadth()
+    external = study.external_check(months, store.iima()) if (store.folder / "iima_market.csv").exists() else None
+    held = paper.target_names(log)[0] if log else []
+    priced = set(months.loc[months["m"] == months["m"].max(), "symbol"])
+    return audit.hard_checks(pd.DatetimeIndex(breadth.index), breadth, external, date.today(), [x for x in held if x not in priced])
+
+
 def cmd_decide(args) -> None:
-    store, today = Store(), date.today()
-    months = store.months()
-    m = paper.last_complete_month(pd.DatetimeIndex(np.sort(months["m"].unique())), today)
-    log = paper.read_log(store.decisions)
-    if log and log[-1]["month_end"] == f"{m:%Y-%m-%d}":
-        print(f"{m:%Y-%m-%d} is already logged; nothing to do.")
+    store, now = Store(), datetime.now(timezone.utc)
+    months, log = store.months(), paper.read_log(store.decisions)
+    if args.dry_run:
+        m = pd.Timestamp(np.sort(months["m"].unique())[-1])
+        top, eligible, gain = paper.rankings(months, m)
+        print(f"DRY RUN on {m:%Y-%m-%d}: {eligible} eligible companies. Nothing is logged.")
+        for s in paper.STRATEGIES:
+            print(f"{s}: {', '.join(x for _, x in top[s][:portfolio.N_NAMES])}")
+        print("Model leans on:", ", ".join(f"{k} {100 * v:.0f}%" for k, v in gain.nlargest(8).items()))
+        for f in _checks(store, months, log):
+            print("CHECK FAILED:", f)
         return
-    paper.append(store.decisions, paper.make_decision(months, m, today))
-    hold, buy, sell = paper.target_names(paper.read_log(store.decisions))
+    m = paper.last_complete_month(pd.DatetimeIndex(np.sort(months["m"].unique())), now)
+    if paper.is_logged(log, m):
+        print(f"{m:%Y-%m} is already logged; nothing to do.")
+        return
+    failures = _checks(store, months, log)
+    if failures:
+        raise ValueError("not logged, the data checks failed: " + "; ".join(failures))
+    paper.append(store.decisions, paper.make_decision(months, m, now))
+    _, buy, sell = paper.target_names(paper.read_log(store.decisions))
     print(f"PAPER decision for {m:%Y-%m-%d} logged. No order is placed anywhere.")
-    for title, names in (("BUY", buy), ("SELL", sell), ("HOLD AFTER", hold)):
-        print(f"{title} ({len(names)}): {', '.join(names) or '-'}")
+    print(f"BUY ({len(buy)}): {', '.join(buy) or '-'}\nSELL ({len(sell)}): {', '.join(sell) or '-'}")
 
 
 def cmd_paper(_args) -> None:
     store = Store()
-    log = paper.read_log(store.decisions)
-    if not log:
-        print("No paper decision yet. Run `python main.py slow decide` in the first days of a month.")
-        return
-    market = portfolio.Market.from_months(store.months(), store.sessions())
-    for s in (paper.STRATEGY, paper.SHADOW):
-        run = paper.replay(log, market, s)
-        print(f"{s}: {len(run.nav) - 1} month(s), Rs {run.nav.iloc[0]:,.0f} -> Rs {run.nav.iloc[-1]:,.0f} after costs")
-    n = store.index_level("nifty 500").reindex(run.nav.index, method="ffill")
-    print(f"NIFTY 500 (price) over the same months: {100 * (n.iloc[-1] / n.iloc[0] - 1):+.1f}%")
+    months, sessions, log = store.months(), store.sessions(), paper.read_log(store.decisions)
+    rows, orders, hold = [], pd.DataFrame(), []
+    if log:
+        market = portfolio.Market.from_months(months, sessions)
+        for s in paper.STRATEGIES:
+            run = paper.replay(log, market, sessions, store.opens_on, s)
+            rows.append({"book": paper.NAMES[s], "value": f"Rs {run.nav.iloc[-1]:,.0f}",
+                         "return": report.pct(run.nav.iloc[-1] / portfolio.CAPITAL - 1), "worst fall": report.pct(study.drawdown(run.nav)),
+                         "costs": f"Rs {run.costs:,.0f}"})
+            if s == paper.CHAMPION and run.orders:
+                symbol = months.sort_values("m").groupby("root")["symbol"].last()
+                day = max(o[0] for o in run.orders if o[0] <= sessions[-1].date())
+                final = run.nav.index[-1].date()
+                orders = pd.DataFrame([
+                    {"date": o[0], "side": o[1], "company": symbol[market.roots[o[2]]], "shares": f"{o[3]:.0f}", "price": f"{o[4]:,.2f}",
+                     "value": f"Rs {o[3] * o[4]:,.0f}"} for o in run.orders if o[0] == day and not (o[0] == final and o[1] == "SELL")])
+        n = store.index_level("nifty 500").reindex(run.nav.index, method="ffill")
+        rows.append({"book": "NIFTY 500 (price index)", "value": f"Rs {portfolio.CAPITAL * n.iloc[-1] / n.iloc[0]:,.0f}",
+                     "return": report.pct(n.iloc[-1] / n.iloc[0] - 1), "worst fall": report.pct(study.drawdown(n)), "costs": "–"})
+        hold = paper.target_names(log)[0]
+    r = paper.feature_relevance(months)
+    r = r.reindex(r["recent"].abs().sort_values(ascending=False).index).head(10)
+    table = pd.DataFrame({"feature": r.index, "last 36 months": r["recent"].map("{:+.3f}".format), "before": r["before"].map("{:+.3f}".format),
+                          "t (36 months)": r["t_recent"].map("{:+.1f}".format)})
+    text = report.paper(date=date.today().isoformat(), last=f"{sessions[-1]:%Y-%m-%d}", failures=_checks(store, months, log), log=log,
+                        results=pd.DataFrame(rows), orders=orders, hold=hold, relevance=table)
+    out = store.decisions.with_name("REPORT.md")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    print(text)
+
+
+def cmd_due(_args) -> None:
+    """Exit 0 when the paper clerk has something to do: a month to log (days 1 to 10) or a report over a week old."""
+    log, report_file, today = paper.read_log(DECISIONS), DECISIONS.with_name("REPORT.md"), datetime.now(paper.IST).date()
+    month = pd.Timestamp(today) - pd.offsets.MonthEnd(1)
+    unlogged = today.day <= paper.MAX_AGE_DAYS and not paper.is_logged(log, month)
+    written = re.search(r"Written (\d{4}-\d\d-\d\d)", report_file.read_text()) if report_file.exists() else None
+    stale = written is None or (today - date.fromisoformat(written[1])).days >= 7
+    print("due" if unlogged or stale else "nothing due")
+    raise SystemExit(0 if unlogged or stale else 1)
 
 
 def cmd_kosh(args) -> None:
@@ -139,8 +191,11 @@ def cmd_slow(argv: list[str]) -> None:
     s.add_argument("--random", type=int, default=study.N_RANDOM, help="number of random portfolios")
     s.add_argument("--no-ml", action="store_true")
     s.set_defaults(run=cmd_study)
-    sub.add_parser("decide", help="log this month's paper decision").set_defaults(run=cmd_decide)
-    sub.add_parser("paper", help="paper results so far").set_defaults(run=cmd_paper)
+    d = sub.add_parser("decide", help="check the data and log this month's paper decision")
+    d.add_argument("--dry-run", action="store_true", help="rank on the newest prices and run the checks; log nothing")
+    d.set_defaults(run=cmd_decide)
+    sub.add_parser("paper", help="write docs/paper/REPORT.md: results, orders, features").set_defaults(run=cmd_paper)
+    sub.add_parser("due", help="exit 0 when the paper clerk has work").set_defaults(run=cmd_due)
     k = sub.add_parser("kosh", help="print the row for Kosh's signals table")
     k.add_argument("--json", action="store_true")
     k.set_defaults(run=cmd_kosh)

@@ -1,6 +1,6 @@
 """Slow-factor sleeve: features without lookahead, the taxed simulator, ranks, ML purge, paper log, Kosh row."""
 
-from datetime import date
+from datetime import date, datetime, timezone
 
 import numpy as np
 import pandas as pd
@@ -135,29 +135,76 @@ def test_universe_filter_and_rank_order():
     assert month[roots[top[0]]] == month.max() and len(top) == len(month)
 
 
-def test_ml_label_spans_open_to_open_and_training_is_purged(monkeypatch):
-    d = ml.add_label(frame(months=30))
-    a, b = d[(d["root"] == "R005") & d["m"].isin(ENDS[-30:-28])].sort_values("m")["exec_open"]
-    assert d[(d["root"] == "R005") & (d["m"] == ENDS[-30])]["fwd"].iat[0] == pytest.approx(b / a - 1)
-    seen = []
+class FakeModel:
+    """Stands in for LightGBM and remembers which rows each fit saw."""
 
-    class Fake:
-        booster_ = type("B", (), {"feature_importance": staticmethod(lambda kind: np.ones(len(features.ML)))})
+    seen: list = []
+    booster_ = type("B", (), {"feature_importance": staticmethod(lambda kind: np.ones(len(features.ML)))})
 
-        def __init__(self, **kw): ...
-        def fit(self, x, y):
-            seen.append(x.index)
-            return self
+    def __init__(self, **kw): ...
 
-        def predict(self, x):
-            return np.zeros(len(x))
+    def fit(self, x, y):
+        FakeModel.seen.append(x.index)
+        return self
 
+    def predict(self, x):
+        return np.arange(len(x), dtype=float)
+
+
+@pytest.fixture
+def fake_model(monkeypatch):
     import lightgbm
-    monkeypatch.setattr(lightgbm, "LGBMRegressor", Fake)
-    big = pd.concat([d.assign(root=d["root"] + str(i)) for i in range(4)], ignore_index=True)
-    score, _ = ml.walk_forward(big, first_year=2019)
-    assert big.loc[seen[0], "m"].max() < pd.Timestamp("2018-12-01")  # its label ends in early December
+    FakeModel.seen = []
+    monkeypatch.setattr(lightgbm, "LGBMRegressor", FakeModel)
+    return FakeModel
+
+
+def big_frame(horizon):
+    d = ml.add_label(frame(months=30), horizon)
+    return pd.concat([d.assign(root=d["root"] + str(i)) for i in range(8)], ignore_index=True)
+
+
+def test_ml_label_spans_open_to_open():
+    d = frame(months=30)
+    x = d[d["root"] == "R005"].set_index("m")["exec_open"]
+    for h in (1, 6):
+        y = ml.add_label(d, h)
+        y = y[y["root"] == "R005"].set_index("m")["fwd"]
+        assert y.iloc[0] == pytest.approx(x.iloc[h] / x.iloc[0] - 1)
+        assert y.iloc[-h:].isna().all() and y.iloc[:-h].notna().all()
+
+
+def test_ml_label_uses_the_last_price_of_a_company_that_died_inside_the_horizon():
+    d = frame(months=10)
+    ends = np.sort(d["m"].unique())
+    d.loc[d["root"] == "R005", "c"] = 40.0
+    d = d[~((d["root"] == "R005") & (d["m"] > ends[2]))]
+    y = ml.add_label(d, 6)
+    row = y[(y["root"] == "R005") & (y["m"] == ends[0])]
+    assert row["fwd"].iat[0] == pytest.approx(40.0 / row["exec_open"].iat[0] - 1)
+
+
+@pytest.mark.parametrize("horizon, last_label_month", [(1, "2018-11"), (6, "2018-06")])
+def test_training_labels_end_before_the_first_prediction(fake_model, horizon, last_label_month):
+    big = big_frame(horizon)
+    score, _ = ml.walk_forward(big, first_year=2019, horizon=horizon)
+    # a label from month t ends at the open after month t + horizon, which must lie before January 2019's month-end
+    assert big.loc[fake_model.seen[0], "m"].max().strftime("%Y-%m") == last_label_month
     assert score[big["m"].dt.year == 2019].notna().all() and score[big["m"].dt.year < 2019].isna().all()
+
+
+def test_the_monthly_refit_is_purged_for_every_month_it_scores(fake_model, monkeypatch):
+    monkeypatch.setattr(ml, "MIN_NAMES", 10)
+    big = big_frame(6)
+    score, gain = ml.fit_latest(big)
+    assert [big.loc[i, "m"].max().strftime("%Y-%m") for i in fake_model.seen] == ["2019-03", "2019-04", "2019-05"]  # for Oct, Nov, Dec
+    assert score.notna().all() and set(big.loc[score.index, "m"]) == {ENDS[-1]} and gain.sum() == pytest.approx(1)
+
+
+def test_smoothing_averages_only_the_months_a_company_has():
+    u = pd.DataFrame({"root": ["A"] * 3 + ["B"], "m": [*ENDS[-3:], ENDS[-1]]})
+    out = ml.smoothed(u, pd.Series([1.0, 2.0, 6.0, 5.0]), 3)
+    assert out.tolist() == [1.0, 1.5, 3.0, 5.0]
 
 
 def test_bootstrap_p_separates_signal_from_noise():
@@ -166,18 +213,69 @@ def test_bootstrap_p_separates_signal_from_noise():
     assert study.bootstrap_p(-0.01 + 0.03 * rng.standard_normal(200)) > 0.9
 
 
-def test_paper_log_is_append_only_and_refuses_hindsight(tmp_path):
-    d, m = frame(), ENDS[-1]
+def ist(*a):
+    return datetime(*a, tzinfo=paper.IST)
+
+
+def fake_rankings(months, m):
+    names = [[f"R{i:03d}", f"S{i:03d}"] for i in range(60)]
+    return {s: names for s in paper.STRATEGIES}, 60, pd.Series({"hi52": 1.0})
+
+
+def test_paper_log_is_append_only_and_refuses_hindsight(tmp_path, monkeypatch):
+    monkeypatch.delenv("INVESTBOT_AGENT", raising=False)
+    monkeypatch.setattr(paper, "rankings", fake_rankings)
     with pytest.raises(ValueError, match="hindsight"):
-        paper.make_decision(d, m, date(2020, 1, 20))
-    rec = paper.make_decision(d, m, date(2020, 1, 2))
+        paper.make_decision(None, ENDS[-1], ist(2020, 1, 20, 8))
+    rec = paper.make_decision(None, ENDS[-1], ist(2020, 1, 1, 8))
     path = tmp_path / "paper" / "log.jsonl"
     paper.append(path, rec)
     with pytest.raises(ValueError, match="append-only"):
-        paper.append(path, rec)
-    hold, buy, sell = paper.target_names(paper.read_log(path))
+        paper.append(path, rec | {"month_end": "2019-12-30"})  # same month, a day off after a data refresh
+    log = paper.read_log(path)
+    assert paper.is_logged(log, ENDS[-1]) and not paper.is_logged(log, ENDS[-2])
+    hold, buy, sell = paper.target_names(log)
     assert len(hold) == portfolio.N_NAMES and buy == hold and sell == []
-    assert paper.last_complete_month(ENDS, date(2019, 12, 31)) == ENDS[-2]
+    monkeypatch.setenv("INVESTBOT_AGENT", "1")
+    with pytest.raises(ValueError, match="agents never"):
+        paper.append(path, rec | {"month_end": "2020-01-31"})
+
+
+def test_the_month_is_over_in_india_not_in_utc():
+    ends = pd.DatetimeIndex(["2019-11-29", "2019-12-31"])
+    assert paper.last_complete_month(ends, datetime(2019, 12, 31, 20, tzinfo=timezone.utc)) == ends[1]  # 01:30 on 1 January in India
+    assert paper.last_complete_month(ends, datetime(2019, 12, 31, 12, tzinfo=timezone.utc)) == ends[0]
+
+
+@pytest.mark.parametrize("logged, filled", [
+    (ist(2019, 7, 1, 8, 0), "2019-07-01"),  # Monday before the bell
+    (ist(2019, 7, 1, 9, 15), "2019-07-02"),  # the bell has gone
+    (ist(2019, 7, 5, 18, 0), "2019-07-08"),  # Friday evening
+    (ist(2019, 12, 31, 18, 0), None),  # the next session isn't here yet
+])
+def test_paper_orders_fill_only_after_they_were_logged(logged, filled):
+    day = paper.fill_day(logged.astimezone(timezone.utc).isoformat(), SESSIONS)
+    assert day == (None if filled is None else pd.Timestamp(filled))
+
+
+def test_replay_buys_whole_shares_at_the_first_open_after_the_log_entry():
+    m = market({f"R{i:03d}": np.full(4, 1000.0 if i else 90_000.0) for i in range(40)})
+    names = [[f"R{i:03d}", f"S{i:03d}"] for i in range(40)]
+    log = [{"month_end": f"{m.ends[0]:%Y-%m-%d}", "logged_at": ist(2019, 10, 3, 20).isoformat(), "COMBO": names}]
+    asked = []
+
+    def opens_on(day):
+        asked.append(day)
+        return pd.Series(1100.0, m.roots).where(m.roots != "R000", 90_000.0)
+
+    m.ends = pd.DatetimeIndex(["2019-09-30", *m.ends[1:]])
+    log[0]["month_end"] = "2019-09-30"
+    run = paper.replay(log, m, SESSIONS, opens_on)
+    assert asked == [pd.Timestamp("2019-10-04")]
+    buys = [o for o in run.orders if o[1] == "BUY"]
+    assert len(buys) == 30 and all(o[3] == 15 and o[4] == 1100 and o[0] == date(2019, 10, 4) for o in buys)
+    assert 0 not in {o[2] for o in buys}  # one share of it costs more than a slot
+    assert run.nav.iloc[1] < 500_000 and len(run.holdings[m.ends[2]]) == 30  # later months had no decision: held
 
 
 def test_only_a_live_signal_may_tilt():

@@ -56,3 +56,24 @@ def render(result: dict, purchasable: list[dict], stress: pd.DataFrame, lag: dic
     if ml is not None:
         parts += ["## Machine learning (LightGBM, walk-forward from 2008, no tuning)", _table(ml)]
     return "\n\n".join(parts) + "\n"
+
+
+def paper(*, date: str, last: str, failures: list[str], log: list[dict], results: pd.DataFrame, orders: pd.DataFrame,
+          hold: list[str], relevance: pd.DataFrame) -> str:
+    """The monthly paper report (docs/paper/REPORT.md)."""
+    x = log[-1] if log else None
+    parts = ["# Paper report", f"Written {date}, prices to {last}. Paper only: no order is placed anywhere. Not investment advice.",
+             "**Data checks:** " + ("all passed." if not failures else "FAILED. " + "; ".join(failures) + ".")]
+    if x is None:
+        return "\n\n".join(parts + ["No decision logged yet."]) + "\n"
+    parts += [
+        f"## Results since the {log[0]['month_end']} month-end ({len(log)} decision{'s' * (len(log) != 1)})",
+        _table(results), "Whole shares, dated charges, slippage by liquidity, tax paid each April. The index has no dividends or fund fee. "
+        "A few months say nothing about skill.",
+        f"## Champion's portfolio after the {x['month_end']} decision", ", ".join(hold), "### Orders", _table(orders) if len(orders) else
+        "None filled yet: they fill at the first open after the decision was logged.",
+        "## What the model leans on now", ", ".join(f"{k} {100 * v:.0f}%" for k, v in x["model_leans_on"].items()),
+        "## Which features have ranked next-month returns lately", _table(relevance),
+        "Average monthly rank correlation. For reading, not for hand-picking features (PREREG_ml_v2.md).",
+    ]
+    return "\n\n".join(parts) + "\n"
