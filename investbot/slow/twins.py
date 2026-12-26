@@ -15,6 +15,7 @@ import pandas as pd
 
 SEED, HOUSEHOLDS = 20261225, 2000
 BUCKETS = ("equity", "debt", "gold", "cash", "intl")  # Dynora's order
+# Dynora's mixes when the study was registered. Its balanced default has had 15% gold (45% shares) since 2026-12-26.
 TARGETS = {"conservative": (20, 60, 10, 10, 0), "balanced": (50, 30, 10, 5, 5), "growth": (65, 15, 7, 3, 10)}
 BOOKS = ("COMBO", "MOMVOL", "MOMTREND")
 BANDS = (50_000.0, 200_000.0, 1_000_000.0, 5_000_000.0)

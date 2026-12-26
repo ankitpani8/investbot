@@ -15,6 +15,8 @@ from investbot.slow import features, settings
 DECISIONS = Path(__file__).resolve().parents[2] / "docs" / "paper" / "decisions.jsonl"
 MIN_NAMES = 100  # a session with fewer names is a stray file, not a trading day
 
+TRADING_COLUMNS = ["root", "m", "c", "raw", "ser", "traded", "exec_open", "ended", "locked", "age", "tv_126", *features.SLOW]
+
 
 class Store:
     def __init__(self, folder: Path = sources.DATA_DIR):
@@ -77,20 +79,33 @@ class Store:
             f"select d, count(*) n from '{self.panel}' group by d having count(*) >= {MIN_NAMES} order by d").df()
         return d.set_index("d")["n"]
 
-    def build_months(self, chunk: int = 300) -> pd.DataFrame:
+    def _sample(self, ends: pd.DatetimeIndex, columns: list[str] | None = None, chunk: int = 300) -> pd.DataFrame:
+        """Every company's features and next open at the given sessions."""
         con, sessions = self._connect(), self.sessions()
-        ends = features.month_ends(sessions)
         roots = con.execute(f"select distinct root from '{self.panel}' order by 1").df()["root"].tolist()
         out = []
         for i in range(0, len(roots), chunk):
             con.register("r", pd.DataFrame({"root": roots[i:i + chunk]}))
             d = con.execute(f"select p.* from '{self.panel}' p join r using (root) order by root, d").df()
             d = d[d["d"].isin(sessions)]
-            out += [features.company_months(g, sessions, ends) for _, g in d.groupby("root", sort=False)]
-        months = pd.concat(out, ignore_index=True)
+            rows = [features.company_months(g, sessions, ends) for _, g in d.groupby("root", sort=False)]
+            out += [x if columns is None else x[columns] for x in rows]
+        return pd.concat(out, ignore_index=True)
+
+    def build_months(self, chunk: int = 300) -> pd.DataFrame:
+        months = self._sample(features.month_ends(self.sessions()), chunk=chunk)
         months.to_parquet(self.months_file)
         self._made_with().write_text(settings.fingerprint(settings.S, ("signals",)))
         return months
+
+    def weeks(self, first: str) -> pd.DataFrame:
+        """The month frame's trading columns and signal inputs at every week-end from ``first``. Built on each call."""
+        ends = features.week_ends(self.sessions())
+        return self.sample(ends[ends >= pd.Timestamp(first)])
+
+    def sample(self, dates: pd.DatetimeIndex) -> pd.DataFrame:
+        """The same columns at any sessions."""
+        return self._sample(dates, TRADING_COLUMNS)
 
     def _made_with(self) -> Path:
         return self.months_file.with_suffix(".settings")

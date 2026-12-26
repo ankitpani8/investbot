@@ -7,7 +7,7 @@ slice of that equity**, and proves it on paper before a rupee follows it.
 ## What changed
 | before | now |
 |---|---|
-| intraday and daily technical scores | one decision a month, never more than weekly |
+| intraday and daily technical scores | one decision a month (weekly was tested on 2026-12-26 and adds nothing) |
 | NIFTY 50 | every company listed on NSE since 1994, dead ones included (4,300) |
 | "beats the equal-weight universe" | "beats an index fund after charges, slippage and tax" |
 | technical indicators as hand-weighted signals | indicators as features of a model that must beat a two-line rule |
@@ -38,7 +38,8 @@ distinguishable from luck (q 0.58). The trend signal is logged with each decisio
 or left them equal (within 0.01x). Yearly rebalancing made falls smaller without needing any edge. The test can't judge the size of the emergency fund.
 
 **Gold (`mix_2026-12.md`)** makes falls much smaller whatever it earns; it lifts the return per unit of risk only while it keeps beating T-bills.
-**The move to cash** is probably more than luck: of 264 wrongly timed versions, 7 had as good a Sharpe.
+**The move to cash** halves the worst fall on every decision day tried, but its extra return belonged to month-end only (average day 18.7% a year, not 22.4%).
+**Weekly decisions** (`cadence_2026-12.md`): 0 of 4 tests pass; the lead of up to 1 point is smaller than what changing the starting week does.
 
 **It is not a mass product.** The 30 names can absorb about Rs 150 crore in all. Scale review: `docs/SCALE.md` in the Dynora repo.
 

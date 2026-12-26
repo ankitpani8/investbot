@@ -231,3 +231,56 @@ def mix(tests: pd.DataFrame, gold: pd.DataFrame, placebo: pd.DataFrame, meta: di
                              (("sharpe all", "Sharpe"), ("worst_fall", "worst fall"), ("cagr", "return"))])),
         "This says the signal was well timed on this history. It doesn't say it will be next time: the rule was known before, and 2008 counts for much of it.",
     ]) + "\n"
+
+
+def _day_table(days: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for b, g in days.groupby("book", sort=False):
+        one, spread = g[g["day"] != "spread"], g[g["day"] == "spread"]
+        cell = lambda d: f"{100 * d['cagr']:.1f}% / {d['sharpe all']:.2f} / {100 * d['worst_fall']:.0f}%"  # noqa: E731
+        rows.append({"book (return / Sharpe / worst fall)": b, "day 0": cell(one[one["day"] == 0].iloc[0]), "average day": cell(one[["cagr", "sharpe all", "worst_fall"]].mean()),
+                     "returns, lowest to highest": f"{pct(one['cagr'].min())} to {pct(one['cagr'].max())}", "Sharpe": f"{one['sharpe all'].min():.2f} to {one['sharpe all'].max():.2f}",
+                     "spread": cell(spread.iloc[0]) if len(spread) else "–"})
+    return pd.DataFrame(rows)
+
+
+def cadence(tests, luck, length: dict, timing, amounts, margin, meta: dict, days) -> str:
+    """docs/research/cadence_<month>.md."""
+    two, whole = "{:.2f}".format, lambda x: pct(x, 0)
+    side = lambda t: {"after tax": t["cagr"].map(pct), "Sharpe": t["sharpe"].map(two), "worst fall": t["worst_fall"].map(whole),  # noqa: E731
+                      "turnover a year": t["turnover"].map(whole), "charges a year": t["costs"].map(pct), "tax a year": t["tax"].map(pct)}
+    weekly = pd.DataFrame({"book": tests["book"], "decides": tests["decides"], **side(tests), "2005–15": tests["early"].map(pct), "2016–26": tests["late"].map(pct),
+                           "q": tests["q"].map(lambda v: "–" if pd.isna(v) else f"{v:.2f}"),
+                           "passes": [("**yes**" if ok else "no") if pd.notna(p) else "–" for ok, p in zip(tests["passes"], tests["p"])]})
+    triple = lambda d: f"{100 * d['cagr']:.1f}% / {d['sharpe all']:.2f} / {100 * d['worst_fall']:.0f}%"  # noqa: E731
+    how_much = amounts.assign(**{c: amounts[c].map(triple) for c in ("gold's whole lead", "half", "none")})
+    m = pd.DataFrame({"book": margin["book"], "lead over the index": margin["lead"].map({1.0: "whole", 0.5: "half"}), "money at work": margin["lever"].map("{:g}x".format),
+                      "return": margin["cagr"].map(pct), "Sharpe": margin["sharpe all"].map(two), "worst fall": margin["worst_fall"].map(whole)})
+    t = pd.DataFrame({"rule": timing["rule"], "windows from before 2000 it won": timing["early wins"].map(whole), "median lead": timing["early median"].map(pct),
+                      "later windows it won": timing["late wins"].map(whole), "median lead ": timing["late median"].map(pct),
+                      "worst / best window": [f"{pct(a, 0)} / {pct(b, 0)}" for a, b in zip(timing["worst"], timing["best"])],
+                      "passes": timing["passes"].map({True: "**yes**", False: "no"})})
+    parts = [
+        "# Weekly or monthly, gold, borrowing, and how long to paper trade",
+        f"Generated {meta['date']}, returns to {meta['last']}. Rules: `PREREG_cadence.md`, committed first. Reproduce with `python main.py slow cadence`.",
+        "## Part A: weekly decisions, after charges, slippage and tax", _table(weekly),
+        "MOMTREND-X keeps the month's list and checks only the move to cash every week.",
+        "**Timing luck:** the same rule every 4th week, starting in a different week. Differences of this size mean nothing.",
+        _table(pd.DataFrame({"book": luck["book"], "start week": luck["start week"], **side(luck)})),
+        "## Which day of the month? (added after the results; not registered)",
+        "MOMTREND earned about 4 points less here than in every earlier report. The rule was the same; only the decision day differed. So: the monthly books deciding a fixed "
+        "number of sessions after the month-end, valued at month-ends. Day 0 is what every earlier report and the paper log use.",
+        _table(_day_table(days)),
+        "Spread = the money split evenly over all these days. A result that needs one particular day is luck: read the average, not day 0.",
+        "## Part B1: should gold purchases follow the trend?", _table(t),
+        f"Final value after 10 years against buying every month, {meta['windows']} overlapping windows. TREND buys only above the 10-month average, DIP only below it; money waits in T-bills.",
+        "## Part B2: how much gold in the balanced mix?", _table(how_much),
+        "Return / Sharpe / worst fall, 2005–2026, rebalanced each January, tax on the gains included. The columns are what gold earns above T-bills.",
+        "## Part C: borrowing at 14.95% a year", _table(m),
+        "After costs and tax, borrowed money put back to the same multiple each month, none borrowed while the rule sits in cash. Forced sales within a month are not in here, so the real falls would be worse.",
+        "## Part D: what a paper run of this length can show",
+    ]
+    for b, x in length.items():
+        parts += [f"**{b}**", _table(x.assign(**{c: x[c].map(whole) for c in x.columns[1:]}))]
+    parts.append("The columns should be near 0% for a run that can tell a good book from a useless one.")
+    return "\n\n".join(parts) + "\n"

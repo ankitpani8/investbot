@@ -59,6 +59,7 @@ python main.py slow decide --dry-run # this month's ranking and the data checks;
 python main.py slow risk             # the 12 risk-rule tests and the settings grid
 python main.py slow twins            # 360,000 digital twins under every setting, about 6 minutes
 python main.py slow mix              # gold and T-bills beside the books, about 5 minutes
+python main.py slow cadence          # weekly against monthly, decision days, gold purchases, borrowing, about 7 minutes
 python main.py slow try              # backtest the settings you have now; keeps count of what was tried
 bash tools/start.sh                  # laptop: update, test, build data, start clerk and agents
 ```
@@ -93,7 +94,8 @@ and the master plan. The research runs on the panel in `~/investbot_data/nse`, n
 3. **The judge is fixed:** `investbot/slow/portfolio.py` (after slippage, charges and tax) against an index fund. Don't loosen
    it to make something pass. A model replaces the simple rule only by beating it there.
 4. **Allowed research now:** the smallest workable capital, a point-in-time fundamentals source. The fall-reducing rules were tested once
-   (`docs/research/risk_rules_2026-12.md`, none passes): don't retest them on the same history. No third model on
+   (`docs/research/risk_rules_2026-12.md`, none passes), and so were weekly decisions (`cadence_2026-12.md`): don't retest them on the same history.
+   Report any new monthly rule over several decision days, not month-end alone. No third model on
    the same price features: two have failed. A new model needs new information first.
    Settings live in `config/sleeve.yaml` (registered values in `investbot/slow/settings.py`). Agents never edit the yaml:
    only Ankit changes what the paper book runs on.

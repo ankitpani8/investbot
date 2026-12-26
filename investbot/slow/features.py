@@ -36,6 +36,12 @@ def month_ends(sessions: pd.DatetimeIndex) -> pd.DatetimeIndex:
     return pd.DatetimeIndex(s.groupby([sessions.year, sessions.month]).last().to_numpy())
 
 
+def week_ends(sessions: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    """Last session of each ISO week (the final, possibly unfinished week included)."""
+    s, iso = pd.Series(sessions, index=sessions), sessions.isocalendar()
+    return pd.DatetimeIndex(s.groupby([iso["year"].to_numpy(), iso["week"].to_numpy()]).last().sort_values().to_numpy())
+
+
 def _roll(x: np.ndarray, n: int, how: str) -> np.ndarray:
     r = pd.Series(x).rolling(n, min_periods=max(2, int(n * 0.8)))
     return getattr(r, how)().to_numpy()

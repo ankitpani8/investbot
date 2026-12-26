@@ -79,3 +79,6 @@
 - 2026-12-26 Monthly Claude review: `slow review`, `tools/paper/review_prompt.md`, `docs/paper/reviews`. No tools, checked limits, numbers checked against the facts.
 - 2026-12-26 Fixed: `scikit-learn` was missing from requirements.txt (the model needs it).
 - 2026-12-26 Fixed: the first data build stopped when the market-history site answered with a web page; the clerk took a crash for "nothing due".
+- 2026-12-26 Weekly decisions, trend-timed gold purchases, borrowing and the length of the paper run (`PREREG_cadence.md`, `slow cadence`): 0 of 4 weekly tests and 0 of 2 gold rules pass; borrowing lowers every Sharpe.
+- 2026-12-26 Correction: MOMTREND's 22.4% needed the month-end decision day. The average of 11 days is 18.7%, Sharpe 0.62, worst fall -39%.
+- 2026-12-26 The paper report follows a momentum fund anyone can buy (MOMOMENTUM), rung 2 of the ladder.

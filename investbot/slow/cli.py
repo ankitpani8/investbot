@@ -14,7 +14,7 @@ import pandas as pd
 
 from investbot.nse import audit
 from investbot.nse.store import DECISIONS, Store
-from investbot.slow import contract, metrics, mix, ml, overlays, paper, portfolio, report, review, risk, settings, signals, study, twins
+from investbot.slow import cadence, contract, features, gold, metrics, mix, ml, overlays, paper, portfolio, report, review, risk, settings, signals, study, twins
 
 # geometric mean of Rm - Rf since January 1994 is 4.8% a year (IIMA library, Sep 2026)
 MARKET_PREMIUM = settings.S["assumptions"]["market_premium"]
@@ -201,6 +201,38 @@ def cmd_mix(args) -> None:
     print(text)
 
 
+GOLD_INR = GOLD_INTL.with_name("gold_inr_monthly_average.csv")
+
+
+def cmd_cadence(args) -> None:
+    store = Store()
+    ctx, iima = _context(store), store.iima()
+    grid = cadence.Grid(store.weeks(cadence.FIRST), store.sessions(), iima, pd.Series(ctx.market.fmv, ctx.market.roots))
+    tests, luck = cadence.run_tests(grid), cadence.timing_luck(grid)
+    ret, band = _twin_returns(store, ctx), twins.BANDS.index(1_000_000.0)
+    books = {b: ret.books[i, band] for i, b in enumerate(twins.BOOKS)}
+    invested = _trend(ctx).reindex(ctx.market.ends[ctx.market.ends >= pd.Timestamp(study.START)][:-1]).to_numpy(float)
+    always = np.ones(len(ret.months))
+    old = pd.read_csv(GOLD_INR)
+    bills = np.array([(iima["RF"] / 100).get(m, 1.08 ** (1 / 12) - 1) for m in old["m"]])
+    windows = gold.timing(old["m"].tolist(), old["inr_oz"].to_numpy(float), bills)
+    bars = ret.gold - np.where(np.array(ret.months) < "2007-04", 0.005 / 12, 0.0)
+    ends = features.month_ends(ctx.sessions)
+    ends, runs = ends[ends >= pd.Timestamp(cadence.FIRST)], {}
+    for k in cadence.DAYS:
+        decide = cadence.day_dates(ctx.sessions, ends, k)
+        frame = store.sample(decide.union(ends))
+        runs[k] = cadence.one_day(frame, decide, ends, ctx.sessions, ctx.rates, pd.Series(ctx.market.fmv, ctx.market.roots))
+    text = report.cadence(
+        tests, luck, {b: cadence.paper_length(books[b], ret.index) for b in ("COMBO", "MOMTREND")}, gold.judge(windows),
+        gold.amounts(ret.months, ret.index, ret.debt, bars, ret.cash, ret.intl, ret.debt),
+        gold.margin(ret.months, {"INDEX": (ret.index, always), "MOMVOL": (books["MOMVOL"], always), "MOMTREND": (books["MOMTREND"], invested)}, ret.index, ret.debt),
+        {"date": date.today().isoformat(), "last": ret.months[-1], "windows": len(windows)},
+        cadence.decision_days(runs, ret.months, bars, ret.debt, ret.cash))
+    Path(args.out).write_text(text)
+    print(text)
+
+
 def cmd_try(_args) -> None:
     """Backtest the current settings and remember the result, so that tries can be compared and counted."""
     store = Store()
@@ -274,6 +306,17 @@ def _paper_twins(store: Store, navs: dict[str, pd.Series], index: pd.Series, rat
                         rate * (1 - settings.S["assumptions"]["cash_tax"]), etf["intl"].to_numpy(), books, np.ones(len(twins.BOOKS)))
     longest = max(len(ends), 132)
     return twins.score([twins.since(twins.households(longest=longest), twins.settings(), ret)], twins.settings())
+
+
+MOMENTUM_FUND = "MOMOMENTUM"  # rung 2 of docs/BENCHMARK.md: if the sleeve can't beat it, buy it and stop
+
+
+def _fund(store: Store, symbol: str, ends: pd.DatetimeIndex) -> pd.Series:
+    """Value of 1 rupee in a listed fund at the month-ends. A jump above 30% is a unit split, not a return."""
+    c = store.etf_months(symbol)
+    r = (c / c.shift() - 1).reindex([f"{m:%Y-%m}" for m in ends[1:]])
+    r = r.where(r.abs() < 0.3, 0.0)
+    return pd.Series(np.concatenate([[1.0], np.cumprod(1 + r.to_numpy())]), ends)
 
 
 def _paper_mix(store: Store, nav: pd.Series, rates: pd.Series) -> pd.Series:
@@ -391,6 +434,9 @@ def cmd_paper(_args) -> None:
         both = _paper_mix(store, navs["MOMTREND"], rates)
         rows.append({"book": "Watched: momentum with the move to cash, and gold, by volatility", "value": f"Rs {both.iloc[-1]:,.0f}",
                      "return": report.pct(both.iloc[-1] / both.iloc[0] - 1), "worst fall": report.pct(study.drawdown(both)), "costs": "–"})
+        fund = _fund(store, MOMENTUM_FUND, run.nav.index)
+        rows.append({"book": f"Momentum fund anyone can buy ({MOMENTUM_FUND}, NIFTY200 Momentum 30)", "value": f"Rs {portfolio.CAPITAL * fund.iloc[-1]:,.0f}",
+                     "return": report.pct(fund.iloc[-1] - 1), "worst fall": report.pct(study.drawdown(fund)), "costs": "in the price"})
         n = store.index_level("nifty 500").reindex(run.nav.index, method="ffill")
         rows.append({"book": "NIFTY 500 (price index)", "value": f"Rs {portfolio.CAPITAL * n.iloc[-1] / n.iloc[0]:,.0f}",
                      "return": report.pct(n.iloc[-1] / n.iloc[0] - 1), "worst fall": report.pct(study.drawdown(n)), "costs": "–"})
@@ -464,6 +510,9 @@ def cmd_slow(argv: list[str]) -> None:
     x = sub.add_parser("mix", help="gold and T-bills beside the books, and the placebo for the move to cash; write the report")
     x.add_argument("--out", default="docs/research/mix_2026-12.md")
     x.set_defaults(run=cmd_mix)
+    c = sub.add_parser("cadence", help="weekly against monthly, gold purchases, borrowing, length of the paper run; write the report (about 10 minutes)")
+    c.add_argument("--out", default="docs/research/cadence_2026-12.md")
+    c.set_defaults(run=cmd_cadence)
     sub.add_parser("try", help="backtest the current settings and compare with earlier tries").set_defaults(run=cmd_try)
     k = sub.add_parser("dynora", help="print the row for Dynora's signals table")
     k.add_argument("--json", action="store_true")
