@@ -8,13 +8,17 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from investbot.world import book, prices
-from investbot.world.markets import countries
+from investbot.world.markets import countries, symbols
 
 NOTHING_DUE = 3
 
 
 def _now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+def _say(exc: Exception) -> str:
+    return str(exc) if isinstance(exc, ValueError) else f"{type(exc).__name__}: {exc}"
 
 
 def cmd_check(args) -> None:
@@ -25,12 +29,13 @@ def cmd_check(args) -> None:
     for k, c in countries().items():
         if args.market and k not in args.market:
             continue
+        print(f"{c.name}: fetching {len(symbols(k))} companies", flush=True)
         try:
             x = book.decide(c, prices.renew(c, today), pretend)
-            print(f"{c.name}: {len(x['eligible'])} eligible at {x['month_end']}, {len(x['left_out_as_suspicious'])} left out. COMBO: {', '.join(x['COMBO'][:8])} ...")
-        except ValueError as exc:
+            print(f"  {len(x['eligible'])} eligible at {x['month_end']}, {len(x['left_out_as_suspicious'])} left out. COMBO: {', '.join(x['COMBO'][:8])} ...")
+        except Exception as exc:  # noqa: BLE001 (each market stands alone; the message says what happened)
             bad += 1
-            print(f"{c.name}: NOT READY: {exc}")
+            print(f"  NOT READY: {_say(exc)}", flush=True)
     print("Nothing was logged.")
     if bad:
         raise SystemExit(1)
@@ -46,8 +51,8 @@ def cmd_run(_args) -> None:
         try:
             book.append(book.decide(c, prices.renew(c, pd.Timestamp(now.date())), _now()))
             done += 1
-        except ValueError as exc:
-            print(f"{c.name}: not logged: {exc}")
+        except Exception as exc:  # noqa: BLE001 (one market's trouble never stops the others)
+            print(f"{c.name}: not logged: {_say(exc)}")
     cmd_report(None)
     print(f"World paper: {done} of {len(todo)} markets logged")
     if not done:

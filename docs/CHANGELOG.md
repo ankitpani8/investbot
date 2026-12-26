@@ -87,3 +87,4 @@
 - 2026-12-26 World paper book: 13 countries (`python main.py world`, `docs/WORLD.md`). Clerk also saves NSE's bulk and block deals daily (`slow deals`).
 - 2026-12-26 `slow filings` collects NSE's quarterly results (value, profit growth). The simulator refuses a list with a company twice. Household twins left the paper report.
 - 2026-12-26 Bulk and block deals since 2004 (`PREREG_big_money.md`, `PREREG_avoid_unknown.md`, `scripts/study_big_money.py`): 0 of 10 pass; funds' deals read weekly are the nearest miss.
+- 2026-12-26 Fixed: the company lists of the 13 countries and the gold history were ignored by git, so they were missing on every other machine; `tests/test_shipped_files.py` guards it. One bad market no longer stops the others.

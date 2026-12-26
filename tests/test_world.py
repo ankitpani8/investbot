@@ -109,7 +109,7 @@ def test_what_yahoo_forgets_is_kept_and_a_poor_answer_changes_nothing(tmp_path, 
     def broken(b, s):
         raise ConnectionError
 
-    with pytest.raises(ValueError, match="only 0 of 10"):
+    with pytest.raises(ValueError, match="no prices at all"):
         prices.renew(c, today, broken, tmp_path, pause=0, log=lambda x: None)
     assert len(prices.load(c, tmp_path)) == len(less)
 
@@ -126,7 +126,7 @@ def test_the_clerk_step_from_fetch_to_report(tmp_path, monkeypatch):
 
     def renew(c, today):
         if c.code == "BB":
-            raise ValueError("Yahoo is down")
+            raise KeyError("Yahoo changed its answer")
         return data[c.code]
 
     monkeypatch.setattr(prices, "renew", renew)
@@ -171,3 +171,21 @@ def test_yahoos_table_is_read_whatever_it_leaves_out(monkeypatch):
     assert got[got["symbol"] == "A.XX"]["c"].tolist() == [3.0, 15.0, 27.0]
     monkeypatch.setattr(yf, "download", lambda *a, **k: pd.DataFrame())
     assert prices.yahoo(["A.XX"], "2026-12-01").empty
+
+
+def test_the_check_goes_on_after_a_bad_market_and_logs_nothing(monkeypatch, capsys, tmp_path):
+    monkeypatch.setattr(book, "LOG", tmp_path / "decisions.jsonl")
+    monkeypatch.setattr(cli, "countries", lambda: {"AA": _country("AA"), "BB": _country("BB")})
+    monkeypatch.setattr(cli, "_now", lambda: datetime(2027, 1, 4, tzinfo=timezone.utc))
+
+    def renew(c, today):
+        if c.code == "AA":
+            raise RuntimeError("something new")
+        return _bars(end="2027-01-04")
+
+    monkeypatch.setattr(prices, "renew", renew)
+    with pytest.raises(SystemExit):
+        cli.cmd_world(["check"])
+    said = capsys.readouterr().out
+    assert "NOT READY: RuntimeError: something new" in said and "130 eligible at 2026-12-31" in said and "Nothing was logged" in said
+    assert not (tmp_path / "decisions.jsonl").exists()

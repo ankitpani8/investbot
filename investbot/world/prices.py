@@ -6,6 +6,7 @@ What Yahoo no longer returns stays: a company that is taken off the exchange dis
 
 from __future__ import annotations
 
+import logging
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -29,6 +30,7 @@ def yahoo(batch: list[str], start: str) -> pd.DataFrame:
     """Bars adjusted for splits, not for dividends. Long format."""
     import yfinance as yf
 
+    logging.getLogger("yfinance").setLevel(logging.CRITICAL)  # it prints every missing symbol; ``renew`` counts them instead
     d = yf.download(batch, start=start, auto_adjust=False, actions=False, progress=False, threads=4, group_by="ticker")
     if d is None or d.empty:
         return pd.DataFrame(columns=COLUMNS)
@@ -61,6 +63,8 @@ def renew(country: Country, today: pd.Timestamp, get: Callable[[list[str], str],
                 break
             time.sleep(pause * 5 * attempt)
         parts.append(got)
+        if not len(got) and i == 0:  # nothing for the first hundred: asking for the rest would only make it worse
+            raise ValueError(f"{country.name}: Yahoo gave no prices at all")
         time.sleep(pause)
     new = pd.concat([p for p in parts if len(p)], ignore_index=True) if any(len(p) for p in parts) else pd.DataFrame(columns=COLUMNS)
     recent = new[new["d"] > today - pd.Timedelta(days=10)]["symbol"].nunique()
