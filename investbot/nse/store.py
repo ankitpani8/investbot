@@ -6,9 +6,11 @@ import os
 from pathlib import Path
 
 import duckdb
+import numpy as np
 import pandas as pd
 
 from investbot.nse import panel, raw, sources
+from investbot.nse.adjust import SPECIAL_DIVIDEND
 from investbot.slow import features, settings
 
 # In git on purpose: the commit date proves each paper decision was made before its outcome was known.
@@ -106,6 +108,46 @@ class Store:
     def sample(self, dates: pd.DatetimeIndex) -> pd.DataFrame:
         """The same columns at any sessions."""
         return self._sample(dates, TRADING_COLUMNS)
+
+    def symbols(self) -> pd.Series:
+        """symbol -> company (the latest one to use it)."""
+        d = self._connect().execute(f"select symbol, arg_max(root, d) as root from '{self.panel}' group by 1").df()
+        return d.set_index("symbol")["root"]
+
+    def dividends(self) -> pd.DataFrame:
+        """root, d (ex-date), amount per adjusted share, regular. Special ones above 8% are already in the prices: ``amount`` 0."""
+        a = panel.load_actions(self.folder / "eod2_utils/src/actions/db/main.db", sources.recent_actions(self.recent))
+        a = a[a["dividend"] > 0].assign(root=a["name"].map(self.symbols())).dropna(subset=["root"])
+        a = a.groupby(["root", "d"], as_index=False)["dividend"].max()
+        con = self._connect()
+        con.register("a", a.astype({"d": "datetime64[us]"}))
+        out = con.execute(f"select a.root, a.d, a.dividend, p.raw, p.c from a asof join '{self.panel}' p on a.root = p.root and a.d > p.d").df()
+        share = out["dividend"] / out["raw"]
+        out["amount"] = np.where(share <= SPECIAL_DIVIDEND, share * out["c"], 0.0)
+        return out[["root", "d", "amount"]].sort_values(["d", "root"], ignore_index=True)
+
+    def filings(self) -> pd.DataFrame:
+        """root, at: when each results filing reached the exchange (extra/results_filings.csv: symbol, broadcast_ts, ...)."""
+        f = pd.read_csv(self.folder / "extra" / "results_filings.csv", usecols=["symbol", "broadcast_ts"])
+        f = pd.DataFrame({"root": f["symbol"].astype(str).map(self.symbols()), "at": pd.to_datetime(f["broadcast_ts"], errors="coerce")})
+        return f.dropna().drop_duplicates(ignore_index=True)
+
+    def closes(self, first: str) -> pd.DataFrame:
+        """Session x company adjusted closes, NaN on days without a trade."""
+        d = self._connect().execute(f"select root, d, c from '{self.panel}' where d >= ?", [pd.Timestamp(first)]).df()
+        grid = d.pivot(index="d", columns="root", values="c")
+        return grid[grid.index.isin(self.sessions())]
+
+    def deliveries(self) -> pd.DataFrame:
+        """root, d, v, delivered since October 2019, from the reference set's own files."""
+        d = self._connect().execute(f"""
+            select upper(regexp_extract(filename, '([^/]+)[.]csv$', 1)) as symbol, Date::timestamp as d, Volume::double as v, DLV_QTY::double as delivered
+            from read_csv('{self.folder}/eod2_data/daily/*.csv', filename=true, union_by_name=true, all_varchar=true)
+            where Date >= '2019-09-30' and nullif(DLV_QTY, '') is not null and Volume::double > 0
+              and DLV_QTY::double <= Volume::double""").df()
+        last = self._connect().execute(f"select root, arg_max(symbol, d) as symbol from '{self.panel}' group by 1").df().set_index("symbol")["root"]
+        last = last[~last.index.duplicated()]
+        return d.assign(root=d["symbol"].map(last)).dropna(subset=["root"]).sort_values(["root", "d"], ignore_index=True)[["root", "d", "v", "delivered"]]
 
     def _made_with(self) -> Path:
         return self.months_file.with_suffix(".settings")

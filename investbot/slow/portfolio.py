@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import date
 from functools import lru_cache
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -127,6 +128,11 @@ def simulate(
     weights: dict | None = None,
     fill_slots: bool = False,
     cash_rate: dict | None = None,
+    count: dict | None = None,
+    count_keep: int = 2,
+    tax_aware: bool = False,
+    income: np.ndarray | None = None,
+    charges: bool = True,
 ) -> Run:
     """Run one strategy. ``ranks[m]``: column indices of the eligible companies, best first.
 
@@ -139,7 +145,13 @@ def simulate(
     to hold (the lowest-ranked go first; a new buy gets at most 1/``n_names`` of the book); ``no_buy``: months
     without new buys; ``weights``: per-company shares of the new money; ``fill_slots``: split the cash over all free
     slots, so unfilled ones stay cash; ``cash_rate``: after-tax interest earned on cash in the month that ends there.
+
+    From PREREG_improve.md, also off by default: ``count``: names to hold per month, kept to ``count_keep`` times that rank, nothing sold only because
+    the count fell; ``tax_aware``: a gain 9 to 12 months old waits for its first anniversary while the company ranks in the upper half;
+    ``income``: month x company dividend per adjusted share paid in the month that ends there; ``charges``: False leaves out all charges.
     """
+    free_order = lambda side, value, day: SimpleNamespace(brokerage=0.0, total=0.0, stt=0.0)  # noqa: E731
+    order_cost = _order_cost if charges else free_order
     slip = market.slip * slip_multiple
     can_sell = np.isfinite(market.fill) & ~(respect_circuits & (market.locked < 0))
     can_buy = np.isfinite(market.fill) & ~(respect_circuits & (market.locked > 0))
@@ -154,9 +166,9 @@ def simulate(
         nonlocal cash, costs, traded_value, n_trades
         lot = lots.pop(r)
         value = lot.remaining_qty * price
-        cost = _order_cost("SELL", value, day) if charged else None
+        cost = order_cost("SELL", value, day) if charged else None
         fmv = market.fmv[r]
-        done, _ = sell_fifo([lot], lot.remaining_qty, price, day, _regime(day), sell_costs=cost,
+        done, _ = sell_fifo([lot], lot.remaining_qty, price, day, _regime(day), sell_costs=cost if charges else None,
                             fmv_2018_01_31=float(fmv) if np.isfinite(fmv) else None)
         realised.extend(done)
         orders.append((day, "SELL", r, lot.remaining_qty, price, cost.total if cost else 0.0))
@@ -177,6 +189,8 @@ def simulate(
         for r in lots:
             if np.isfinite(market.close[t, r]):
                 last_px[r] = market.close[t, r]
+        if income is not None and t > t0:
+            cash += sum(x.remaining_qty * income[t, r] for r, x in lots.items() if np.isfinite(income[t, r]))
         nav[market.ends[t]] = cash + sum(x.remaining_qty * last_px[r] for r, x in lots.items())
         if t == t1:
             break
@@ -193,7 +207,10 @@ def simulate(
             collapsed = market.hi52[market.last_row[r], r] < DELIST_BELOW_HIGH
             sell(r, last_px[r] * (1 - haircut if collapsed else 1.0), day, charged=False)
         if order is not None:
-            keep = set(order[:keep_rank].tolist())
+            keep = set(order[:keep_rank if count is None else count_keep * count[market.ends[t]]].tolist())
+            if tax_aware:
+                keep |= {r for r in order[:len(order) // 2].tolist() if r in lots and 270 <= (day - lots[r].buy_date).days <= 366
+                         and np.isfinite(market.fill[t, r]) and market.fill[t, r] > lots[r].buy_price}
             for r in [r for r in lots if r not in keep and can_sell[t, r]]:
                 sell(r, market.fill[t, r] * (1 - slip[t, r]), day)
         if cash < 0:  # the April tax bill: sell the lowest-ranked holdings until it is covered
@@ -204,7 +221,9 @@ def simulate(
                 if can_sell[t, r]:
                     sell(r, market.fill[t, r] * (1 - slip[t, r]), day)
         target = n_names if exposure is None else int(round(exposure.get(market.ends[t], 1.0) * n_names))
-        if order is not None and len(lots) > target:
+        if count is not None and order is not None:
+            target = count[market.ends[t]]
+        elif order is not None and len(lots) > target:
             place = {r: i for i, r in enumerate(order)}
             for r in sorted(lots, key=lambda r: -place.get(r, 10**9)):
                 if len(lots) <= target:
@@ -227,12 +246,12 @@ def simulate(
                     split = dict(zip(new, cash * w / w.sum()))
                 for r in new:
                     each = slot if split is None else split[r]
-                    cost = _order_cost("BUY", each / 1.002, day)  # sized so value + charges fit the budget
+                    cost = order_cost("BUY", each / 1.002, day)  # sized so value + charges fit the budget
                     value = each - cost.total
                     price = market.fill[t, r] * (1 + slip[t, r])
                     if whole_shares:
                         value = np.floor(value / price) * price
-                        cost = _order_cost("BUY", value, day)
+                        cost = order_cost("BUY", value, day)
                     lots[r] = Lot(f"{r}-{day}", r, day, price, value / price, value / price, cost.total)
                     last_px[r] = market.fill[t, r]
                     cash -= value + cost.total

@@ -5,7 +5,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import pickle
 import re
+import warnings
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -14,7 +17,9 @@ import pandas as pd
 
 from investbot.nse import audit
 from investbot.nse.store import DECISIONS, Store
-from investbot.slow import cadence, contract, features, gold, metrics, mix, ml, overlays, paper, portfolio, report, review, risk, settings, signals, study, twins
+from investbot.slow import (
+    cadence, contract, extra, features, gold, improve, metrics, mix, ml, overlays, paper, portfolio, report, review, risk, settings, signals, study, twins,
+)
 
 # geometric mean of Rm - Rf since January 1994 is 4.8% a year (IIMA library, Sep 2026)
 MARKET_PREMIUM = settings.S["assumptions"]["market_premium"]
@@ -229,6 +234,48 @@ def cmd_cadence(args) -> None:
         gold.margin(ret.months, {"INDEX": (ret.index, always), "MOMVOL": (books["MOMVOL"], always), "MOMTREND": (books["MOMTREND"], invested)}, ret.index, ret.debt),
         {"date": date.today().isoformat(), "last": ret.months[-1], "windows": len(windows)},
         cadence.decision_days(runs, ret.months, bars, ret.debt, ret.cash))
+    Path(args.out).write_text(text)
+    print(text)
+
+
+def _day_runs(k: int) -> tuple[int, dict[str, pd.Series], dict[str, dict]]:
+    """All registered runs of one decision day, in its own process."""
+    warnings.filterwarnings("ignore")
+    store = Store()
+    ctx, more = _context(store), pickle.loads((store.folder / "extra" / "extra.pkl").read_bytes())
+    ends = features.month_ends(ctx.sessions)
+    ends = ends[ends >= pd.Timestamp(cadence.FIRST)]
+    decide = cadence.day_dates(ctx.sessions, ends, k)
+    day = improve.Day.build(store.sample(decide.union(ends)), decide, ends, ctx.sessions, ctx.rates, pd.Series(ctx.market.fmv, ctx.market.roots), more)
+    runs = {key: day.run(**options) for key, options in improve.jobs()}
+    return k, {key: study.monthly(r.nav) for key, r in runs.items()}, {key: improve.summary(r) for key, r in runs.items()}
+
+
+def _extra(store: Store) -> None:
+    """Dividends, results reactions and delivery changes, put where the day processes find them."""
+    sessions, d = store.sessions(), store.deliveries()
+    d["x"] = np.concatenate([extra.delivery_change(g).to_numpy() for _, g in d.groupby("root", sort=False)])
+    ends = features.month_ends(sessions)
+    days = pd.DatetimeIndex(sorted(set().union(*[cadence.day_dates(sessions, ends, k) for k in improve.DAYS])))
+    data = improve.Extra(store.dividends(), extra.reactions(store.filings(), store.closes("2018-01-01")),
+                         extra.as_of(d.dropna(subset=["x"]), days[days >= pd.Timestamp("2020-10-01")], "d", "x", 10))
+    (store.folder / "extra" / "extra.pkl").write_bytes(pickle.dumps(data))
+
+
+def cmd_improve(args) -> None:
+    store = Store()
+    saved = store.folder / "extra" / "improve_runs.pkl"
+    if not args.reuse:
+        _extra(store)
+        with ProcessPoolExecutor(2) as pool:
+            saved.write_bytes(pickle.dumps(list(pool.map(_day_runs, improve.DAYS))))
+    days = pickle.loads(saved.read_bytes())
+    returns = {key: improve.average({k: r[key] for k, r, _ in days}) for key in days[0][1]}
+    facts = {key: pd.DataFrame([f[key] for _, _, f in days]).mean() for key in days[0][2]}
+    ctx = _context(store)
+    rf = pd.Series(ctx.rates.to_numpy(), ctx.rates.index.to_period("M"))
+    tests = improve.tests(returns, rf)
+    text = report.improve(returns, facts, tests, rf, {"date": date.today().isoformat()})
     Path(args.out).write_text(text)
     print(text)
 
@@ -513,6 +560,10 @@ def cmd_slow(argv: list[str]) -> None:
     c = sub.add_parser("cadence", help="weekly against monthly, gold purchases, borrowing, length of the paper run; write the report (about 10 minutes)")
     c.add_argument("--out", default="docs/research/cadence_2026-12.md")
     c.set_defaults(run=cmd_cadence)
+    i = sub.add_parser("improve", help="leaks, number of companies, improvement tests (about 25 minutes; needs extra/ files, see the PREREG)")
+    i.add_argument("--out", default="docs/research/improve_2026-12.md")
+    i.add_argument("--reuse", action="store_true", help="tabulate the saved runs again")
+    i.set_defaults(run=cmd_improve)
     sub.add_parser("try", help="backtest the current settings and compare with earlier tries").set_defaults(run=cmd_try)
     k = sub.add_parser("dynora", help="print the row for Dynora's signals table")
     k.add_argument("--json", action="store_true")

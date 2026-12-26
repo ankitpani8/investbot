@@ -284,3 +284,32 @@ def cadence(tests, luck, length: dict, timing, amounts, margin, meta: dict, days
         parts += [f"**{b}**", _table(x.assign(**{c: x[c].map(whole) for c in x.columns[1:]}))]
     parts.append("The columns should be near 0% for a run that can tell a good book from a useless one.")
     return "\n\n".join(parts) + "\n"
+
+
+def improve(returns: dict, facts: dict, tests: pd.DataFrame, rf: pd.Series, meta: dict) -> str:
+    """docs/research/improve_<month>.md, parts A to C."""
+    from investbot.slow import improve as study_
+
+    two, whole = "{:.2f}".format, lambda x: pct(x, 0)
+
+    def row(key: str, label: str) -> dict:
+        x = returns[key]
+        a, b, c = (study_.part(x, rf, *w) for w in ((None, None), (None, study_.SPLIT), ("2016-01", None)))
+        return {"run": label, "return": pct(a["cagr"]), "Sharpe": two(a["sharpe"]), "worst fall": whole(facts[key]["worst_fall"]), "2005–15": pct(b["cagr"]), "2016–26": pct(c["cagr"]),
+                "Sharpe 05–15": two(b["sharpe"]), "Sharpe 16–26": two(c["sharpe"])}
+
+    parts = ["# Where the return leaks, how many companies, and what improves the book",
+             f"Generated {meta['date']}. Rules: `PREREG_improve.md`, committed first. Reproduce with `python main.py slow improve`. Every figure is the average of five decision days."]
+    for b in study_.BASES:
+        keys = [("base", "after everything"), ("leak no slippage", "without slippage"), ("leak no charges", "without charges"), ("leak no tax", "without tax"),
+                ("leak none of them", "without all three"), ("leak dividends", "dividends added, after tax"), ("leak no tax, dividends", "dividends added, before tax"), ("cash", "with the move to cash")]
+        parts += [f"## Part A: leaks, {b}", _table(pd.DataFrame([row(f"{b}|{k}", label) for k, label in keys]))]
+    for b in study_.BASES:
+        sizes = [(n, f"{b}|base" if n == 30 else f"{b}|{n} names") for n in study_.SIZES]
+        parts += [f"## Part B: number of companies, {b}", _table(pd.DataFrame([row(k, f"{n} names") for n, k in sizes]))]
+    t = pd.DataFrame({"base": tests["base"], "rule": tests["rule"],
+                      **{f"return {k}": [f"{pct(n)} vs {pct(o)}" for n, o in zip(tests[f"return {k}"], tests[f"base return {k}"])] for k in ("whole", "early", "late")},
+                      **{f"Sharpe {k}": [f"{two(n)} vs {two(o)}" for n, o in zip(tests[f"sharpe {k}"], tests[f"base sharpe {k}"])] for k in ("whole", "early", "late")},
+                      "better everywhere": tests["better"].map({True: "yes", False: "no"}), "q": tests["q"].map("{:.2f}".format), "passes": tests["passes"].map({True: "**yes**", False: "no"})})
+    parts += ["## Part C: the fifteen tests, each against its own base over the same months", _table(t)]
+    return "\n\n".join(parts) + "\n"
