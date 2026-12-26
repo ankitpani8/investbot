@@ -1,0 +1,3850 @@
+market,symbol,name,sector
+AU,29M.AX,29Metals Ltd,Materials
+AU,4DX.AX,4DMedical Limited,Health Care
+AU,A1M.AX,AIC Mines Limited,Materials
+AU,A4N.AX,Alpha HPA Limited,Materials
+AU,AAC.AX,Australian Agricultural Co Ltd.,Consumer Staples
+AU,ABB.AX,Aussie Broadband Limited,Communication Services
+AU,ABG.AX,Abacus Group,Real Estate
+AU,ACL.AX,Australian Clinical Labs,Health Care
+AU,AEF.AX,Australian Ethical Investment Ltd.,Financials
+AU,AEL.AX,Amplitude Energy Ltd,Energy
+AU,AFI.AX,Australian Foundation Investment Company Limited,Financials
+AU,AGL.AX,AGL Energy Limited,Utilities
+AU,AIS.AX,Aeris Resources Limited,Materials
+AU,ALD.AX,Ampol Limited,Energy
+AU,ALI.AX,Argo Global Listed Infrastructure Limited,Financials
+AU,ALK.AX,Alkane Resources Ltd,Materials
+AU,ALL.AX,Aristocrat Leisure Ltd.,Consumer Discretionary
+AU,ALQ.AX,ALS Limited,Industrials
+AU,ALX.AX,Atlas Arteria Limited,Industrials
+AU,AMI.AX,Aurelia Metals Limited,Materials
+AU,AMP.AX,AMP Limited,Financials
+AU,ANN.AX,Ansell Limited,Health Care
+AU,ANZ.AX,ANZ Group Holdings Limited,Financials
+AU,AOV.AX,Amotiv Ltd,Consumer Discretionary
+AU,APA.AX,APA Group,Utilities
+AU,APE.AX,Eagers Automotive Limited,Consumer Discretionary
+AU,APZ.AX,Aspen Group,Real Estate
+AU,ARB.AX,ARB Corporation Limited,Consumer Discretionary
+AU,ARF.AX,Arena REIT,Real Estate
+AU,ARG.AX,Argo Investments Limited,Financials
+AU,ARU.AX,Arafura Resources Limited,Materials
+AU,ASB.AX,Austal Ltd.,Industrials
+AU,ASX.AX,ASX Limited,Financials
+AU,AUB.AX,AUB Group Limited,Financials
+AU,AUC.AX,Ausgold Limited,Materials
+AU,AUI.AX,Australian United Investment Company Limited,Financials
+AU,AVR.AX,Anteris Technologies Ltd,Health Care
+AU,AYA.AX,Artrya Limited,Health Care
+AU,AZJ.AX,Aurizon Holdings Ltd.,Industrials
+AU,BAP.AX,Bapcor Limited,Consumer Discretionary
+AU,BC8.AX,Black Cat Syndicate Limited,Materials
+AU,BCI.AX,BCI Minerals Limited,Materials
+AU,BEN.AX,Bendigo & Adelaide Bank Ltd.,Financials
+AU,BFG.AX,Bell Financial Group Limited,Financials
+AU,BGA.AX,Bega Cheese Limited,Consumer Staples
+AU,BGL.AX,Bellevue Gold Limited,Materials
+AU,BHP.AX,BHP Group,Materials
+AU,BKI.AX,BKI Investment Company Limited,Financials
+AU,BMN.AX,Bannerman Resources Limited,Energy
+AU,BOE.AX,Boss Energy Limited,Energy
+AU,BOQ.AX,Bank of Queensland Limited,Financials
+AU,BPT.AX,Beach Energy Limited,Energy
+AU,BRE.AX,Brazilian Rare Earths Limited,Materials
+AU,BRG.AX,Breville Group Limited,Consumer Discretionary
+AU,BSL.AX,BlueScope Steel Limited,Materials
+AU,BTR.AX,Brightstar Resources Limited,Materials
+AU,BVS.AX,Bravura Solutions Limited,Information Technology
+AU,BWP.AX,BWP Trust,Real Estate
+AU,BXB.AX,Brambles Limited,Industrials
+AU,C79.AX,Chrysos Corporation Limited,Industrials
+AU,CAR.AX,CAR Group Limited,Industrials
+AU,CAT.AX,Catapult Group International Limited,Information Technology
+AU,CBA.AX,Commonwealth Bank of Australia,Financials
+AU,CBO.AX,Cobram Estate Olives,Consumer Staples
+AU,CCL.AX,Cuscal Ltd.,Financials
+AU,CCP.AX,Credit Corp Group Limited,Financials
+AU,CDA.AX,Codan Limited,Information Technology
+AU,CDP.AX,Carindale Property Trust,Real Estate
+AU,CGF.AX,Challenger Limited,Financials
+AU,CGS.AX,Cogstate Limited,Health Care
+AU,CHC.AX,Charter Hall Group,Real Estate
+AU,CHN.AX,Chalice Mining Limited,Materials
+AU,CIA.AX,Champion Iron Limited,Materials
+AU,CIN.AX,Carlton Investments Limited,Financials
+AU,CIP.AX,Centuria Industrial REIT,Real Estate
+AU,CKF.AX,Collins Foods Limited,Consumer Discretionary
+AU,CLW.AX,Charter Hall Long WALE REIT,Real Estate
+AU,CMM.AX,Capricorn Metals Ltd,Materials
+AU,CMW.AX,Cromwell Property Group,Real Estate
+AU,CNI.AX,Centuria Capital Group,Financials
+AU,COF.AX,Centuria Office REIT,Real Estate
+AU,COH.AX,Cochlear Limited,Health Care
+AU,COL.AX,Coles Group Limited,Consumer Staples
+AU,CPU.AX,Computershare Limited,Information Technology
+AU,CQE.AX,Charter Hall Social Infrastructure REIT,Real Estate
+AU,CSL.AX,CSL Limited,Health Care
+AU,CU6.AX,Clarity Pharmaceuticals Ltd,Health Care
+AU,CVL.AX,Civmec Limited,Industrials
+AU,CWP.AX,Cedar Woods Properties Limited,Real Estate
+AU,CWY.AX,Cleanaway Waste Management Limited,Industrials
+AU,CXO.AX,Core Lithium Ltd,Materials
+AU,CYL.AX,Catalyst Metals Limited,Materials
+AU,DBI.AX,Dalrymple Bay Infrastructure Limited,Industrials
+AU,DDR.AX,Dicker Data Limited,Information Technology
+AU,DGT.AX,DigiCo Infrastructure REIT,Real Estate
+AU,DJW.AX,Djerriwarrh Investments Limited,Financials
+AU,DMP.AX,Domino's Pizza Enterprises Limited,Consumer Discretionary
+AU,DNL.AX,Dyno Nobel Ltd,Materials
+AU,DOW.AX,Downer EDI Limited,Industrials
+AU,DRO.AX,DroneShield Limited,Industrials
+AU,DRR.AX,Deterra Royalties Limited,Materials
+AU,DTL.AX,Data#3 Limited,Information Technology
+AU,DUR.AX,Duratec Limited,Industrials
+AU,DVP.AX,Develop Global Ltd,Materials
+AU,DXI.AX,Dexus Industria,Real Estate
+AU,DXS.AX,Dexus,Real Estate
+AU,DYL.AX,Deep Yellow Limited,Energy
+AU,EBO.AX,EBOS Group Limited,Health Care
+AU,EDV.AX,Endeavour Group Ltd/Australia,Consumer Staples
+AU,EHL.AX,Emeco Holdings Limited,Industrials
+AU,ELD.AX,Elders Limited,Consumer Staples
+AU,ELV.AX,Elevra Lithium Limited,Materials
+AU,EMR.AX,Emerald Resources NL,Materials
+AU,EOL.AX,Energy One Limited,Information Technology
+AU,EOS.AX,Electro Optic Systems Holdings Limited,Industrials
+AU,EQR.AX,EQ Resources Limited,Materials
+AU,EQT.AX,EQT Holdings Limited,Financials
+AU,EUR.AX,European Lithium Limited,Materials
+AU,EVN.AX,Evolution Mining Ltd.,Materials
+AU,EVT.AX,EVT Limited,Communication Services
+AU,FDC.AX,FDC Consolidated Holdings Ltd.,Industrials
+AU,FFM.AX,FireFly Metals Ltd,Materials
+AU,FGG.AX,Future Generation Global Investment Company Limited,Financials
+AU,FGX.AX,Future Generation Investment Company Limited,Financials
+AU,FLT.AX,Flight Centre Travel Group Limited,Consumer Discretionary
+AU,FMG.AX,Fortescue Ltd,Materials
+AU,FML.AX,Focus Minerals Ltd,Materials
+AU,FPR.AX,FleetPartners Group Ltd,Financials
+AU,G6M.AX,Group 6 Metals Limited,Materials
+AU,GCI.AX,Gryphon Capital Income Trust,Financials
+AU,GDG.AX,Generation Development Group Limited,Financials
+AU,GGP.AX,Greatland Resources Limited,Materials
+AU,GLF.AX,GemLife Group Ltd,Real Estate
+AU,GMD.AX,Genesis Minerals Limited,Materials
+AU,GMG.AX,Goodman Group,Real Estate
+AU,GNC.AX,GrainCorp Limited,Consumer Staples
+AU,GNG.AX,GR Engineering Services Limited,Industrials
+AU,GNP.AX,GenusPlus Group Limited,Industrials
+AU,GOZ.AX,Growthpoint Properties Australia,Real Estate
+AU,GPT.AX,GPT Group,Real Estate
+AU,GQG.AX,GQG Partners Inc.,Financials
+AU,GWA.AX,GWA Group Limited,Consumer Discretionary
+AU,GYG.AX,Guzman y Gomez Ltd.,Consumer Discretionary
+AU,HDN.AX,HomeCo Daily Needs REIT,Real Estate
+AU,HLI.AX,Helia Group Ltd,Financials
+AU,HM1.AX,Hearts and Minds Investments Limited,Financials
+AU,HMC.AX,HMC Capital Limited,Real Estate
+AU,HSN.AX,Hansen Technologies Limited,Information Technology
+AU,HUB.AX,HUB24 Limited,Financials
+AU,HVN.AX,Harvey Norman Holdings Ltd,Consumer Discretionary
+AU,IAG.AX,Insurance Australia Group Limited,Financials
+AU,IDT.AX,IDT Corporation Class B,Communication Services
+AU,IDX.AX,Integral Diagnostics Limited,Health Care
+AU,IEL.AX,IDP Education Limited,Consumer Discretionary
+AU,IGO.AX,IGO Limited,Materials
+AU,ILU.AX,Iluka Resources Limited,Materials
+AU,IMD.AX,Imdex Limited,Industrials
+AU,INA.AX,Ingenia Communities Group,Real Estate
+AU,ING.AX,Inghams Group Limited,Consumer Staples
+AU,IPG.AX,IPD Group Limited,Industrials
+AU,IPH.AX,IPH Limited,Industrials
+AU,IRE.AX,IRESS Limited,Information Technology
+AU,JBH.AX,JB Hi-Fi Limited,Consumer Discretionary
+AU,JDO.AX,Judo Capital Holdings Ltd,Financials
+AU,JMS.AX,Jupiter Mines Limited,Materials
+AU,KAR.AX,Karoon Energy Ltd,Energy
+AU,KCN.AX,Kingsgate Consolidated Limited,Materials
+AU,KLS.AX,Kelsian Group,Industrials
+AU,KOA.AX,The Koala Company Limited,Consumer Discretionary
+AU,KSC.AX,K&S Corporation Limited,Industrials
+AU,L1G.AX,L1 Group Ltd,Financials
+AU,LFG.AX,Liberty Financial Group Limited,Financials
+AU,LFS.AX,Latitude Group Holdings Limited,Financials
+AU,LIC.AX,Lifestyle Communities Limited,Real Estate
+AU,LIN.AX,Lindian Resources Limited,Materials
+AU,LLC.AX,Lendlease Group,Real Estate
+AU,LOV.AX,Lovisa Holdings Limited,Consumer Discretionary
+AU,LRV.AX,Larvotto Resources Limited,Materials
+AU,LTR.AX,Liontown Limited,Materials
+AU,LYC.AX,Lynas Rare Earths Limited,Materials
+AU,LYL.AX,Lycopodium Limited,Industrials
+AU,MA1.AX,Ma Credit Income Trust,Financials
+AU,MAD.AX,Mader Group Limited,Industrials
+AU,MAF.AX,MA Financial Group Limited,Financials
+AU,MAH.AX,Macmahon Holdings Limited,Industrials
+AU,MAQ.AX,Macquarie Telecom Group Limited,Communication Services
+AU,MEI.AX,Meteoric Resources NL,Materials
+AU,MFF.AX,MFF Capital Investments Limited,Financials
+AU,MFG.AX,Magellan Financial Group Limited,Financials
+AU,MGH.AX,MAAS Group Holdings Limited,Industrials
+AU,MGR.AX,Mirvac Group,Real Estate
+AU,MI6.AX,Minerals 260 Limited,Materials
+AU,MIN.AX,Mineral Resources Limited,Materials
+AU,MIR.AX,Mirrabooka Investments Limited,Financials
+AU,MLX.AX,Metals X Limited,Materials
+AU,MMS.AX,McMillan Shakespeare Limited,Industrials
+AU,MND.AX,Monadelphous Group Limited,Industrials
+AU,MOT.AX,MCP Income Opportunities Trust,Financials
+AU,MP1.AX,Megaport Limited,Information Technology
+AU,MPL.AX,Medibank Private Limited,Financials
+AU,MQG.AX,Macquarie Group Limited,Financials
+AU,MSB.AX,Mesoblast Limited,Health Care
+AU,MTS.AX,Metcash Limited,Consumer Staples
+AU,MXT.AX,Mcp Master Income Trust,Financials
+AU,MYS.AX,MyState Limited,Financials
+AU,NAB.AX,National Australia Bank Limited,Financials
+AU,NAN.AX,Nanosonics Limited,Health Care
+AU,NCK.AX,Nick Scali Limited,Consumer Discretionary
+AU,NEC.AX,Nine Entertainment Co. Holdings Limited,Communication Services
+AU,NEU.AX,Neuren Pharmaceuticals Limited,Health Care
+AU,NGI.AX,Navigator Global Investments Limited,Financials
+AU,NHC.AX,New Hope Corporation Limited,Materials
+AU,NHF.AX,nib holdings limited,Financials
+AU,NIC.AX,Nickel Mines Limited,Materials
+AU,NMG.AX,New Murchison Gold Limited,Materials
+AU,NST.AX,Northern Star Resources Limited,Materials
+AU,NUF.AX,Nufarm Limited,Materials
+AU,NVA.AX,Nova Minerals Limited,Materials
+AU,NWH.AX,NRW Holdings Limited,Industrials
+AU,NWL.AX,Netwealth Group Limited,Financials
+AU,NXL.AX,Nuix Limited,Information Technology
+AU,NXT.AX,NEXTDC Limited,Information Technology
+AU,OBL.AX,Omni Bridgeway Ltd,Financials
+AU,OBM.AX,Ora Banda Mining Limited,Materials
+AU,OCL.AX,Objective Corporation Limited,Information Technology
+AU,OML.AX,oOh!media Limited,Communication Services
+AU,ORA.AX,Orora Limited,Materials
+AU,ORG.AX,Origin Energy Limited,Energy
+AU,ORI.AX,Orica Limited,Materials
+AU,PAR.AX,Paradigm Biopharmaceuticals Limited,Health Care
+AU,PCI.AX,Perpetual Credit Income Trust,Financials
+AU,PDI.AX,PDI Gold Limited,Materials
+AU,PDN.AX,Paladin Energy Ltd,Energy
+AU,PIC.AX,Perpetual Equity Investment Company Limited,Financials
+AU,PL8.AX,Plato Income Maximiser Limited,Financials
+AU,PLS.AX,PLS Group Limited,Materials
+AU,PME.AX,Pro Medicus Limited,Health Care
+AU,PMV.AX,Premier Investments Limited,Consumer Discretionary
+AU,PNI.AX,Pinnacle Investment Management Group Limited,Financials
+AU,PNR.AX,Pantoro Limited,Materials
+AU,PNV.AX,Polynovo Ltd.,Health Care
+AU,PPC.AX,Peet Limited,Real Estate
+AU,PPM.AX,Pepper Money Limited,Financials
+AU,PPT.AX,Perpetual Limited,Financials
+AU,PRN.AX,Perenti Limited,Materials
+AU,PRU.AX,Perseus Mining Limited,Materials
+AU,PWH.AX,PWR Holdings Limited,Consumer Discretionary
+AU,PXA.AX,PEXA Group Ltd,Real Estate
+AU,PYC.AX,PYC Therapeutics Limited,Health Care
+AU,QAL.AX,Qualitas Limited,Real Estate
+AU,QAN.AX,Qantas Airways Ltd.,Industrials
+AU,QBE.AX,QBE Insurance Group Limited,Financials
+AU,RDX.AX,Redox Limited,Industrials
+AU,REA.AX,REA Group Limited,Communication Services
+AU,REG.AX,Regis Healthcare Limited,Health Care
+AU,REH.AX,Reece Limited,Industrials
+AU,RFF.AX,Rural Funds Group,Real Estate
+AU,RGN.AX,Region Group,Real Estate
+AU,RHCPA.AX,Ramsay Health Care Limited,Health Care
+AU,RIC.AX,Ridley Corporation Limited,Consumer Staples
+AU,RMS.AX,Ramelius Resources Limited,Materials
+AU,RRL.AX,Regis Resources Limited,Materials
+AU,S32.AX,South32 Limited,Materials
+AU,SCG.AX,Scentre Group,Real Estate
+AU,SDF.AX,Steadfast Group Limited,Financials
+AU,SEK.AX,SEEK Limited,Communication Services
+AU,SFR.AX,Sandfire Resources NL,Materials
+AU,SGH.AX,SGH Limited,Industrials
+AU,SGM.AX,Sims Ltd,Materials
+AU,SGP.AX,Stockland,Real Estate
+AU,SHL.AX,Sonic Healthcare Limited,Health Care
+AU,SIG.AX,Sigma Healthcare Limited,Health Care
+AU,SOL.AX,Washington H. Soul Pattinson and Company Limited,Financials
+AU,SRL.AX,Sunrise Energy Metals Limited,Materials
+AU,STO.AX,Santos Ltd.,Energy
+AU,SUL.AX,Super Retail Group Limited,Consumer Discretionary
+AU,SUN.AX,Suncorp Group Limited,Financials
+AU,SX2.AX,Southern Cross Gold Consolidated Ltd.,Materials
+AU,TCL.AX,Transurban Group,Industrials
+AU,TEA.AX,Tasmea Ltd,Industrials
+AU,TLC.AX,Lottery Corp Ltd/The,Consumer Discretionary
+AU,TLS.AX,Telstra Group Limited,Communication Services
+AU,TLX.AX,Telix Pharmaceuticals Limited,Health Care
+AU,TNE.AX,Technology One Limited,Information Technology
+AU,TPG.AX,TPG Telecom Limited,Communication Services
+AU,TWE.AX,Treasury Wine Estates Limited,Consumer Staples
+AU,VAU.AX,Vault Minerals Limited,Materials
+AU,VCX.AX,Vicinity Centres,Real Estate
+AU,VEA.AX,Viva Energy Group Limited,Energy
+AU,VNT.AX,Ventia Services Group Pty Ltd,Industrials
+AU,WAF.AX,West African Resources Ltd,Materials
+AU,WBC.AX,Westpac Banking Corporation,Financials
+AU,WDS.AX,Woodside Energy Group Ltd,Energy
+AU,WES.AX,Wesfarmers Limited,Consumer Discretionary
+AU,WGX.AX,Westgold Resources Ltd,Materials
+AU,WHC.AX,Whitehaven Coal Limited,Energy
+AU,WOR.AX,Worley Limited,Industrials
+AU,WOW.AX,Woolworths Group Ltd,Consumer Staples
+AU,WTC.AX,Wisetech Global,Information Technology
+AU,YAL.AX,Yancoal Australia Ltd,Materials
+BR,ABCB4.SA,Banco ABC Brasil S.A.,Financials
+BR,ABEV3.SA,Ambev S.A.,Consumer Staples
+BR,AGRO3.SA,BrasilAgro - Companhia Brasileira de Propriedades Agricolas,Consumer Staples
+BR,ALOS3.SA,Allos S.A.,Real Estate
+BR,ALPA3.SA,Alpargatas S.A.,Consumer Discretionary
+BR,ALPK3.SA,"Allpark Empreendimentos, Participacoes e Servicos S.A.",Industrials
+BR,ALUP3.SA,Alupar Investimento S.A.,Utilities
+BR,ARML3.SA,"Armac Locação, Logística e Serviços S.A.",Industrials
+BR,ASAI3.SA,Sendas Distribuidora S.A.,Consumer Staples
+BR,AUAU3.SA,Uniao Pet Participacoes S.A.,Consumer Discretionary
+BR,AURE3.SA,Auren Energia S.A.,Utilities
+BR,AXIA3.SA,AXIA Energia,Utilities
+BR,AXIA7.SA,AXIA Energia S.A.,Utilities
+BR,AZUL3.SA,Azul S.A.,Industrials
+BR,AZZA3.SA,Azzas 2154 S.A.,Consumer Discretionary
+BR,B3SA3.SA,"B3 S.A. - Brasil, Bolsa, Balcao",Financials
+BR,BAZA3.SA,Banco da Amazonia S.A.,Financials
+BR,BBAS3.SA,Banco Do Brasil SA,Financials
+BR,BBDC3.SA,Banco Bradesco S.A.,Financials
+BR,BBPO11.SA,BB Progressivo II Fundo de Investimento Imobiliario - FII,Real Estate
+BR,BBSE3.SA,BB Seguridade Participacoes S.A.,Financials
+BR,BEEF3.SA,Minerva S.A.,Consumer Staples
+BR,BEES3.SA,Banestes S.A - Banco do Estado do Espirito Santo,Financials
+BR,BLAU3.SA,Blau Farmaceutica S.A.,Health Care
+BR,BMEB3.SA,Banco Mercantil do Brasil S.A.,Financials
+BR,BMGB4.SA,Banco BMG S.A.,Financials
+BR,BMOB3.SA,Bemobi Mobile Tech S.A.,Communication Services
+BR,BNBR3.SA,Banco do Nordeste do Brasil S.A.,Financials
+BR,BPAC3.SA,Banco BTG Pactual S.A.,Financials
+BR,BRAP3.SA,Bradespar S.A.,Financials
+BR,BRAV3.SA,Brava Energia S.A.,Energy
+BR,BRBI11.SA,BRBI BR Partners S.A.,Financials
+BR,BRKM3.SA,Braskem S.A.,Materials
+BR,BRSR3.SA,Banco do Estado do Rio Grande do Sul S.A.,Financials
+BR,BSEV3.SA,Biosev S.A.,Consumer Staples
+BR,BTLG11.SA,BTG Pactual Logistica Fundo de Investimento Imobiliario,Real Estate
+BR,BTOW3.SA,B2W - Companhia Digital,Consumer Discretionary
+BR,CAML3.SA,Camil Alimentos S.A.,Consumer Staples
+BR,CBAV3.SA,Companhia Brasileira de Alumínio,Materials
+BR,CBEE3.SA,Ampla Energia e Servicos S.A.,Utilities
+BR,CEAB3.SA,C&A Modas S.A.,Consumer Discretionary
+BR,CEBR3.SA,Companhia Energetica de Brasilia - CEB,Utilities
+BR,CEEB3.SA,Companhiade Eletricidade do Estado da Bahia - COELBA,Utilities
+BR,CEGR3.SA,Companhia Distribuidora de Gas do Rio de Janeiro - CEG,Utilities
+BR,CESP3.SA,CESP - Companhia Energetica de Sao Paulo,Utilities
+BR,CGAS3.SA,Companhia de Gas de Sao Paulo - COMGAS,Utilities
+BR,CLSC3.SA,Centrais Eletricas de Santa Catarina S.A.,Utilities
+BR,CMIG3.SA,Companhia Energetica de Minas Gerais,Utilities
+BR,CMIN3.SA,CSN Mineracao S.A.,Materials
+BR,COCE3.SA,Companhia Energetica do Ceara - Coelce,Utilities
+BR,COGN3.SA,Cogna Educacao S.A.,Consumer Discretionary
+BR,CPFE3.SA,CPFL Energia S.A.,Utilities
+BR,CPLE3.SA,Companhia Paranaense de Energia - COPEL,Utilities
+BR,CSAN3.SA,Cosan S.A.,Energy
+BR,CSED3.SA,Cruzeiro do Sul Educacional S.A.,Consumer Discretionary
+BR,CSMG3.SA,Companhia de Saneamento de Minas Gerais,Utilities
+BR,CSNA3.SA,Companhia Siderurgica Nacional,Materials
+BR,CURY3.SA,Cury Construtora e Incorporadora S.A.,Real Estate
+BR,CXSE3.SA,Caixa Seguridade Participacoes S.A.,Financials
+BR,CYRE3.SA,Cyrela Brazil Realty S.A. Empreendimentos e Participacoes,Industrials
+BR,CYRE4.SA,Cyrela Brazil Realty S.A. Empreendimentos e Participações,Real Estate
+BR,DASA3.SA,Diagnosticos da America S.A.,Health Care
+BR,DIRR3.SA,Direcional Engenharia S.A.,Real Estate
+BR,DTEX3.SA,Duratex S.A.,Materials
+BR,DXCO3.SA,Dexco S.A.,Materials
+BR,ECOR3.SA,EcoRodovias Infraestrutura e Logistica S.A.,Industrials
+BR,EGIE3.SA,Engie Brasil Energia S.A.,Utilities
+BR,EKTR3.SA,Elektro Redes S.A.,Utilities
+BR,EMAE4.SA,Empresa Metropolitana de Aguas e Energia S.A.,Utilities
+BR,EMBJ3.SA,Embraer S.A.,Industrials
+BR,ENEV3.SA,Eneva S.A.,Utilities
+BR,ENGI3.SA,Energisa S.A.,Utilities
+BR,ENMT3.SA,Energisa Mato Grosso - Distribuidora de Energia S/A,Utilities
+BR,EQMA3B.SA,Equatorial Maranhao Distribuidora de Energia S.A.,Utilities
+BR,EQPA3.SA,Equatorial Para Distribuidora de Energia S.A.,Utilities
+BR,EQPA6.SA,Equatorial Pará Distribuidora de Energia S.A.,Utilities
+BR,EQTL3.SA,Equatorial Energia S.A.,Utilities
+BR,EUCA3.SA,Eucatex S.A. Industria e Comercio,Industrials
+BR,EZTC3.SA,EZTEC Empreendimentos e Participacoes S.A.,Real Estate
+BR,FESA3.SA,Cia de Ferro Ligas da Bahia - FERBASA,Materials
+BR,FHER3.SA,Fertilizantes Heringer S.A.,Materials
+BR,FIQE3.SA,Unifique Telecomunicações S.A.,Communication Services
+BR,FLRY3.SA,Fleury S.A.,Health Care
+BR,FRAS3.SA,Fras-le S.A.,Consumer Discretionary
+BR,GEPA3.SA,Rio Paranapanema Energia S.A.,Utilities
+BR,GGBR3.SA,Gerdau S.A.,Materials
+BR,GGPS3.SA,GPS Participacoes e Empreendimentos S.A.,Consumer Discretionary
+BR,GMAT3.SA,Grupo Mateus S.A.,Consumer Discretionary
+BR,GPAR3.SA,Companhia CELG de Participacoes S/A,Utilities
+BR,GRND3.SA,Grendene S.A.,Consumer Discretionary
+BR,HAPV3.SA,Hapvida Participacoes e Investimentos S.A.,Health Care
+BR,HBRE3.SA,HBR Realty Empreendimentos Imobiliarios S.A.,Real Estate
+BR,HBSA3.SA,Hidrovias do Brasil S.A.,Industrials
+BR,HGLG11.SA,Cshg Logistica - Fundo De Investimento Imobiliario,Real Estate
+BR,HYPE3.SA,Hypera S.A.,Health Care
+BR,IGTI11.SA,Iguatemi S.A.,Real Estate
+BR,INTB3.SA,Intelbras S.A. - Industria de Telecomunicacao Eletronica Bra,Information Technology
+BR,IRBR3.SA,IRB-Brasil Resseguros S.A.,Financials
+BR,ISAE3.SA,Isa Energia Brasil S.A.,Utilities
+BR,ISAE4.SA,ISA Energía Brasil S.A.,Utilities
+BR,ITSA3.SA,Itaúsa S.A.,Financials
+BR,ITUB3.SA,Itau Unibanco Holding S.A. Sponsored ADR Pfd,Financials
+BR,JHSF3.SA,JHSF Participacoes S.A.,Real Estate
+BR,JSLG3.SA,Jsl S.a.,Industrials
+BR,KLBN3.SA,Klabin S.A.,Materials
+BR,KNCR11.SA,Kinea Rendimentos Imobiliarios Fundo de Investimento Imobili,Financials
+BR,KNRI11.SA,Kinea Renda Imobiliaria Fundo de Investimento Imobiliario,Real Estate
+BR,LAVV3.SA,Lavvi Empreendimentos Imobiliarios S.A.,Real Estate
+BR,LEVE3.SA,MAHLE Metal Leve S.A.,Consumer Discretionary
+BR,LOGG3.SA,LOG Commercial Properties e Participacoes S.A.,Real Estate
+BR,LOGN3.SA,Log-In Logistica Intermodal S.A.,Industrials
+BR,LREN3.SA,Lojas Renner S.A.,Consumer Discretionary
+BR,LWSA3.SA,Locaweb Servicos de Internet S.A.,Information Technology
+BR,MBRF3.SA,MBRF Global Foods Company S.A.,Consumer Staples
+BR,MDIA3.SA,M. Dias Branco S.A. Industria e Comercio de Alimentos,Consumer Staples
+BR,MDNE3.SA,Moura Dubeux Engenharia S.A.,Real Estate
+BR,MGLU3.SA,Magazine Luiza S.A.,Consumer Discretionary
+BR,MILS3.SA,Mills Estruturas e Servicos de Engenharia S.A.,Industrials
+BR,MLAS3.SA,Grupo Multi S.A.,Information Technology
+BR,MOTV3.SA,Motiva S.A.,Industrials
+BR,MOVI3.SA,Movida Participacoes S.A.,Industrials
+BR,MRVE3.SA,MRV Engenharia e Participacoes S.A.,Consumer Discretionary
+BR,MULT3.SA,Multiplan Empreendimentos Imobiliarios S.A.,Real Estate
+BR,NATU3.SA,Natura & Co Holding S.A.,Consumer Staples
+BR,OFSA3.SA,Ouro Fino Saude Animal Participacoes S.A.,Health Care
+BR,OPCT3.SA,OceanPact Servicos Maritimos S.A.,Industrials
+BR,ORVR3.SA,Orizon Valorizacao De Residuos S.A.,Industrials
+BR,PAGS34.SA,PagSeguro Digital Ltd.,Information Technology
+BR,PASS3.SA,Compass Gas e Energia S.A.,Utilities
+BR,PCAR3.SA,Companhia Brasileira de Distribuicao,Consumer Discretionary
+BR,PETR3.SA,Petroleo Brasileiro S.A. - Petrobras,Energy
+BR,PGMN3.SA,Empreendimentos Pague Menos S.A.,Health Care
+BR,PINE3.SA,Banco Pine S.A.,Financials
+BR,PNVL3.SA,Dimed S.A. Distribuidora de Medicamentos,Health Care
+BR,POMO3.SA,Marcopolo S.A.,Consumer Discretionary
+BR,PRIO3.SA,Prio S.A.,Energy
+BR,PSSA3.SA,Porto Seguro S.A.,Financials
+BR,RADL3.SA,Raia Drogasil S.A.,Health Care
+BR,RAIL3.SA,Rumo S.A.,Industrials
+BR,RAIZ4.SA,Raízen S.A.,Energy
+BR,RANI3.SA,Irani Papel e Embalagem S.A.,Materials
+BR,RAPT3.SA,Randon S.A. Implementos e Participacoes,Industrials
+BR,RDOR3.SA,Rede D'Or Sao Luiz S.A.,Health Care
+BR,RECV3.SA,Petroreconcavo S.A.,Energy
+BR,REDE3.SA,Rede Energia Participacoes S.A.,Utilities
+BR,RENT3.SA,Localiza Rent a Car S.A.,Industrials
+BR,SANB3.SA,Banco Santander (Brasil) S.A.,Financials
+BR,SAPR3.SA,Companhia de Saneamento do Parana - SANEPAR,Utilities
+BR,SAUD3.SA,Bradsaude S.A.,Health Care
+BR,SBFG3.SA,Grupo SBF S.A.,Consumer Discretionary
+BR,SBSP3.SA,Companhia de Saneamento Basico do Estado de Sao Paulo - SABE,Utilities
+BR,SEER3.SA,Ser Educacional S.A.,Consumer Discretionary
+BR,SIMH3.SA,Simpar S.a.,Industrials
+BR,SLCE3.SA,SLC Agricola S.A.,Consumer Staples
+BR,SMLS3.SA,Smiles Fidelidade S.A.,Industrials
+BR,SMTO3.SA,Sao Martinho S.A.,Consumer Staples
+BR,SULA3.SA,Sul America S.A.,Financials
+BR,SUZB3.SA,Suzano S.A.,Materials
+BR,TAEE3.SA,Transmissora Alianca de Energia Eletrica S.A.,Utilities
+BR,TELB3.SA,Telecomunicacoes Brasileiras S.A. - TELEBRAS,Communication Services
+BR,TEND3.SA,Construtora Tenda S.A.,Real Estate
+BR,TFCO4.SA,Track & Field Co S.A.,Consumer Discretionary
+BR,TGMA3.SA,Tegma Gestao Logistica S.A.,Industrials
+BR,TIMS3.SA,TIM S.A.,Communication Services
+BR,TOTS3.SA,Totvs S.a.,Information Technology
+BR,TTEN3.SA,Três Tentos Agroindustrial S/A,Materials
+BR,TUPY3.SA,Tupy S.A.,Consumer Discretionary
+BR,UGPA3.SA,Ultrapar Participacoes S.A.,Energy
+BR,UNIP3.SA,Unipar Carbocloro S.A.,Materials
+BR,USIM3.SA,Usinas Siderurgicas de Minas Gerais S.A.,Materials
+BR,VALE3.SA,Vale S.A.,Materials
+BR,VAMO3.SA,"Vamos Locacao de Caminhoes, Maquinas e Equipamentos S.A.",Industrials
+BR,VBBR3.SA,Vibra Energia S.A.,Energy
+BR,VIVA3.SA,Vivara Participacoes S.A.,Consumer Discretionary
+BR,VIVT3.SA,Telefonica Brasil S.A.,Communication Services
+BR,VULC3.SA,Vulcabras Azaleia S.A.,Consumer Discretionary
+BR,VVAR3.SA,Via Varejo S.A.,Consumer Discretionary
+BR,WEGE3.SA,WEG S.A.,Industrials
+BR,WHRL3.SA,Whirlpool S.A.,Consumer Discretionary
+BR,YDUQ3.SA,Yduqs Participacoes S.A.,Consumer Discretionary
+CA,AAUC.TO,Allied Gold Corporation,Materials
+CA,AAV.TO,Advantage Energy Ltd.,Energy
+CA,ABX.TO,Barrick Gold Corporation,Materials
+CA,AC.TO,Air Canada,Industrials
+CA,ACO-X.TO,ATCO Ltd.,Utilities
+CA,ACQ.TO,AutoCanada Inc.,Consumer Discretionary
+CA,ACT.TO,Aduro Clean Technologies Inc.,Materials
+CA,AEM.TO,Agnico Eagle Mines Limited,Materials
+CA,AG.TO,First Majestic Silver Corp.,Materials
+CA,AGI.TO,Alamos Gold Inc.,Materials
+CA,AI.TO,Atrium Mortgage Investment Corporation,Financials
+CA,AIF.TO,Altus Group Limited,Real Estate
+CA,ALA.TO,AltaGas Ltd.,Utilities
+CA,ALC.TO,Algoma Central Corporation,Industrials
+CA,ALS.TO,Altius Minerals Corporation,Materials
+CA,APM.TO,Andean Precious Metals Corp.,Materials
+CA,APTX.TO,Apotex Health Corp.,Health Care
+CA,AQN.TO,Algonquin Power & Utilities Corp.,Utilities
+CA,ARE.TO,Aecon Group Inc.,Industrials
+CA,ARG.TO,Amerigo Resources Ltd.,Materials
+CA,ARIS.TO,Aris Gold Corporation,Materials
+CA,ASM.TO,Avino Silver & Gold Mines Ltd.,Materials
+CA,ATD.TO,Alimentation Couche-Tard Inc.,Consumer Staples
+CA,ATH.TO,Athabasca Oil Corporation,Energy
+CA,ATRL.TO,AtkinsRéalis Group Inc.,Industrials
+CA,ATS.TO,ATS Corp,Industrials
+CA,ATX.TO,ATEX Resources Inc.,Materials
+CA,ATZ.TO,Aritzia Inc.,Consumer Discretionary
+CA,AW.TO,A & W Food Services of Canada Inc.,Consumer Discretionary
+CA,AYA.TO,Aya Gold & Silver Inc.,Materials
+CA,BB.TO,BlackBerry Limited,Information Technology
+CA,BBD-A.TO,Bombardier Inc.,Industrials
+CA,BCE.TO,BCE Inc.,Communication Services
+CA,BDGI.TO,Badger Infrastructure Solutions Ltd.,Industrials
+CA,BDI.TO,Black Diamond Group Limited,Industrials
+CA,BDT.TO,Bird Construction Inc.,Industrials
+CA,BHC.TO,Bausch Health Companies Inc.,Health Care
+CA,BIR.TO,Birchcliff Energy Ltd.,Energy
+CA,BK.TO,Canadian Banc Corp.,Financials
+CA,BLCO.TO,Bausch + Lomb Corporation,Health Care
+CA,BMO.TO,Bank of Montreal,Financials
+CA,BN.TO,Brookfield Corporation,Financials
+CA,BNS.TO,Bank of Nova Scotia,Financials
+CA,BPO-PY.TO,Brookfield Office Properties Inc.,Real Estate
+CA,BSX.TO,Belo Sun Mining Corp,Materials
+CA,BTE.TO,Baytex Energy Corp.,Energy
+CA,BTO.TO,B2Gold Corp.,Materials
+CA,BYD.TO,Boyd Group Services Inc.,Consumer Discretionary
+CA,CAE.TO,CAE Inc.,Industrials
+CA,CAS.TO,Cascades Inc.,Materials
+CA,CCA.TO,Cogeco Communications Inc.,Communication Services
+CA,CCL-A.TO,CCL Industries Inc. Class A (CCL.A),Materials
+CA,CCL-B.TO,CCL Industries Inc. Class B (CCL.B),Materials
+CA,CCO.TO,Cameco Corporation,Energy
+CA,CEU.TO,CES Energy Solutions Corp.,Energy
+CA,CF.TO,Canaccord Genuity Group Inc.,Financials
+CA,CFP.TO,Canfor Corp.,Materials
+CA,CFW.TO,Calfrac Well Services Ltd.,Energy
+CA,CG.TO,Centerra Gold Inc.,Materials
+CA,CGG.TO,China Gold International Resources Corp. Ltd.,Materials
+CA,CGI.TO,"Canadian General Investments, Ltd",Financials
+CA,CGO.TO,Cogeco Inc.,Communication Services
+CA,CGX.TO,"Cineplex, Inc.",Communication Services
+CA,CGY.TO,Calian Group Ltd.,Industrials
+CA,CHR.TO,Chorus Aviation Inc.,Industrials
+CA,CIGI.TO,Colliers International Group Inc.,Real Estate
+CA,CJ.TO,Cardinal Energy Ltd.,Energy
+CA,CJT.TO,Cargojet Inc.,Industrials
+CA,CLS.TO,Celestica Inc.,Information Technology
+CA,CM.TO,Canadian Imperial Bank of Commerce,Financials
+CA,CNL.TO,Collective Mining,Materials
+CA,CNQ.TO,Canadian Natural Resources Limited,Energy
+CA,CNR.TO,Canadian National Railway Company,Industrials
+CA,CP.TO,Canadian Pacific Railway Limited,Industrials
+CA,CPX.TO,Capital Power Corporation,Utilities
+CA,CS.TO,Capstone Copper Corp.,Materials
+CA,CSH-UN.TO,Chartwell Retirement Residences,Real Estate
+CA,CSU.TO,"Constellation Software, Inc.",Information Technology
+CA,CTC.TO,"Canadian Tire Corporation, Limited",Consumer Discretionary
+CA,CU.TO,Canadian Utilities Limited,Utilities
+CA,CVE.TO,Cenovus Energy Inc,Energy
+CA,CVG.TO,Clairvest Group Inc.,Financials
+CA,CVO.TO,Coveo Solutions Inc.,Information Technology
+CA,CYB.TO,Cymbria Corporation,Financials
+CA,DBM.TO,Doman Building Materials Group Ltd.,Industrials
+CA,DFN.TO,Dividend 15 Split Corp.,Financials
+CA,DFY.TO,Definity Financial,Financials
+CA,DIR-UN.TO,Dream Industrial,Real Estate
+CA,DIV.TO,Diversified Royalty Corp.,Industrials
+CA,DML.TO,Denison Mines Corp.,Energy
+CA,DOL.TO,Dollarama Inc.,Consumer Discretionary
+CA,DOO.TO,BRP Inc.,Consumer Discretionary
+CA,DPM.TO,Dundee Precious Metals Inc.,Materials
+CA,DRM.TO,Dream Unlimited Corp.,Real Estate
+CA,DRX.TO,ADF Group Inc.,Industrials
+CA,DSG.TO,Descartes Systems Group Inc.,Information Technology
+CA,DSV.TO,Discovery Mining Ltd.,Materials
+CA,DXT.TO,Dexterra Group Inc.,Industrials
+CA,EDR.TO,Endeavour Silver Corp.,Materials
+CA,EFN.TO,Element Fleet Management Corp.,Industrials
+CA,EFX.TO,Enerflex Ltd.,Energy
+CA,EIF.TO,Exchange Income Corporation,Industrials
+CA,ELD.TO,Eldorado Gold Corporation,Materials
+CA,ELE.TO,Elemental Royalty Corporation,Materials
+CA,ELF.TO,E-L Financial Corporation Limited,Financials
+CA,EMA.TO,Emera Incorporated,Utilities
+CA,EMP-A.TO,Empire Company Limited Class A (EMP.A),Consumer Staples
+CA,ENB.TO,Enbridge Inc.,Energy
+CA,EQB.TO,EQB Inc.,Financials
+CA,EQX.TO,Equinox Gold Corp.,Materials
+CA,ERD.TO,Erdene Resource Development Corporation,Materials
+CA,ERO.TO,Ero Copper Corp.,Materials
+CA,ESI.TO,Ensign Energy Services Inc.,Energy
+CA,ET.TO,Evertz Technologies Limited,Information Technology
+CA,ETG.TO,Entree Resources Ltd.,Materials
+CA,EXE.TO,Extendicare Inc.,Health Care
+CA,FDY.TO,Faraday Copper Corp.,Materials
+CA,FEC.TO,Frontera Energy Corporation,Energy
+CA,FF.TO,First Mining Gold Corp.,Materials
+CA,FFH-U.TO,Fairfax Financial Holdings Limited USD (FFH.U),Financials
+CA,FFH.TO,Fairfax Financial Holdings Limited,Financials
+CA,FFN.TO,Financial 15 Split Corp.,Financials
+CA,FM.TO,First Quantum Minerals Ltd.,Materials
+CA,FNV.TO,Franco-Nevada Corporation,Materials
+CA,FRU.TO,Freehold Royalties Ltd.,Energy
+CA,FSV.TO,FirstService Corporation,Real Estate
+CA,FSZ.TO,Fiera Capital Corporation,Financials
+CA,FTG.TO,Firan Technology Group Corporation,Industrials
+CA,FTS.TO,Fortis Inc.,Utilities
+CA,FTT.TO,Finning International Inc.,Industrials
+CA,FVI.TO,Fortuna Silver Mines Inc.,Materials
+CA,FVL.TO,Freegold Ventures Ltd.,Materials
+CA,FWZ.TO,Fireweed Metals Corp.,Materials
+CA,GAU.TO,Galiano Gold Inc.,Materials
+CA,GEI.TO,Gibson Energy Inc.,Energy
+CA,GFL.TO,GFL Environmental Inc.,Industrials
+CA,GFR.TO,Greenfire Resources Ltd.,Energy
+CA,GGD.TO,GoGold Resources Inc.,Materials
+CA,GIB-A.TO,CGI Inc. Class A (GIB.A),Information Technology
+CA,GIL.TO,"Gildan Activewear, Inc.",Consumer Discretionary
+CA,GMIN.TO,G Mining Ventures Corp.,Materials
+CA,GRGD.TO,Groupe Dynamite Inc.,Consumer Discretionary
+CA,GSY.TO,goeasy Ltd.,Financials
+CA,GTE.TO,Gran Tierra Energy Inc.,Energy
+CA,GUD.TO,Knight Therapeutics Inc.,Health Care
+CA,GWO.TO,Great-West Lifeco Inc.,Financials
+CA,H.TO,Hydro One Limited,Utilities
+CA,HBM.TO,Hudbay Minerals Inc.,Materials
+CA,HPS-A.TO,Hammond Power Solutions Inc.,Industrials
+CA,HUT.TO,Hut 8 Mining Corp.,Information Technology
+CA,HWX.TO,Headwater Exploration Inc.,Energy
+CA,IAG.TO,iA Financial Corporation Inc.,Financials
+CA,IFC.TO,Intact Financial Corporation,Financials
+CA,IFP.TO,Interfor Corporation,Materials
+CA,IGM.TO,IGM Financial Inc.,Financials
+CA,III.TO,Imperial Metals Corporation,Materials
+CA,IMG.TO,Iamgold Corporation,Materials
+CA,IMO.TO,Imperial Oil Limited,Energy
+CA,IPCO.TO,International Petroleum Corporation,Energy
+CA,IPO.TO,InPlay Oil Corp.,Energy
+CA,ISO.TO,IsoEnergy Ltd.,Energy
+CA,ITH.TO,International Tower Hill Mines Ltd.,Materials
+CA,IVN.TO,Ivanhoe Mines Ltd.,Materials
+CA,JAG.TO,Jaguar Mining Inc.,Materials
+CA,K.TO,Kinross Gold Corporation,Materials
+CA,KBL.TO,K-Bro Linen Inc.,Industrials
+CA,KEL.TO,Kelt Exploration Ltd.,Energy
+CA,KEY.TO,Keyera Corp.,Energy
+CA,KNT.TO,"K92 Mining, Inc.",Materials
+CA,KXS.TO,Kinaxis Inc.,Information Technology
+CA,L.TO,Loblaw Companies Limited,Consumer Staples
+CA,LAC.TO,Lithium Americas Corp.,Materials
+CA,LAR.TO,Lithium Argentina AG,Materials
+CA,LB.TO,Laurentian Bank of Canada,Financials
+CA,LBS.TO,Life & Banc Split Corp.,Financials
+CA,LGD.TO,Liberty Gold Corp,Materials
+CA,LIF.TO,Labrador Iron Ore Royalty Corporation,Materials
+CA,LNF.TO,Leon's Furniture Limited,Consumer Discretionary
+CA,LNR.TO,Linamar Corporation,Consumer Discretionary
+CA,LUG.TO,Lundin Gold Inc.,Materials
+CA,LULU.TO,lululemon CDR (CAD Hedged),Consumer Discretionary
+CA,LUN.TO,Lundin Mining Corp.,Materials
+CA,MAI.TO,Mining Americas Inc.,Materials
+CA,MAL.TO,Magellan Aerospace Corporation,Industrials
+CA,MAU.TO,Montage Gold Corp.,Materials
+CA,MDA.TO,MDA Ltd.,Industrials
+CA,MDI.TO,Major Drilling Group International Inc.,Materials
+CA,MEQ.TO,Mainstreet Equity Corp.,Real Estate
+CA,MER.TO,Meren Energy Inc.,Energy
+CA,MFC.TO,Manulife Financial Corporation,Financials
+CA,MFI.TO,Maple Leaf Foods Inc.,Consumer Staples
+CA,MG.TO,"Magna International, Inc.",Consumer Discretionary
+CA,MKP.TO,MCAN Mortgage Corporation,Financials
+CA,MRC.TO,Morguard Corporation,Real Estate
+CA,MRD.TO,Melcor Developments Ltd.,Real Estate
+CA,MRE.TO,Martinrea International Inc.,Consumer Discretionary
+CA,MRU.TO,Metro Inc.,Consumer Staples
+CA,MTL.TO,Mullen Group Ltd.,Industrials
+CA,MTY.TO,MTY Food Group Inc.,Consumer Discretionary
+CA,MUX.TO,McEwen Inc.,Materials
+CA,MX.TO,Methanex Corporation,Materials
+CA,NA.TO,National Bank of Canada,Financials
+CA,NDM.TO,Northern Dynasty Minerals Ltd.,Materials
+CA,NEO.TO,Neo Performance Materials Inc.,Materials
+CA,NFI.TO,NFI Group Inc.,Consumer Discretionary
+CA,NG.TO,Novagold Resources Inc,Materials
+CA,NGEX.TO,NGEx Minerals Ltd.,Materials
+CA,NOA.TO,North American Construction Group Ltd.,Energy
+CA,NOU.TO,Nouveau Monde Graphite Inc.,Materials
+CA,NPI.TO,Northland Power Inc.,Utilities
+CA,NTR.TO,Nutrien Ltd.,Materials
+CA,NWC.TO,The North West Company Inc.,Consumer Staples
+CA,NXE.TO,NexGen Energy Ltd.,Energy
+CA,OBE.TO,Obsidian Energy Ltd.,Energy
+CA,OM.TO,Osisko Metals Incorporated,Materials
+CA,ONEX.TO,Onex Corporation,Financials
+CA,OR.TO,OR Royalties Inc.,Materials
+CA,ORE.TO,Orezone Gold Corporation,Materials
+CA,OTEX.TO,Open Text Corporation,Information Technology
+CA,PAAS.TO,Pan American Silver Corp.,Materials
+CA,PBH.TO,Premium Brands Holdings Corporation,Consumer Staples
+CA,PBL.TO,Pollard Banknote Limited,Consumer Discretionary
+CA,PD.TO,Precision Drilling Corporation,Energy
+CA,PET.TO,Pet Valu Holdings Ltd,Consumer Discretionary
+CA,PEY.TO,Peyto Exploration & Development Corp.,Energy
+CA,PHX.TO,PHX Energy Services Corp.,Energy
+CA,POU.TO,Paramount Resources Ltd.,Energy
+CA,POW.TO,Power Corporation of Canada,Financials
+CA,PPL.TO,Pembina Pipeline Corporation,Energy
+CA,PRL.TO,Propel Holdings Inc.,Financials
+CA,PSI.TO,Pason Systems Inc.,Energy
+CA,PSK.TO,PrairieSky Royalty Ltd.,Energy
+CA,PWF-PA.TO,Power Financial Corporation,Financials
+CA,PXT.TO,Parex Resources Inc.,Energy
+CA,QBR-A.TO,Quebecor Inc.,Communication Services
+CA,QSP-UN.TO,Restaurant Brands International Limited Partnership,Consumer Discretionary
+CA,QSR.TO,Restaurant Brands International Inc.,Consumer Discretionary
+CA,RAY.TO,Stingray Group Inc.,Communication Services
+CA,RCH.TO,Richelieu Hardware Ltd.,Consumer Discretionary
+CA,RCI-A.TO,Rogers Communications Inc. Class A (RCI.A),Communication Services
+CA,RCI-B.TO,Rogers Communications Inc. Class B (RCI.B),Communication Services
+CA,RFA.TO,RFA Financial Inc.,Real Estate
+CA,RGSI.TO,Rockpoint Gas Storage Inc.,Utilities
+CA,RIO.TO,Rio2 Limited,Materials
+CA,RSI.TO,Rogers Sugar Inc.,Consumer Staples
+CA,RUS.TO,Russel Metals Inc.,Industrials
+CA,RY.TO,Royal Bank of Canada,Financials
+CA,SAP.TO,Saputo Inc.,Consumer Staples
+CA,SCR.TO,Strathcona Resources Ltd,Energy
+CA,SCZ.TO,Santacruz Silver Mining Ltd.,Materials
+CA,SDE.TO,Spartan Delta Corp.,Energy
+CA,SEA.TO,Seabridge Gold Inc.,Materials
+CA,SEC.TO,Senvest Capital Inc.,Financials
+CA,SGD.TO,Snowline Gold Corp.,Materials
+CA,SGY.TO,Surge Energy Inc.,Energy
+CA,SHOP.TO,Shopify Inc.,Information Technology
+CA,SIA.TO,Sienna Senior Living Inc.,Health Care
+CA,SII.TO,Sprott Inc.,Financials
+CA,SIS.TO,Savaria Corporation,Industrials
+CA,SJ.TO,Stella-Jones Inc.,Materials
+CA,SKE.TO,Skeena Resources Limited,Materials
+CA,SLF.TO,Sun Life Financial Inc.,Financials
+CA,SLS.TO,Solaris Resources Inc.,Materials
+CA,SOBO.TO,South Bow Corporation,Energy
+CA,SPB.TO,Superior Plus Corp.,Utilities
+CA,SSRM.TO,SSR Mining Inc.,Materials
+CA,STN.TO,Stantec Inc.,Industrials
+CA,SU.TO,Suncor Energy Inc.,Energy
+CA,SVI.TO,StorageVault Canada Inc.,Real Estate
+CA,SVM.TO,Silvercorp Metals Inc.,Materials
+CA,T.TO,TELUS Corporation,Communication Services
+CA,TA-PH.TO,TRANSALTA CORP PREF SH SERIES E,Financials
+CA,TA.TO,TransAlta Corporation,Utilities
+CA,TCS.TO,Tecsys Inc.,Information Technology
+CA,TD.TO,The Toronto-Dominion Bank,Financials
+CA,TECK-A.TO,Teck Resources Ltd,Materials
+CA,TF.TO,Timbercreek Financial Corp.,Financials
+CA,TFII.TO,TFI International Inc.,Industrials
+CA,TFPM.TO,Triple Flag Precious Metals Corp.,Materials
+CA,TIH.TO,Toromont Industries Ltd.,Industrials
+CA,TKO.TO,Trekor Metals Limited,Materials
+CA,TOU.TO,Tourmaline Oil Corp.,Energy
+CA,TPX-A.TO,Molson Coors Canada Inc.,Consumer Staples
+CA,TPZ.TO,Topaz Energy Corp.,Energy
+CA,TRI.TO,Thomson Reuters Corporation,Industrials
+CA,TRP.TO,TC Energy Corporation,Energy
+CA,TVE.TO,Tamarack Valley Energy Ltd.,Energy
+CA,TXG.TO,Torex Gold Resources Inc.,Materials
+CA,TXR.TO,Torex Resources Inc.,Materials
+CA,U-U.TO,Sprott Physical Uranium Trust USD (U.U),Energy
+CA,U-UN.TO,Sprott Physical Uranium Trust Units (U.UN),Energy
+CA,VNP.TO,5N Plus Inc.,Materials
+CA,WCN.TO,"Waste Connections, Inc.",Industrials
+CA,WCP.TO,Whitecap Resources Inc.,Energy
+CA,WDO.TO,Wesdome Gold Mines Ltd.,Materials
+CA,WFG.TO,West Fraser Timber Co. Ltd,Materials
+CA,WN.TO,George Weston Limited,Consumer Staples
+CA,WPM.TO,Wheaton Precious Metals Corp,Materials
+CA,WSP.TO,WSP Global Inc.,Industrials
+CA,X.TO,TMX Group Limited,Financials
+DE,1SXP.DE,Schott Pharma AG & Co KGaA,Health Care
+DE,1U1.DE,1&1 AG,Communication Services
+DE,22UA.DE,BioNTech SE,Health Care
+DE,2GB.DE,2G Energy AG,Industrials
+DE,2HRA.DE,H&R GmbH & Co. KGaA,Materials
+DE,4A3.DE,Immatics N.V.,Health Care
+DE,8TRA.DE,Traton SE,Industrials
+DE,A1OS.DE,All for One Group SE,Information Technology
+DE,ACT0.DE,Alzchem Group AG,Materials
+DE,ADN1.DE,adesso SE,Information Technology
+DE,ADS.DE,adidas AG,Consumer Discretionary
+DE,ADV.DE,Adtran Networks SE,Information Technology
+DE,AFX.DE,Carl Zeiss Meditec AG,Health Care
+DE,AG1.DE,AUTO1 Group SE,Consumer Discretionary
+DE,AIXA.DE,Aixtron Se,Information Technology
+DE,ALV.DE,Allianz SE,Financials
+DE,AMV0.DE,Aumovio SE,Consumer Discretionary
+DE,AOF.DE,ATOSS Software AG,Information Technology
+DE,BAS.DE,BASF SE,Materials
+DE,BAYN.DE,Bayer Aktiengesellschaft,Health Care
+DE,BC8.DE,Bechtle AG,Information Technology
+DE,BEI.DE,Beiersdorf Aktiengesellschaft,Consumer Staples
+DE,BIJ.DE,Bijou Brigitte modische Accessoires Aktiengesellschaft,Consumer Discretionary
+DE,BMW.DE,Bayerische Motoren Werke AG,Consumer Discretionary
+DE,BNR.DE,Brenntag SE,Materials
+DE,BOSS.DE,Hugo Boss AG,Consumer Discretionary
+DE,BSL.DE,Basler AG,Information Technology
+DE,BVB.DE,Borussia Dortmund GmbH & Co. Kommanditgesellschaft auf Aktie,Consumer Discretionary
+DE,BWB.DE,Baader Bank Aktiengesellschaft,Financials
+DE,CBK.DE,Commerzbank AG,Financials
+DE,CEC.DE,Ceconomy AG,Consumer Discretionary
+DE,CHG.DE,CHAPTERS Group,Information Technology
+DE,COK.DE,Cancom SE,Information Technology
+DE,CON.DE,Continental Aktiengesellschaft,Consumer Discretionary
+DE,CWC.DE,CEWE Stiftung & Co. KGaA,Industrials
+DE,DB1.DE,Deutsche Borse AG,Financials
+DE,DBAN.DE,Deutsche Beteiligungs AG,Financials
+DE,DBK.DE,Deutsche Bank Aktiengesellschaft,Financials
+DE,DEQ.DE,Deutsche EuroShop AG,Real Estate
+DE,DEZ.DE,DEUTZ Aktiengesellschaft,Industrials
+DE,DHER.DE,Delivery Hero SE,Consumer Discretionary
+DE,DHL.DE,DHL AG,Industrials
+DE,DKG.DE,Deutsche Konsum REIT-AG,Real Estate
+DE,DMP.DE,Dermapharm Hldg SE,Health Care
+DE,DOU.DE,Douglas AG,Consumer Discretionary
+DE,DR0.DE,Deutsche Rohstoff AG,Energy
+DE,DRW3.DE,Drägerwerk AG & Co. KGaA,Health Care
+DE,DTE.DE,Deutsche Telekom AG,Communication Services
+DE,DTG.DE,Daimler Truck Holding AG,Industrials
+DE,DUE.DE,Durr Aktiengesellschaft,Industrials
+DE,DWNI.DE,Deutsche Wohnen SE,Real Estate
+DE,DWS.DE,DWS Group GmbH & Co. KGaA,Financials
+DE,EBK.DE,ENBW Energie Baden-Wuerttemberg AG,Utilities
+DE,EIF.DE,EIFELHOEHEN-KLINIK AG Inhaber-A,
+DE,EIN.DE,Einhell Germany AG,Industrials
+DE,EKT.DE,EnergieKontor AG,Utilities
+DE,ELG.DE,Elmos Semiconductor SE,Information Technology
+DE,ENR.DE,Siemens Energy AG,Industrials
+DE,EOAN.DE,E.ON SE,Utilities
+DE,ERAG.DE,Ernst Russ AG,Industrials
+DE,EUZ.DE,Eckert & Ziegler Strahlen-und Medizinte AG,Health Care
+DE,EVD.DE,CTS Eventim AG & Co. KGaA,Communication Services
+DE,EVK.DE,Evonik Industries AG,Materials
+DE,EVT.DE,Evotec SE,Health Care
+DE,F3C.DE,SFC Energy AG,Industrials
+DE,FIE.DE,Fielmann Aktiengesellschaft,Consumer Discretionary
+DE,FME.DE,Fresenius Medical Care AG & Co. KGaA,Health Care
+DE,FNTN.DE,freenet AG,Communication Services
+DE,FPE.DE,Fuchs Petrolub SE,Materials
+DE,FPE3.DE,Fuchs SE,Materials
+DE,FRA.DE,Fraport AG,Industrials
+DE,FRE.DE,Fresenius SE & Co. KGaA,Health Care
+DE,FTK.DE,flatexDEGIRO AG,Financials
+DE,FYB.DE,Formycon AG,Health Care
+DE,G1A.DE,GEA Group Aktiengesellschaft,Industrials
+DE,G24.DE,Scout24 AG,Communication Services
+DE,GBF.DE,Bilfinger SE,Industrials
+DE,GFT.DE,GFT Technologies SE,Information Technology
+DE,GIL.DE,DMG MORI Aktiengesellschaft,Industrials
+DE,GLJ.DE,Grenke AG,Financials
+DE,GXI.DE,Gerresheimer AG,Health Care
+DE,HABA.DE,Hamborner REIT AG,Real Estate
+DE,HAG.DE,Hensoldt AG,Industrials
+DE,HBH.DE,HORNBACH Holding AG & Co. KGaA,Consumer Discretionary
+DE,HDD.DE,Heidelberger Druckmaschinen Aktiengesellschaft,Industrials
+DE,HEI.DE,HeidelbergCement AG,Materials
+DE,HEN.DE,Henkel AG & Co. KGAA,Consumer Staples
+DE,HFG.DE,HelloFresh SE,Consumer Discretionary
+DE,HHFA.DE,Hamburger Hafen und Logistik Aktiengesellschaft,Industrials
+DE,HLAG.DE,Hapag-Lloyd Aktiengesellschaft,Industrials
+DE,HLE.DE,HELLA GmbH & Co. KGaA,Consumer Discretionary
+DE,HNR1.DE,Hannover Ruck SE,Financials
+DE,HOT.DE,HOCHTIEF Aktiengesellschaft,Industrials
+DE,HYQ.DE,Hypoport SE,Financials
+DE,IFX.DE,Infineon Technologies AG,Information Technology
+DE,INH.DE,INDUS Holding AG,Industrials
+DE,IOS.DE,IONOS Group SE,Information Technology
+DE,IVU.DE,IVU Traffic Technologies AG,Information Technology
+DE,IXX.DE,init innovation in traffic systems SE,Information Technology
+DE,JEN.DE,Jenoptik AG,Information Technology
+DE,JST.DE,JOST Werke AG,Industrials
+DE,JUN3.DE,Jungheinrich Aktiengesellschaft,Industrials
+DE,KBX.DE,Knorr-Bremse Aktiengesellschaft,Industrials
+DE,KGX.DE,Kion Group AG,Industrials
+DE,KRN.DE,Krones AG,Industrials
+DE,KSB.DE,KSB SE & Co. KGaA,Industrials
+DE,KWS.DE,KWS SAAT SE & Co KGaA,Consumer Staples
+DE,LEG.DE,LEG Immobilien SE,Real Estate
+DE,LHA.DE,Deutsche Lufthansa AG,Industrials
+DE,LPK.DE,Lpkf Laser & Electronics AG,Industrials
+DE,LXS.DE,LANXESS Aktiengesellschaft,Materials
+DE,M12.DE,M1 Kliniken AG,Health Care
+DE,MBB.DE,Mbb Se,Industrials
+DE,MBG.DE,Mercedes-Benz Group AG,Consumer Discretionary
+DE,MLP.DE,MLP SE,Financials
+DE,MRK.DE,MERCK Kommanditgesellschaft auf Aktien,Health Care
+DE,MTX.DE,MTU Aero Engines AG,Industrials
+DE,MUB.DE,Mühlbauer Holding AG,Industrials
+DE,MUM.DE,Mensch und Maschine Software SE,Information Technology
+DE,MUV2.DE,Munchener Ruckversicherungs-Gesellschaft Aktiengesellschaft ,Financials
+DE,MUX.DE,Mutares SE & Co. KGaA,Financials
+DE,MVV1.DE,MVV Energie AG,Utilities
+DE,NA9.DE,Nagarro SE,Information Technology
+DE,NBG6.DE,NURNBERGER Beteiligungs-AG,Financials
+DE,NCH2.DE,Thyssenkrupp Nucera AG & Co KGaa,Industrials
+DE,NDA.DE,Aurubis AG,Materials
+DE,NDX1.DE,Nordex SE,Industrials
+DE,NEM.DE,Nemetschek SE,Information Technology
+DE,NOEJ.DE,NORMA Group SE,Industrials
+DE,O4B.DE,OVB Holding AG,Financials
+DE,OHB.DE,OHB SE,Industrials
+DE,P911.DE,Dr. Ing. h.c. F. Porsche AG,Consumer Discretionary
+DE,PAH3.DE,Porsche Automobil Holding SE,Consumer Discretionary
+DE,PAT.DE,Patrizia Se,Real Estate
+DE,PBB.DE,Deutsche Pfandbriefbank AG,Financials
+DE,PCZ.DE,ProCredit Holding AG,Financials
+DE,PFS0.DE,PFISTERER HOLDING SE,Industrials
+DE,PFV.DE,Pfeiffer Vacuum Technology AG,Industrials
+DE,PNE3.DE,PNE AG,Utilities
+DE,PSAN.DE,PSI Software AG,Information Technology
+DE,PSM.DE,ProSiebenSat.1 Media SE,Communication Services
+DE,PUM.DE,PUMA Se,Consumer Discretionary
+DE,R3NK.DE,RENK Group AG,Industrials
+DE,RAA.DE,RATIONAL Aktiengesellschaft,Industrials
+DE,RHK.DE,RHÖN-KLINIKUM Aktiengesellschaft,Health Care
+DE,RHM.DE,Rheinmetall AG,Industrials
+DE,RWE.DE,RWE Aktiengesellschaft,Utilities
+DE,S92.DE,SMA Solar Technology AG,Industrials
+DE,SAP.DE,SAP SE,Information Technology
+DE,SAX.DE,Ströer SE & Co. KGaA,Communication Services
+DE,SDF.DE,K+S Aktiengesellschaft,Materials
+DE,SFQ.DE,SAF-Holland SE,Consumer Discretionary
+DE,SGL.DE,SGL Carbon SE,Materials
+DE,SHA0.DE,Schaeffler AG,Consumer Discretionary
+DE,SHF.DE,SNP Schneider-Neureither & Partner SE,Information Technology
+DE,SHL.DE,Siemens Healthineers AG,Health Care
+DE,SIE.DE,Siemens Aktiengesellschaft,Industrials
+DE,SIS.DE,First Sensor AG,Information Technology
+DE,SIX2.DE,Sixt SE,Industrials
+DE,SMHN.DE,SUSS MicroTec SE,Information Technology
+DE,SPG.DE,Springer Nature AG & Co KGaA,Communication Services
+DE,SRT.DE,Sartorius Aktiengesellschaft,Health Care
+DE,STO3.DE,Sto SE & Co. KGaA,Industrials
+DE,SY1.DE,Symrise AG,Materials
+DE,SZG.DE,Salzgitter AG,Materials
+DE,SZU.DE,Südzucker AG,Consumer Staples
+DE,TEG.DE,TAG Immobilien AG,Real Estate
+DE,TIMA.DE,ZEAL Network SE,Consumer Discretionary
+DE,TKA.DE,thyssenkrupp AG,Industrials
+DE,TKMS.DE,Tkms AG& Co KGaA,Industrials
+DE,TLX.DE,Talanx AG,Financials
+DE,TMV.DE,TeamViewer AG,Information Technology
+DE,TPE.DE,PVA TePla AG,Industrials
+DE,TUI1.DE,TUI AG,Consumer Discretionary
+DE,UN0.DE,Uniper SE,Utilities
+DE,UTDI.DE,United Internet AG,Communication Services
+DE,UZU.DE,Uzin Utz SE,Materials
+DE,VBK.DE,VERBIO Vereinigte BioEnergie AG,Energy
+DE,VH2.DE,Friedrich Vorwerk Group SE,Energy
+DE,VIB3.DE,Villeroy & Boch AG Pref,Consumer Discretionary
+DE,VNA.DE,Vonovia SE,Real Estate
+DE,VOS.DE,Vossloh AG,Industrials
+DE,VOW.DE,Volkswagen AG,Consumer Discretionary
+DE,WAC.DE,Wacker Neuson SE,Industrials
+DE,WAF.DE,Siltronic AG,Information Technology
+DE,WCH.DE,Wacker Chemie AG,Materials
+DE,WSU.DE,WashTec AG,Industrials
+DE,WUW.DE,Wüstenrot & Württembergische AG,Financials
+DE,XTP.DE,Sino AG,Financials
+DE,YSN.DE,secunet Security Networks AG,Information Technology
+DE,ZAL.DE,Zalando SE,Consumer Discretionary
+DE,ZIL2.DE,ElringKlinger AG,Consumer Discretionary
+FR,ABCA.PA,ABC arbitrage SA,Financials
+FR,ABVX.PA,ABIVAX Societe Anonyme,Health Care
+FR,AC.PA,Accor SA,Consumer Discretionary
+FR,ACA.PA,Credit Agricole S.A.,Financials
+FR,ADP.PA,Aeroports de Paris SA,Industrials
+FR,AF.PA,Air France-KLM S.A.,Industrials
+FR,AI.PA,L'Air Liquide S.A.,Materials
+FR,AKE.PA,Arkema S.A.,Materials
+FR,AL2SI.PA,2CRSI S.a.,Information Technology
+FR,ALBFR.PA,Sidetrade SA,Information Technology
+FR,ALBOU.PA,Bourrelier Group S.A.,Consumer Discretionary
+FR,ALGIL.PA,Groupe Guillin S.A.,Materials
+FR,ALHG.PA,Louis Hachette Group S.A.,Industrials
+FR,ALO.PA,Alstom SA,Industrials
+FR,ALPER.PA,Gerard Perrier Industrie S.A.,Industrials
+FR,ALSEM.PA,SEMCO Technologies Société anonyme,Information Technology
+FR,ALTA.PA,Altarea SCA,Real Estate
+FR,ALVDM.PA,Voyageurs du Monde SA,Consumer Discretionary
+FR,AM.PA,Dassault Aviation SA,Industrials
+FR,AMUN.PA,Amundi SA,Financials
+FR,ANTIN.PA,Antin Infrastructure Partners SA,Financials
+FR,ARAMI.PA,Aramis Group SAS,Consumer Discretionary
+FR,AREIT.PA,Altareit SCA,Real Estate
+FR,ARG.PA,Argan SA,Real Estate
+FR,ARTO.PA,La Societe Industrielle et Financiere de l'Artois,Information Technology
+FR,ASY.PA,Assystem S.A.,Industrials
+FR,ATE.PA,Alten S.A.,Information Technology
+FR,ATO.PA,Atos SE,Information Technology
+FR,AUB.PA,Aubay Societe Anonyme,Information Technology
+FR,AYV.PA,Ayvens SA,Industrials
+FR,BASS.PA,BASSAC Societe anonyme,Industrials
+FR,BB.PA,Societe BIC SA,Consumer Staples
+FR,BEN.PA,Bénéteau S.A.,Consumer Discretionary
+FR,BIM.PA,bioMerieux S.A.,Health Care
+FR,BN.PA,Danone S.A.,Consumer Staples
+FR,BNP.PA,BNP Paribas,Financials
+FR,BOI.PA,Boiron SA,Health Care
+FR,BOL.PA,Bolloré SE,Communication Services
+FR,BSD.PA,Bourse Direct SA,Financials
+FR,BUR.PA,Burelle SA,Consumer Discretionary
+FR,BVI.PA,Bureau Veritas SA,Industrials
+FR,CA.PA,Carrefour SA,Consumer Staples
+FR,CAF.PA,Caisse Regionale de Credit Agricole Mutuel de Paris et d'Ile,Financials
+FR,CAP.PA,Capgemini SE,Information Technology
+FR,CARM.PA,Carmila S.A.,Real Estate
+FR,CBDG.PA,Compagnie du Cambodge,Industrials
+FR,CBE.PA,Robertet SA,Materials
+FR,CDA.PA,Compagnie des Alpes SA,Consumer Discretionary
+FR,CDI.PA,Christian Dior SE,Consumer Discretionary
+FR,CEN.PA,Groupe CRIT SA,Industrials
+FR,CLARI.PA,Clariane,Health Care
+FR,CNDF.PA,Caisse Regionale de Credit Agricole Mutuel Nord de France Ce,Financials
+FR,COFA.PA,Coface SA,Financials
+FR,COV.PA,Covivio,Real Estate
+FR,CRBP2.PA,Caisse Regionale de Credit Agricole Mutuel Brie Picardie Soc,Financials
+FR,CS.PA,AXA SA,Financials
+FR,DBG.PA,Derichebourg SA,Industrials
+FR,DBV.PA,DBV Technologies S.A.,Health Care
+FR,DEC.PA,JCDecaux SA,Communication Services
+FR,DG.PA,Vinci S.A.,Industrials
+FR,DIM.PA,Sartorius Stedim Biotech,Health Care
+FR,DSY.PA,Dassault Systemes SE,Information Technology
+FR,EDEN.PA,Edenred SA,Financials
+FR,EFG.PA,Eagle Football Group S.A.,Communication Services
+FR,EL.PA,EssilorLuxottica Societe anonyme,Health Care
+FR,ELEC.PA,Electricite de Strasbourg Societe Anonyme,Utilities
+FR,ELIOR.PA,Elior Group SA,Consumer Discretionary
+FR,ELIS.PA,Elis SA,Industrials
+FR,EMEIS.PA,Emeis SA,Health Care
+FR,EN.PA,Bouygues SA,Industrials
+FR,ENGI.PA,Engie S.A.,Utilities
+FR,EQS.PA,Equasens,Health Care
+FR,ERA.PA,Eramet S.a.,Materials
+FR,ETL.PA,Eutelsat Communications,Communication Services
+FR,EXA.PA,Exail Technologies,Industrials
+FR,EXENS.PA,Exosens,Industrials
+FR,EXPL.PA,EPC Groupe,Materials
+FR,FCMC.PA,Societe Fermiere du Casino Municipal de Cannes,Consumer Discretionary
+FR,FDJU.PA,FDJ United,Consumer Discretionary
+FR,FGA.PA,Figeac Aero Societe Anonyme,Industrials
+FR,FGR.PA,Eiffage SA,Industrials
+FR,FII.PA,Lisi S.A.,Industrials
+FR,FMONC.PA,Financière Moncey,Financials
+FR,FNAC.PA,Fnac Darty SA,Consumer Discretionary
+FR,FR.PA,Valeo SE,Consumer Discretionary
+FR,FREY.PA,Frey SA,Real Estate
+FR,FRVIA.PA,Forvia SE,Consumer Discretionary
+FR,GAM.PA,Gaumont SA,Communication Services
+FR,GDS.PA,Ramsay Générale de Santé S.A.,Health Care
+FR,GET.PA,Getlink SE,Industrials
+FR,GFC.PA,Gecina SA,Real Estate
+FR,GLE.PA,Société Générale S.A.,Financials
+FR,GLO.PA,GL Events SA,Industrials
+FR,GNFT.PA,Genfit SA,Health Care
+FR,GTT.PA,Gaztransport & Technigaz SA,Energy
+FR,HO.PA,Thales S.A.,Industrials
+FR,ICAD.PA,Icade SA,Real Estate
+FR,IDIP.PA,IDI,Financials
+FR,IDL.PA,ID Logistics Group SA,Industrials
+FR,IMDA.PA,Immobiliere Dassault SA,Real Estate
+FR,INEA.PA,Fonciere Inea S.A.,Real Estate
+FR,IPN.PA,Ipsen S.A.,Health Care
+FR,IPS.PA,Ipsos SA,Industrials
+FR,ITP.PA,Interparfums,Consumer Staples
+FR,IVA.PA,Inventiva S.A.,Health Care
+FR,JCQ.PA,Jacquet Metals SA,Materials
+FR,KER.PA,Kering SA,Consumer Discretionary
+FR,KOF.PA,Kaufman & Broad S.A.,Consumer Discretionary
+FR,LBIRD.PA,Lumibird SA,Information Technology
+FR,LI.PA,Klépierre S.A.,Real Estate
+FR,LOUP.PA,L.D.C. S.A.,Consumer Staples
+FR,LPE.PA,Laurent-Perrier SA,Consumer Staples
+FR,LR.PA,Legrand SA,Industrials
+FR,LSS.PA,Lectra SA,Information Technology
+FR,LTA.PA,Altamir,Financials
+FR,MALT.PA,Malteries Franco-Belges,Consumer Staples
+FR,MAU.PA,Etablissements Maurel & Prom SA,Energy
+FR,MBWS.PA,Marie Brizard Wine & Spirits SA,Consumer Staples
+FR,MC.PA,"LVMH Moët Hennessy - Louis Vuitton, Societe Europeenne",Consumer Discretionary
+FR,MEDCL.PA,MedinCell S.A.,Health Care
+FR,MERY.PA,Mercialys SA,Real Estate
+FR,MF.PA,Wendel,Financials
+FR,ML.PA,Compagnie Generale des Etablissements Michelin Societe en co,Consumer Discretionary
+FR,MLPLC.PA,Placoplatre SA,Industrials
+FR,MMB.PA,Lagardere SA,Consumer Discretionary
+FR,MMT.PA,Metropole Television S.A.,Communication Services
+FR,MRN.PA,Mersen SA,Industrials
+FR,MTU.PA,Manitou BF SA,Industrials
+FR,NAE.PA,North Atlantic Energies,Energy
+FR,NANO.PA,Nanobiotix S.A.,Health Care
+FR,NEX.PA,Nexans S.A.,Industrials
+FR,NK.PA,Imerys S.A.,Materials
+FR,NRG.PA,NRJ Group SA,Communication Services
+FR,NRO.PA,Neurones S.A.,Information Technology
+FR,ODET.PA,Financiere de l'Odet SA,Financials
+FR,OPM.PA,Opmobility,Consumer Discretionary
+FR,OR.PA,L'Oreal S.A.,Consumer Staples
+FR,ORA.PA,Orange S.A.,Communication Services
+FR,ORIA.PA,Fiducial Real Estate SA,Real Estate
+FR,OVH.PA,OVH Groupe SA,Information Technology
+FR,PAT.PA,Patrimoine et Commerce SA,Real Estate
+FR,PEUG.PA,Peugeot Invest Societe anonyme,Financials
+FR,PLNW.PA,Planisware SA,Information Technology
+FR,PLX.PA,Pluxee NV,Information Technology
+FR,PUB.PA,Publicis Groupe S.A.,Communication Services
+FR,QDT.PA,Quadient S.A.,Information Technology
+FR,RCO.PA,Remy Cointreau SA,Consumer Staples
+FR,RF.PA,Eurazeo SE,Financials
+FR,RI.PA,Pernod Ricard SA,Consumer Staples
+FR,RMS.PA,Hermes International Societe en commandite par actions,Consumer Discretionary
+FR,RNO.PA,Renault SA,Consumer Discretionary
+FR,RUI.PA,Rubis,Utilities
+FR,RXL.PA,Rexel S.A.,Industrials
+FR,SAF.PA,Safran SA,Industrials
+FR,SAMS.PA,Samse SA,Industrials
+FR,SAN.PA,Sanofi,Health Care
+FR,SAVE.PA,Savencia SA,Consumer Staples
+FR,SBT.PA,Oeneo SA,Consumer Staples
+FR,SCHP.PA,Seche Environnement SA,Industrials
+FR,SCR.PA,SCOR Se,Financials
+FR,SDG.PA,Synergie SE,Industrials
+FR,SELER.PA,Selectirente,Real Estate
+FR,SGO.PA,Compagnie de Saint-Gobain S.A.,Industrials
+FR,SK.PA,SEB S.A. Actions Port. EO 1,Consumer Discretionary
+FR,SMCP.PA,SMCP S.a.,Consumer Discretionary
+FR,SOI.PA,Soitec S.A.,Information Technology
+FR,SOP.PA,Sopra Steria Group SA,Information Technology
+FR,SPIE.PA,SPIE S.a.,Industrials
+FR,STF.PA,STEF S.a.,Industrials
+FR,SU.PA,Schneider Electric S.E.,Industrials
+FR,SW.PA,Sodexo S.A.,Industrials
+FR,TE.PA,Technip Energies N.V.,Energy
+FR,TEP.PA,Teleperformance SE,Industrials
+FR,TFF.PA,TFF Group,Materials
+FR,TFI.PA,Télévision Française 1 S.A.,Communication Services
+FR,THEP.PA,Thermador Groupe SA,Industrials
+FR,TKO.PA,Tikehau Capital,Financials
+FR,TRI.PA,Trigano S.A.,Consumer Discretionary
+FR,TTE.PA,TotalEnergies SE,Energy
+FR,UBI.PA,Ubisoft Entertainment SA,Communication Services
+FR,URW.PA,Unibail-Rodamco-Westfield SE,Real Estate
+FR,VAC.PA,Pierre et Vacances SA,Consumer Discretionary
+FR,VCT.PA,Vicat SA,Materials
+FR,VETO.PA,Vetoquinol SA,Health Care
+FR,VIE.PA,Veolia Environnement,Utilities
+FR,VIL.PA,"VIEL & Cie, societe anonyme",Financials
+FR,VIRI.PA,Viridien,Energy
+FR,VIRP.PA,Virbac SA,Health Care
+FR,VIV.PA,Vivendi SE,Communication Services
+FR,VK.PA,Vallourec S.A.,Materials
+FR,VLA.PA,Valneva SE,Health Care
+FR,VLTSA.PA,Voltalia SA,Utilities
+FR,VRLA.PA,Verallia Societe Anonyme,Materials
+FR,VU.PA,VusionGroup,Information Technology
+FR,WAGA.PA,Waga Energy S.A.,Industrials
+FR,WAVE.PA,Wavestone SA,Information Technology
+FR,WLN.PA,Worldline SA,Information Technology
+GB,0OHK.L,Stolt-Nielsen Limited,Industrials
+GB,0Y4Q.L,Willis Towers Watson Public Limited Company,Financials
+GB,0Y5X.L,Pentair plc,Industrials
+GB,0Z1Q.L,Manchester United plc,Consumer Discretionary
+GB,AAEV.L,Albion Enterprise VCT Plc,Financials
+GB,AAF.L,Airtel Africa Plc,Communication Services
+GB,AAL.L,Anglo American plc,Materials
+GB,AAS.L,Aberdeen Standard Asia Focus PLC,Financials
+GB,AATG.L,Albion Technology & General VCT Plc,Financials
+GB,ABDN.L,Aberdeen Group PLC,Financials
+GB,ABF.L,Associated British Foods plc,Consumer Staples
+GB,ADM.L,Admiral Group plc,Financials
+GB,ADVT.L,AdvancedAdvT Limited,Financials
+GB,AEP.L,Anglo-Eastern Plantations Plc,Consumer Staples
+GB,AGK.L,Aggreko Plc,Industrials
+GB,AGY.L,Allergy Therapeutics plc,Health Care
+GB,AJB.L,AJ Bell plc,Financials
+GB,ALFA.L,Alfa Financial Software Holdings PLC,Information Technology
+GB,ALTN.L,AltynGold plc,Materials
+GB,AML.L,Aston Martin Lagonda Global Holdings plc,Consumer Discretionary
+GB,AMS.L,Advanced Medical Solutions Group plc,Health Care
+GB,ANTO.L,Antofagasta plc,Materials
+GB,AO.L,AO World plc,Consumer Discretionary
+GB,APN.L,Applied Nutrition Plc,Consumer Staples
+GB,ARR.L,Aurora UK Alpha plc,Financials
+GB,ASC.L,ASOS Plc,Consumer Discretionary
+GB,ASHM.L,Ashmore Group plc,Financials
+GB,AT.L,Ashtead Technology Holdings Plc,Energy
+GB,ATG.L,Auction Technology Group plc,Information Technology
+GB,ATR.L,Schroder Asian Total Return Inv. Company,Financials
+GB,AUTO.L,Auto Trader Group plc,Communication Services
+GB,AV.L,Aviva plc,Financials
+GB,AVG.L,Avingtrans plc,Industrials
+GB,AZN.L,AstraZeneca PLC,Health Care
+GB,BA.L,BAE Systems plc,Industrials
+GB,BAB.L,Babcock International Group Plc,Industrials
+GB,BAG.L,A.G. BARR p.l.c.,Consumer Staples
+GB,BARC.L,Barclays PLC,Financials
+GB,BATS.L,British American Tobacco p.l.c.,Consumer Staples
+GB,BBOX.L,Tritax Big Box REIT plc,Real Estate
+GB,BBY.L,Balfour Beatty plc,Industrials
+GB,BCG.L,Baltic Classifieds Group PLC,Communication Services
+GB,BEZ.L,Beazley plc,Financials
+GB,BGEO.L,Lion Finance Group PLC,Financials
+GB,BIG.L,Big Technologies plc,Information Technology
+GB,BKG.L,The Berkeley Group Holdings plc,Consumer Discretionary
+GB,BLND.L,British Land Company Plc,Real Estate
+GB,BMY.L,Bloomsbury Publishing plc,Communication Services
+GB,BNZL.L,Bunzl plc,Industrials
+GB,BOY.L,Bodycote plc,Industrials
+GB,BP.L,BP p.l.c.,Energy
+GB,BPM.L,B.P. Marsh & Partners PLC,Financials
+GB,BPT.L,Bridgepoint Group PLC,Financials
+GB,BRBY.L,Burberry Group plc,Consumer Discretionary
+GB,BSV.L,British Smaller Companies VCT,Financials
+GB,BT-A.L,BT Group,Communication Services
+GB,BTRW.L,Barratt Redrow PLC,Consumer Discretionary
+GB,BWY.L,Bellway p.l.c.,Consumer Discretionary
+GB,BYG.L,Big Yellow Group PLC,Real Estate
+GB,CBG.L,Close Brothers Group plc,Financials
+GB,CCC.L,Computacenter Plc,Information Technology
+GB,CCEP.L,Coca-Cola Europacific Partners PLC,Consumer Staples
+GB,CHG.L,Chemring Group PLC,Industrials
+GB,CKN.L,Clarkson PLC,Industrials
+GB,CLDN.L,Caledonia Investments plc,Financials
+GB,CMCX.L,CMC Markets Plc,Financials
+GB,CNA.L,Centrica plc,Utilities
+GB,CNC.L,Concurrent Technologies Plc,Information Technology
+GB,CNE.L,Cairn Energy PLC,Energy
+GB,COA.L,Coats Group plc,Consumer Discretionary
+GB,CPG.L,Compass Group PLC,Consumer Discretionary
+GB,CPI.L,Capita PLC,Industrials
+GB,CRDA.L,Croda International Plc,Materials
+GB,CRW.L,Craneware plc,Health Care
+GB,CSN.L,Chesnara plc,Financials
+GB,CSP.L,Countryside Properties PLC,Consumer Discretionary
+GB,CTEC.L,ConvaTec Group Plc,Health Care
+GB,CWK.L,Cranswick plc,Consumer Staples
+GB,CWR.L,Ceres Power Holdings plc,Industrials
+GB,CYN.L,CQS Natural Resources G&I plc,Financials
+GB,DAR.L,Dar Global PLC,Real Estate
+GB,DFS.L,DFS Furniture plc,Consumer Discretionary
+GB,DGE.L,Diageo plc,Consumer Staples
+GB,DIA.L,Dialight plc,Industrials
+GB,DLN.L,Derwent London plc,Real Estate
+GB,DNLM.L,Dunelm Group plc,Consumer Discretionary
+GB,DOM.L,Domino's Pizza Group plc,Consumer Discretionary
+GB,DPLM.L,Diploma PLC,Industrials
+GB,DRX.L,Drax Group plc,Utilities
+GB,EDV.L,Endeavour Mining plc,Materials
+GB,EEE.L,Empire Metals Limited,Materials
+GB,ELM.L,Elementis plc,Materials
+GB,ENQ.L,EnQuest PLC,Energy
+GB,ENT.L,Entain Plc,Materials
+GB,EWG.L,W.A.G payment solutions plc,Information Technology
+GB,EZJ.L,easyJet plc,Industrials
+GB,FAN.L,Volution Group plc,Industrials
+GB,FCH.L,Funding Circle Holdings Plc,Financials
+GB,FGP.L,FirstGroup plc,Industrials
+GB,FRAS.L,Frasers Group plc,Consumer Discretionary
+GB,FRP.L,FRP Advisory Group plc,Financials
+GB,FSG.L,Foresight Group Holdings Limited,Financials
+GB,FTC.L,Filtronic plc,Information Technology
+GB,GAW.L,Games Workshop Group,Consumer Discretionary
+GB,GBG.L,GB Group plc,Information Technology
+GB,GCP.L,GCP Infrastructure Investments Limited,Financials
+GB,GEN.L,Genuit Group plc,Industrials
+GB,GFM.L,Griffin Mining Limited,Materials
+GB,GHH.L,Gooch & Housego PLC,Information Technology
+GB,GNS.L,Genus plc,Health Care
+GB,GPE.L,Great Portland Estates Plc,Real Estate
+GB,GRG.L,Greggs plc,Consumer Staples
+GB,GRI.L,Grainger plc,Real Estate
+GB,GSF.L,Gore Street Energy Storage,Financials
+GB,GSK.L,GSK plc,Health Care
+GB,GYM.L,The Gym Group plc,Consumer Discretionary
+GB,HAS.L,Hays plc,Industrials
+GB,HBR.L,Harbour Energy plc,Energy
+GB,HFD.L,Halfords Group plc,Consumer Discretionary
+GB,HFG.L,Hilton Food Group plc,Consumer Staples
+GB,HHI.L,Henderson High Income Trust,Financials
+GB,HICL.L,HICL Infrastructure PLC,Financials
+GB,HIK.L,Hikma Pharmaceuticals PLC,Health Care
+GB,HILS.L,Hill & Smith Holdings PLC,Industrials
+GB,HLMA.L,Halma plc,Industrials
+GB,HLN.L,Haleon PLC,Health Care
+GB,HMSO.L,Hammerson plc,Real Estate
+GB,HOC.L,Hochschild Mining PLC,Materials
+GB,HSBA.L,HSBC Holdings Plc,Financials
+GB,HSP.L,Hargreaves Services Plc,Industrials
+GB,HSV.L,HomeServe plc,Industrials
+GB,HTG.L,Hunting PLC,Energy
+GB,HTWS.L,Helios Towers plc,Communication Services
+GB,HWDN.L,Howden Joinery Group Plc,Consumer Discretionary
+GB,HWG.L,Harworth Group plc,Real Estate
+GB,IBT.L,International Biotechnology Trust,Financials
+GB,ICG.L,ICG plc,Financials
+GB,IGG.L,IG Group Holdings plc,Financials
+GB,IHG.L,InterContinental Hotels Group PLC,Consumer Discretionary
+GB,IHP.L,IntegraFin Holdings plc,Financials
+GB,III.L,3i Group plc,Financials
+GB,IMB.L,Imperial Brands PLC,Consumer Staples
+GB,IMI.L,IMI plc,Industrials
+GB,INCH.L,Inchcape plc,Consumer Discretionary
+GB,INF.L,Informa plc,Communication Services
+GB,INPP.L,International Public Partnerships Limited,Financials
+GB,INVR.L,Investec plc,Financials
+GB,IPO.L,IP Group Plc,Financials
+GB,IQE.L,IQE plc,Information Technology
+GB,ITH.L,Ithaca Energy PLC,Energy
+GB,ITM.L,ITM Power Plc,Industrials
+GB,ITRK.L,Intertek Group plc,Industrials
+GB,ITV.L,ITV plc,Communication Services
+GB,JD.L,JD Sports Fashion plc,Consumer Discretionary
+GB,JDG.L,Judges Scientific plc,Information Technology
+GB,JDW.L,J D Wetherspoon plc,Consumer Discretionary
+GB,JET2.L,Jet2 plc,Consumer Discretionary
+GB,JHD.L,James Halstead plc,Industrials
+GB,JMAT.L,Johnson Matthey Plc,Materials
+GB,JMGI.L,JPMorgan Emerging Markets Growth & Income plc,Financials
+GB,JSG.L,Johnson Service Group PLC,Industrials
+GB,KGF.L,Kingfisher plc,Consumer Discretionary
+GB,KIE.L,Kier Group plc,Industrials
+GB,KLR.L,Keller Group plc,Industrials
+GB,LAND.L,Land Securities Group plc,Real Estate
+GB,LGEN.L,Legal & General Group Plc,Financials
+GB,LLOY.L,Lloyds Banking Group plc,Financials
+GB,LMP.L,LondonMetric Property Plc,Real Estate
+GB,LSC.L,London Security plc,Industrials
+GB,LSEG.L,London Stock Exchange Group plc,Financials
+GB,LSL.L,LSL Property Services plc,Real Estate
+GB,LWDB.L,Law Debenture Corporation,Financials
+GB,LWI.L,Lowland Investment Company Plc,Financials
+GB,MAB.L,Mitchells & Butlers plc,Consumer Discretionary
+GB,MCB.L,McBride plc,Consumer Staples
+GB,MER.L,Mears Group PLC,Industrials
+GB,MGNS.L,Morgan Sindall Group plc,Industrials
+GB,MHA.L,Mha PLC Ord 1p,Industrials
+GB,MKS.L,Marks and Spencer Group plc,Consumer Discretionary
+GB,MNDI.L,Mondi plc,Materials
+GB,MNG.L,M&G plc,Financials
+GB,MNO.L,Meridian Mining Plc,Materials
+GB,MPE.L,M.P. Evans Group plc,Consumer Staples
+GB,MRO.L,Melrose Industries PLC,Industrials
+GB,MSI.L,MS INTERNATIONAL plc,Industrials
+GB,MTL.L,Metals Exploration plc,Materials
+GB,MTLN.L,Metlen Energy & Metals PLC,Industrials
+GB,MTO.L,Mitie Group plc,Industrials
+GB,NAS.L,North Atlantic Smaller Companies,Financials
+GB,NBS.L,Nationwide Building Society,Financials
+GB,NCC.L,NCC Group plc,Information Technology
+GB,NFG.L,Next 15 Group plc,Communication Services
+GB,NG.L,National Grid plc,Utilities
+GB,NOG.L,Nostrum Oil & Gas PLC,Energy
+GB,NRR.L,NewRiver REIT plc,Real Estate
+GB,NWG.L,NatWest Group plc,Financials
+GB,NXR.L,Norcros plc,Industrials
+GB,NXT.L,NEXT plc,Consumer Discretionary
+GB,OCDO.L,Ocado Group plc,Consumer Staples
+GB,ONT.L,Oxford Nanopore Technologies PLC,Health Care
+GB,OPT.L,Optima Health plc,Health Care
+GB,OSB.L,OSB Group Plc,Financials
+GB,OTB.L,On the Beach Group plc,Consumer Discretionary
+GB,OXB.L,Oxford Biomedica PLC,Health Care
+GB,OXIG.L,Oxford Instruments plc,Information Technology
+GB,PAG.L,Paragon Banking Group PLC,Financials
+GB,PAY.L,PayPoint plc,Financials
+GB,PCT.L,Polar Capital Technology Trust,Financials
+GB,PFD.L,Premier Foods plc,Consumer Staples
+GB,PHP.L,Primary Health Properties PLC,Real Estate
+GB,PIN.L,Pantheon International PLC,Financials
+GB,PNL.L,Personal Assets Trust,Financials
+GB,PNN.L,Pennon Group Plc,Utilities
+GB,PRN.L,Princes Group plc,Consumer Staples
+GB,PRU.L,Prudential plc,Financials
+GB,PRV.L,Porvair plc,Industrials
+GB,PSN.L,Persimmon Plc,Consumer Discretionary
+GB,PSON.L,Pearson plc,Consumer Discretionary
+GB,PZC.L,PZ Cussons Plc,Consumer Staples
+GB,QLT.L,Quilter plc,Financials
+GB,QQ.L,QinetiQ Group plc,Industrials
+GB,RAT.L,Rathbones Group Plc,Financials
+GB,RCP.L,RIT Capital Partners,Financials
+GB,REL.L,RELX Plc,Industrials
+GB,RIO.L,Rio Tinto plc,Materials
+GB,RKH.L,Rockhopper Exploration Plc,Energy
+GB,RKT.L,Reckitt Benckiser Group plc,Consumer Staples
+GB,RMV.L,Rightmove plc,Communication Services
+GB,RNK.L,The Rank Group Plc,Consumer Discretionary
+GB,ROR.L,Rotork plc,Industrials
+GB,RPI.L,Raspberry PI Holdings PLC,Information Technology
+GB,RR.L,Rolls Royce Holdings plc,Industrials
+GB,RS1.L,RS Group PLC,Industrials
+GB,RST.L,Restore plc,Industrials
+GB,RSW.L,Renishaw plc,Information Technology
+GB,RTO.L,Rentokil Initial plc,Industrials
+GB,RWS.L,RWS Holdings Plc,Industrials
+GB,SAG.L,Science Group plc,Industrials
+GB,SBRY.L,J Sainsbury plc,Consumer Staples
+GB,SCT.L,Softcat plc,Information Technology
+GB,SDLF.L,Standard Life plc,Financials
+GB,SDR.L,Schroders plc,Financials
+GB,SGE.L,The Sage Group plc,Information Technology
+GB,SGRO.L,SEGRO Plc,Real Estate
+GB,SHAW.L,Shawbrook Group PLC,Financials
+GB,SHC.L,Shaftesbury Capital PLC,Real Estate
+GB,SHEL.L,Shell plc,Energy
+GB,SLN.L,Silence Therapeutics plc,Health Care
+GB,SMIN.L,Smiths Group plc,Industrials
+GB,SN.L,Smith & Nephew plc,Health Care
+GB,SNR.L,Senior Plc,Industrials
+GB,SPI.L,Spire Healthcare Group PLC,Health Care
+GB,SPX.L,Spirax-Sarco Engineering plc,Industrials
+GB,SQZ.L,Serica Energy plc,Energy
+GB,SRC.L,SigmaRoc plc,Materials
+GB,SRP.L,Serco Group plc,Industrials
+GB,SSE.L,SSE plc,Utilities
+GB,STAN.L,Standard Chartered PLC,Financials
+GB,STB.L,Secure Trust Bank PLC,Financials
+GB,STJ.L,St. James Place Capital Plc.,Financials
+GB,SUS.L,S&U plc,Financials
+GB,SVS.L,Savills plc,Real Estate
+GB,SVT.L,Severn Trent Plc,Utilities
+GB,SWC.L,The Smarter Web Company Plc,Financials
+GB,TAM.L,Tatton Asset Management plc,Financials
+GB,TATE.L,Tate & Lyle plc,Consumer Staples
+GB,TBCG.L,TBC Bank Group PLC,Financials
+GB,TEP.L,Telecom Plus PLC,Utilities
+GB,TFW.L,FW Thorpe Plc,Industrials
+GB,THG.L,THG Plc,Consumer Discretionary
+GB,TPK.L,Travis Perkins plc,Industrials
+GB,TRN.L,Trainline Plc,Consumer Discretionary
+GB,TSCO.L,Tesco PLC,Consumer Staples
+GB,TTG.L,TT Electronics plc,Information Technology
+GB,TUN.L,Tungsten West PLC,Materials
+GB,TW.L,Taylor Wimpey plc,Consumer Discretionary
+GB,UEM.L,Utilico Emerging Markets Ltd,Financials
+GB,UKW.L,Greencoat UK Wind PLC,Financials
+GB,ULVR.L,Unilever PLC,Consumer Staples
+GB,UTG.L,The Unite Group plc,Real Estate
+GB,UU.L,United Utilities Group PLC,Utilities
+GB,VCT.L,Victrex plc,Materials
+GB,VIC.L,Victorian Plumbing Group plc,Consumer Discretionary
+GB,VLX.L,Volex plc,Information Technology
+GB,VOD.L,Vodafone Group Public Limited Company,Communication Services
+GB,VTU.L,Vertu Motors plc,Consumer Discretionary
+GB,VTY.L,Vistry Group PLC,Consumer Discretionary
+GB,WEIR.L,Weir Group PLC,Industrials
+GB,WIL.L,Wilmington plc,Industrials
+GB,WISE.L,Wise,Financials
+GB,WIX.L,Wickes Group plc,Consumer Discretionary
+GB,WKP.L,Workspace Group plc,Real Estate
+GB,WOSG.L,Watches of Switzerland Group plc,Consumer Discretionary
+GB,WPP.L,WPP plc,Communication Services
+GB,WTB.L,Whitbread PLC,Consumer Discretionary
+GB,XPS.L,XPS Pensions Group plc,Industrials
+GB,YOU.L,YouGov plc,Industrials
+GB,YU.L,Yü Group PLC,Utilities
+GB,ZEG.L,Zegona Communications plc,Communication Services
+GB,ZIG.L,Zigup PLC,Industrials
+IL,ACKR.TA,Ackerstein Group Ltd,Materials
+IL,ACRO.TA,Kvutzat Acro Ltd,Real Estate
+IL,AFHL.TA,Afcon Holdings Ltd,Information Technology
+IL,AFPR.TA,AFI Properties Ltd,Real Estate
+IL,AFRE.TA,Africa Israel Residences Ltd,Real Estate
+IL,ALHE.TA,Alony-Hetz Properties & Investments Ltd,Real Estate
+IL,ALLT.TA,Allot Ltd.,Information Technology
+IL,ALRE.TA,Almadev Real Estate Inc.,Real Estate
+IL,ALRPR.TA,Alrov Properties and Lodgings Ltd.,Real Estate
+IL,ALTF.TA,Altshuler Shaham Finance Ltd,Financials
+IL,AMAL.TA,Amal Holdings Ad Ltd.,Health Care
+IL,AMOT.TA,Amot Investment Ltd,Real Estate
+IL,AMPA.TA,Ampa Ltd,Industrials
+IL,AMRM.TA,Amram Avraham Cons,Real Estate
+IL,ANLT.TA,Analyst I.M.S. Investment Management Services Ltd,Financials
+IL,ARD.TA,Arad Ltd.,Information Technology
+IL,ARF.TA,Ashdod Refinery Ltd,Energy
+IL,ARIN.TA,Ari Real Estate (Arena) Investment Ltd,Real Estate
+IL,ARPT.TA,Airport City Ltd.,Real Estate
+IL,ARYT.TA,Aryt Industries,Industrials
+IL,ASHG.TA,Ashtrom Group Ltd.,Real Estate
+IL,ASHO.TA,Ashot Ashkelon Industries Ltd.,Industrials
+IL,AURA.TA,Aura Investments Ltd.,Real Estate
+IL,AVSR.TA,Avisror And Sons Building And Development Works Ltd.,Consumer Discretionary
+IL,AYAL.TA,Ayalon Holdings Ltd,Financials
+IL,AZRG.TA,Azrieli Group Ltd,Real Estate
+IL,AZRM.TA,"Azorim-Investment, Development & Construction Co. Ltd",Real Estate
+IL,BEZQ.TA,Bezeq The Israel Telecommunication Corp. Ltd,Communication Services
+IL,BGRA.TA,Bagira M. Holdings Ltd.,Industrials
+IL,BIG.TA,BIG Shopping Centers Ltd,Real Estate
+IL,BKFR.TA,Bait Bakfar,Health Care
+IL,BLDI.TA,Baladi Ltd,Consumer Staples
+IL,BLSR.TA,Blue Square Real Estate Ltd,Real Estate
+IL,BSEN.TA,Bet Shemesh Engines Holdings (1997) Ltd,Industrials
+IL,BSTG.TA,Bst Group E.A.W. Ltd.,Industrials
+IL,BWAY.TA,BrainsWay Ltd.,Health Care
+IL,CAMT.TA,Camtek Ltd.,Information Technology
+IL,CAST.TA,Castro Model Ltd.,Consumer Discretionary
+IL,CDEV.TA,Cohen Development Gas & Oil Ltd,Energy
+IL,CEL.TA,Cellcom Israel Ltd.,Communication Services
+IL,CLIS.TA,Clal Insurance Enterprises Holdings Ltd.,Financials
+IL,CMDR.TA,Computer Direct Group Ltd.,Information Technology
+IL,CRSM.TA,Carasso Motors Ltd.,Consumer Discretionary
+IL,CRSR.TA,Carasso Real Estate,Real Estate
+IL,DANE.TA,Danel (Adir Yeoshua) Ltd,Health Care
+IL,DANH.TA,Dan Hotels Ltd,Consumer Discretionary
+IL,DEDR-L.TA,Delek Drilling - Limited Partnership,Energy
+IL,DELG.TA,Delta Galil Industries Ltd.,Consumer Discretionary
+IL,DIFI.TA,Direct Finance of Direct Group (2006) Ltd,Financials
+IL,DIMRI.TA,Y.H. Dimri Construction & Development Ltd,Real Estate
+IL,DIPL.TA,Diplomat Holdings Ltd,Consumer Staples
+IL,DISI.TA,Discount Investment Corporation Ltd.,Consumer Discretionary
+IL,DLAS.TA,Delek Property Development Ltd.,Energy
+IL,DLEA.TA,Delek Automotive Systems Ltd.,Consumer Discretionary
+IL,DLEKG.TA,Delek Group Ltd.,Energy
+IL,DLPR.TA,Delek Israel Prope,Real Estate
+IL,DLTI.TA,Delta Israel Brands Ltd,Consumer Discretionary
+IL,DNYA.TA,Danya Cebus Ltd,Industrials
+IL,DORL.TA,Doral Group Renewable Energy Resources Ltd,Utilities
+IL,DRAL.TA,Dor Alon Energy In Israel (1988) Ltd,Energy
+IL,DSCT.TA,Israel Discount Bank Limited,Financials
+IL,DUNI.TA,Duniec Bros. Ltd.,Real Estate
+IL,ECNR.TA,Econergy,Utilities
+IL,ECP.TA,Electra Consumer Products (1970) Ltd,Information Technology
+IL,ELAL.TA,El Al Israel Airlines Ltd.,Industrials
+IL,ELCO.TA,Elco Ltd.,Industrials
+IL,ELCRE.TA,Electra Real Estate Ltd.,Real Estate
+IL,ELLO.TA,Ellomay Capital Ltd.,Utilities
+IL,ELTR.TA,Electra Limited,Industrials
+IL,ENLT.TA,Enlight Renewable Energy Ltd,Utilities
+IL,ENRG.TA,Energix - Renewable Energies Ltd,Utilities
+IL,EQTL.TA,Equital Ltd.,Industrials
+IL,ESLT.TA,Elbit Systems Ltd,Industrials
+IL,FBRT.TA,FMS Enterprises Migun Ltd.,Industrials
+IL,FIBI.TA,First International Bank of Israel Ltd,Financials
+IL,FIBIH.TA,F.I.B.I. Holdings Ltd,Financials
+IL,FORTY.TA,Formula Systems (1985) Ltd.,Information Technology
+IL,FOX.TA,Fox-Wizel Ltd,Consumer Discretionary
+IL,FTAL.TA,Fattal Holdings (1998) Ltd,Consumer Discretionary
+IL,GAD.TA,Gad Dairies Marketing 1992 Ltd.,Consumer Staples
+IL,GAGR.TA,Gaon Group Ltd.,Materials
+IL,GCT.TA,G City Ltd,Real Estate
+IL,GILT.TA,Gilat Satellite Networks Ltd.,Information Technology
+IL,GNRS.TA,Generation Capital Ltd,Financials
+IL,GVYM.TA,Gav-Yam Lands,Real Estate
+IL,HAP.TA,Hadera Paper Ltd.,Materials
+IL,HARL.TA,Harel Insurance Investments & Financial Services Ltd,Financials
+IL,HGG.TA,Hagag Group Real Estate Entrepreneurship Ltd,Real Estate
+IL,HGGE.TA,Hagag,Real Estate
+IL,HIPR.TA,Hiper Global,Information Technology
+IL,HLAN.TA,Hilan Ltd.,Information Technology
+IL,HRON.TA,Hiron-Trade Investments & Industrial Buildings Ltd,Real Estate
+IL,IBI.TA,I.B.I Investment House Ltd.,Financials
+IL,ICHO.TA,Israel Canada Hotels Ltd,Consumer Discretionary
+IL,ICL.TA,ICL Group Ltd,Materials
+IL,IDIN.TA,I.D.I. Insurance Company Ltd.,Financials
+IL,IES.TA,I.E.S Holdings Ltd,Real Estate
+IL,ILCO.TA,Israel Corporation Ltd,Materials
+IL,ILDC.TA,The Israel Land Development Company Ltd.,Real Estate
+IL,INRM.TA,Inrom Construction Industries Ltd,Materials
+IL,ISCD.TA,Isracard Ltd.,Financials
+IL,ISCN.TA,Israel Canada (T.R) Ltd,Real Estate
+IL,ISHI.TA,Israel Shipyards Industries Ltd,Industrials
+IL,ISHO.TA,Isras Holdings Ltd,Real Estate
+IL,ISRA.TA,Isramco Negev 2 Limited Partnership,Energy
+IL,ISRO.TA,Isrotel Ltd.,Consumer Discretionary
+IL,ISRS.TA,Isras Investment Company Ltd,Real Estate
+IL,ISTA.TA,Issta Lines Ltd.,Consumer Discretionary
+IL,JBNK.TA,Bank of Jerusalem Ltd.,Financials
+IL,KMDA.TA,Kamada Ltd.,Health Care
+IL,KRUR.TA,Kerur Holdings Ltd.,Consumer Staples
+IL,KSTN.TA,Keystone REIT Ltd.,Real Estate
+IL,LAHAV.TA,Lahav LR Real Estate Ltd,Real Estate
+IL,LAPD.TA,Lapidoth Capital Ltd,Energy
+IL,LBRA.TA,Libra Insurance Company Ltd,Financials
+IL,LEVI.TA,Meshulam Levinstein Contracting & Engineering Ltd.,Industrials
+IL,LUMI.TA,Bank Leumi le- Israel B.M.,Financials
+IL,LURO.TA,Luzon Ronson N.v,Real Estate
+IL,LUZN.TA,Amos Luzon Development and Energy Group Ltd,Industrials
+IL,MAXO.TA,Max Stock Ltd.,Consumer Discretionary
+IL,MDTR.TA,Mediterranean Towers Ltd.,Real Estate
+IL,MEDN.TA,Mehadrin Ltd.,Consumer Staples
+IL,MGDL.TA,Migdal Insurance and Financial Holdings Ltd.,Financials
+IL,MGOR.TA,Mega Or Holdings Ltd,Real Estate
+IL,MGRT.TA,Megureit Israel Ltd,Real Estate
+IL,MISH.TA,Mivtach Shamir Holdings Ltd,Financials
+IL,MLSR.TA,Melisron Ltd.,Real Estate
+IL,MLTH.TA,Malam-Team Holdings Ltd,Information Technology
+IL,MMHD.TA,Menora Mivtachim Holdings Ltd,Financials
+IL,MNIF.TA,"Menif Financial Services, Ltd.",Financials
+IL,MNRT.TA,Menivim - The New Reit Ltd,Real Estate
+IL,MNRV.TA,Minrav Group Ltd,Industrials
+IL,MPP.TA,More Provident Funds Ltd,Financials
+IL,MRIN.TA,Y.D. More Investments Ltd,Financials
+IL,MSKE.TA,Meshek Energy - Renewable Energies Ltd.,Utilities
+IL,MTAV.TA,Meitav Investment House Ltd,Financials
+IL,MTRX.TA,Matrix IT Ltd.,Information Technology
+IL,MVNE.TA,Mivne Real Estate (K.D) Ltd,Real Estate
+IL,MZTF.TA,Mizrahi Tefahot Bank Ltd.,Financials
+IL,NAWI.TA,Nawi Brothers Group Ltd,Financials
+IL,NFTA.TA,Naphtha Israel Petroleum Corp. Ltd.,Energy
+IL,NICE.TA,NICE Ltd.,Information Technology
+IL,NOFR.TA,O.Y. Nofar Energy Ltd,Utilities
+IL,NTML.TA,Neto Malinda Trading Ltd.,Consumer Staples
+IL,NVMI.TA,Nova Measuring Instruments Ltd.,Information Technology
+IL,NVPT.TA,"Navitas Petroleum, Limited Partnership",Energy
+IL,NWMD.TA,NewMed Energy - Limited Partnership,Energy
+IL,NXSN.TA,Next Vision Stabilized Systems,Information Technology
+IL,NYAX.TA,Nayax,Financials
+IL,OMCN.TA,Omer Construction And Engineering Ltd,Industrials
+IL,ONE.TA,One Software Technologies Ltd,Information Technology
+IL,OPCE.TA,OPC Energy Ltd.,Utilities
+IL,ORL.TA,Oil Refineries Ltd.,Energy
+IL,ORON.TA,Oron Group Investments & Holdings Ltd,Industrials
+IL,PAZ.TA,Paz Retail And Energy Ltd,Energy
+IL,PCBT.TA,P.C.B. Technologies Ltd,Information Technology
+IL,PERI.TA,Perion Network Ltd.,Communication Services
+IL,PHOE.TA,The Phoenix Holdings Ltd.,Financials
+IL,PLRM.TA,Palram Industries (1990) Ltd,Industrials
+IL,PLSN.TA,Plasson Industries Ltd,Consumer Discretionary
+IL,POLI.TA,Bank Hapoalim B.M.,Financials
+IL,PRDM.TA,Prodalim Investments Ltd,Consumer Staples
+IL,PRIM.TA,Prime Energy P.E. Ltd,Utilities
+IL,PRSK.TA,Prashkovsky Investments and Construction Ltd.,Real Estate
+IL,PRTC.TA,Priortech Ltd,Information Technology
+IL,PTBL.TA,Property & Building Corp. Ltd.,Real Estate
+IL,PTNR.TA,Partner Communications Company Ltd.,Communication Services
+IL,QLTU.TA,Qualitau Ltd,Information Technology
+IL,RAFA.TA,Rafa Laboratories Ltd.,Health Care
+IL,RATI.TA,Ratio Energies - Limited Partnership,Energy
+IL,RIT1.TA,Reit 1 Ltd,Real Estate
+IL,RLRE.TA,Rami Levy Shekma Real Estate Ltd.,Consumer Staples
+IL,RMLI.TA,Rami Levi Chain Stores Hashikma Marketing 2006 Ltd,Consumer Staples
+IL,RMON.TA,Rimon Consulting & Management Services Ltd.,Industrials
+IL,ROTS.TA,Rotshtein Realestate Ltd,Consumer Discretionary
+IL,RPAC.TA,Rapac Communication & Infrastructure Ltd,Information Technology
+IL,RPCE.TA,Rapac Energy Ltd.,Utilities
+IL,RPOL.TA,RP Optical Lab,Information Technology
+IL,SAE.TA,Shufersal Ltd.,Consumer Staples
+IL,SANO1.TA,Sano Bruno's Enterprises Ltd,Consumer Staples
+IL,SBEN.TA,Shikun & Binui Energy Ltd,Utilities
+IL,SCOP.TA,Scope Metals Group Ltd.,Industrials
+IL,SKBN.TA,Shikun & Binui Ltd.,Industrials
+IL,SLARL.TA,Sella Capital Real Estate Ltd.,Real Estate
+IL,SMSH.TA,Smart Shooter Ltd.,Industrials
+IL,SMT.TA,Summit Real Estate Holdings Ltd.,Real Estate
+IL,SOFW.TA,SofWave Medical Ltd.,Health Care
+IL,SOLR.TA,Solaer Renewable Energies Ltd,Utilities
+IL,SPEN.TA,Shapir Engineering and Industry Ltd,Industrials
+IL,STRS.TA,Strauss Group Ltd.,Consumer Staples
+IL,SUGT.TA,Sugat Group Ltd.,Consumer Staples
+IL,TASE.TA,The Tel-Aviv Stock Exchange Ltd.,Financials
+IL,TDHR.TA,Tidhar Group Ltd.,Real Estate
+IL,TDRN.TA,Tadiran Group Ltd,Industrials
+IL,TEVA.TA,Teva Pharmaceutical Industries Limited,Health Care
+IL,TLSY.TA,Telsys Ltd.,Information Technology
+IL,TMRP.TA,Tamar Petroleum Ltd,Energy
+IL,TPGM.TA,TopGum Industries Ltd.,Consumer Staples
+IL,TRLT.TA,Tera Light,Utilities
+IL,TRPZ.TA,Turpaz Industries Ltd,Materials
+IL,TRX.TA,Terminal X Online Ltd.,Consumer Discretionary
+IL,TSEM.TA,Tower Semiconductor Ltd,Information Technology
+IL,TTAM.TA,Tiv Taam Holdings 1 Ltd.,Consumer Staples
+IL,UNMI.TA,Universal Motors Israel Ltd.,Consumer Discretionary
+IL,URBC.TA,Urbanica (palo) Retail Ltd.,Consumer Discretionary
+IL,VILR.TA,Villar International Ltd.,Real Estate
+IL,VRDS.TA,Veridis Environment,Industrials
+IL,WESR.TA,Wesure Global Tech Ltd,Financials
+IL,WILC.TA,G. Willi-Food International Ltd.,Consumer Staples
+IL,YHNF.TA,M.Yochananof and Sons (1988) Ltd,Consumer Staples
+IL,ZPRS.TA,Zephyrus Wing Energies,Utilities
+JP,1332.T,Nissui Corporation,Consumer Staples
+JP,141A.T,"TRIAL Holdings,Inc.",Consumer Staples
+JP,1605.T,Inpex Corporation,Energy
+JP,1662.T,"Japan Petroleum Exploration Co.,Ltd.",Energy
+JP,1721.T,COMSYS Holdings Corporation,Industrials
+JP,1801.T,Taisei Corporation,Industrials
+JP,1802.T,Obayashi Corp.,Industrials
+JP,1803.T,Shimizu Corporation,Industrials
+JP,1808.T,HASEKO Corporation,Consumer Discretionary
+JP,1812.T,Kajima Corporation,Industrials
+JP,1860.T,Toda Corporation,Industrials
+JP,1878.T,"Daito Trust Construction Co.,Ltd.",Real Estate
+JP,1893.T,"Penta-Ocean Construction Co., Ltd.",Industrials
+JP,1911.T,"Sumitomo Forestry Co., Ltd.",Consumer Discretionary
+JP,1925.T,"Daiwa House Industry Co.,Ltd.",Real Estate
+JP,1928.T,"Sekisui House, Ltd.",Consumer Discretionary
+JP,1942.T,"Kandenko Co.,Ltd.",Industrials
+JP,1944.T,Kinden Corporation,Industrials
+JP,1951.T,Kyowa Exeo Corporation,Industrials
+JP,1959.T,Kraftia Corporation,Industrials
+JP,1961.T,"Sanki Engineering Co., Ltd.",Industrials
+JP,1963.T,JGC Holdings Corporation,Industrials
+JP,1969.T,"Takasago Thermal Engineering Co., Ltd.",Industrials
+JP,1980.T,Dai-Dan Co.,Industrials
+JP,2002.T,Nisshin Seifun Group Inc.,Consumer Staples
+JP,2181.T,"Persol Holdings Co., Ltd.",Industrials
+JP,2212.T,"Yamazaki Baking Co., Ltd.",Consumer Staples
+JP,2222.T,"Kotobuki Spirits Co., Ltd.",Consumer Staples
+JP,2229.T,"Calbee, Inc.",Consumer Staples
+JP,2264.T,"Morinaga Milk Industry Co., Ltd.",Consumer Staples
+JP,2267.T,"Yakult Honsha Co.,Ltd.",Consumer Staples
+JP,2269.T,"Meiji Holdings Co., Ltd.",Consumer Staples
+JP,2282.T,NH Foods Ltd.,Consumer Staples
+JP,2327.T,NS Solutions Corp,Information Technology
+JP,2331.T,"Alsok Co.,ltd.",Industrials
+JP,2371.T,"Kakaku.com, Inc.",Communication Services
+JP,2413.T,"M3, Inc.",Health Care
+JP,2433.T,Hakuhodo DY Holdings Inc,Communication Services
+JP,2501.T,Sapporo Holdings Limited,Consumer Staples
+JP,2502.T,Asahi Group Holdings Ltd,Consumer Staples
+JP,2503.T,"Kirin Holdings Company, Limited",Consumer Staples
+JP,2531.T,Takara Holdings Inc.,Consumer Staples
+JP,2579.T,Coca-Cola Bottlers Japan Holdings Inc.,Consumer Staples
+JP,2587.T,Suntory Beverage & Food Limited,Consumer Staples
+JP,2593.T,"Ito En, Ltd.",Consumer Staples
+JP,2607.T,Fuji Oil Holdings Inc.,Consumer Staples
+JP,2670.T,ABC-Mart Inc,Consumer Discretionary
+JP,268A.T,Rigaku Holdings Corp,Information Technology
+JP,2702.T,"McDonald's Holdings Company(Japan),Ltd.",Consumer Discretionary
+JP,2768.T,Sojitz Corporation,Industrials
+JP,2784.T,Alfresa Holdings Corporation,Health Care
+JP,2801.T,Kikkoman Corp.,Consumer Staples
+JP,2802.T,"Ajinomoto Co., Inc.",Consumer Staples
+JP,2809.T,Kewpie Corporation,Consumer Staples
+JP,2810.T,House Foods Group Inc,Consumer Staples
+JP,285A.T,Kioxia Holdings Corp.,Information Technology
+JP,2871.T,Nichirei Corporation,Consumer Staples
+JP,2875.T,"Toyo Suisan Kaisha, Ltd.",Consumer Staples
+JP,2897.T,"Nissin Foods Holdings Co.,Ltd.",Consumer Staples
+JP,2914.T,Japan Tobacco Inc.,Consumer Staples
+JP,3003.T,"Hulic Co., Ltd.",Real Estate
+JP,3038.T,"Kobe Bussan Co., Ltd.",Consumer Staples
+JP,3064.T,"MonotaRO Co., Ltd.",Industrials
+JP,3086.T,"J.FRONT RETAILING Co.,Ltd.",Consumer Discretionary
+JP,3088.T,MatsukiyoCocokara & Co.,Consumer Staples
+JP,3092.T,"ZOZO, Inc.",Consumer Discretionary
+JP,3099.T,Isetan Mitsukoshi Holdings Ltd.,Consumer Discretionary
+JP,3105.T,Nisshinbo Holdings Inc.,Industrials
+JP,3110.T,"Nitto Boseki Co., Ltd.",Industrials
+JP,3116.T,Toyota Boshoku Corp.,Consumer Discretionary
+JP,3132.T,"Macnica Fuji Electronics Holdings, Inc.",Information Technology
+JP,3197.T,"Skylark Holdings Co., Ltd.",Consumer Discretionary
+JP,3231.T,"Nomura Real Estate Holdings, Inc.",Real Estate
+JP,3269.T,Advance Residence Investment Corporation,Real Estate
+JP,3281.T,GLP J-REIT,Real Estate
+JP,3283.T,"Nippon Prologis REIT, Inc.",Real Estate
+JP,3288.T,"Open House Group Co.,Ltd.",Real Estate
+JP,3289.T,Tokyu Fudosan Holdings Corporation,Real Estate
+JP,3291.T,"Iida Group Holdings Co., Ltd.",Consumer Discretionary
+JP,3349.T,Cosmos Pharmaceutical Corp,Consumer Staples
+JP,3350.T,Metaplanet Inc,Consumer Discretionary
+JP,3382.T,"Seven & i Holdings Co.,Ltd.",Consumer Staples
+JP,3387.T,create restaurants holdings inc.,Consumer Discretionary
+JP,3391.T,Tsuruha Holdings Inc.,Health Care
+JP,3397.T,TORIDOLL Holdings Corporation,Consumer Discretionary
+JP,3401.T,Teijin Limited,Materials
+JP,3402.T,"Toray Industries, Inc.",Materials
+JP,3405.T,"Kuraray Co., Ltd.",Materials
+JP,3407.T,Asahi Kasei Corporation,Materials
+JP,3436.T,Sumco Corporation,Information Technology
+JP,3549.T,"Kusuri No Aoki Holdings Co., Ltd.",Health Care
+JP,3563.T,Food & Life Companies Ltd.,Consumer Discretionary
+JP,3626.T,TISI Inc.,Information Technology
+JP,3635.T,"Koei Tecmo Holdings Co., Ltd.",Communication Services
+JP,3659.T,"NEXON Co., Ltd.",Communication Services
+JP,3769.T,GMO Payment Gateway,Information Technology
+JP,3774.T,Internet Initiative Japan Inc.,Communication Services
+JP,3861.T,Oji Holdings Corporation,Materials
+JP,3923.T,"Rakus Co., Ltd.",Information Technology
+JP,3941.T,"Rengo Co., Ltd.",Materials
+JP,3994.T,"Money Forward,Inc.",Information Technology
+JP,4004.T,Resonac Holdings Corporation,Materials
+JP,4005.T,Sumitomo Chemical,Materials
+JP,4021.T,Nissan Chemical Corporation,Materials
+JP,4042.T,Tosoh Corporation,Materials
+JP,4062.T,Ibiden Co. Ltd.,Information Technology
+JP,4063.T,Shin-Etsu Chemical,Materials
+JP,4088.T,Air Water Inc.,Materials
+JP,4091.T,Nippon Sanso Holdings Corp.,Materials
+JP,4114.T,"Nippon Shokubai Co., Ltd.",Materials
+JP,4118.T,Kaneka Corporation,Materials
+JP,4151.T,"Kyowa Kirin Co., Ltd.",Health Care
+JP,417A.T,Blue Zones Holdings Co Ltd,Consumer Staples
+JP,4182.T,"Mitsubishi Gas Chemical Company,Inc.",Materials
+JP,4183.T,Mitsui Chemicals,Materials
+JP,4186.T,"Tokyo Ohka Kogyo Co., Ltd.",Information Technology
+JP,4188.T,Mitsubishi Chemical Group Corporation,Materials
+JP,4194.T,"Visional, Inc.",Communication Services
+JP,4202.T,Daicel Corporation,Materials
+JP,4203.T,Sumitomo Bakelite Company Limited,Materials
+JP,4204.T,"Sekisui Chemical Co., Ltd.",Industrials
+JP,4205.T,Zeon Corporation,Materials
+JP,4208.T,"Ube Industries, Ltd.",Materials
+JP,429A.T,Tekscend Photomask Corp.,Information Technology
+JP,4307.T,"Nomura Research Institute, Ltd.",Information Technology
+JP,4324.T,Dentsu Group Inc.,Communication Services
+JP,4368.T,"Fuso Chemical Co.,Ltd.",Materials
+JP,4385.T,"Mercari, Inc.",Consumer Discretionary
+JP,4401.T,Adeka Corporation,Materials
+JP,4403.T,NOF Corporation,Materials
+JP,4452.T,Kao Corporation,Consumer Staples
+JP,4502.T,Takeda Pharmaceutical Co. Ltd.,Health Care
+JP,4503.T,Astellas Pharma Inc.,Health Care
+JP,4506.T,"Sumitomo Dainippon Pharma Co., Ltd.",Health Care
+JP,4507.T,"Shionogi & Co., Ltd.",Health Care
+JP,4519.T,"Chugai Pharmaceutical Co., Ltd.",Health Care
+JP,4523.T,"Eisai Co., Ltd.",Health Care
+JP,4527.T,"Rohto Pharmaceutical Co.,Ltd.",Consumer Staples
+JP,4528.T,"Ono Pharmaceutical Co., Ltd.",Health Care
+JP,4536.T,"Santen Pharmaceutical Co., Ltd.",Health Care
+JP,4543.T,Terumo Corporation,Health Care
+JP,4568.T,"Daiichi Sankyo Company, Limited",Health Care
+JP,4578.T,"Otsuka Holdings Co., Ltd.",Health Care
+JP,4612.T,"Nippon Paint Holdings Co., Ltd.",Materials
+JP,4613.T,"Kansai Paint Co., Ltd.",Materials
+JP,4626.T,"Taiyo Holdings Co., Ltd.",Materials
+JP,4631.T,DIC Corporation,Materials
+JP,4661.T,"Oriental Land Co., Ltd.",Consumer Discretionary
+JP,4676.T,"Fuji Media Holdings, Inc.",Communication Services
+JP,4680.T,Round One Corporation,Consumer Discretionary
+JP,4681.T,"Resorttrust, Inc.",Consumer Discretionary
+JP,4684.T,"OBIC Co.,Ltd.",Information Technology
+JP,4689.T,LY Corporation,Consumer Discretionary
+JP,4704.T,Trend Micro,Information Technology
+JP,4716.T,Oracle Corporation Japan,Information Technology
+JP,4732.T,"USS Co.,Ltd.",Consumer Discretionary
+JP,4733.T,"OBIC Business Consultants Co., Ltd.",Information Technology
+JP,4751.T,"CyberAgent, Inc.",Communication Services
+JP,4755.T,"Rakuten Group, Inc.",Consumer Discretionary
+JP,4768.T,Otsuka Corporation,Information Technology
+JP,4812.T,Dentsu Soken Inc,Information Technology
+JP,4816.T,"Toei Animation Co.,Ltd.",Communication Services
+JP,4901.T,FUJIFILM Holdings Corporation,Industrials
+JP,4902.T,"Konica Minolta, Inc.",Industrials
+JP,4911.T,"Shiseido Company, Limited",Consumer Staples
+JP,4912.T,Lion Corporation,Consumer Staples
+JP,4966.T,"C.Uyemura & Co.,Ltd.",Materials
+JP,4967.T,"Kobayashi Pharmaceutical Co., Ltd.",Consumer Staples
+JP,4980.T,Dexerials Corporation,Information Technology
+JP,5016.T,JX Advanced Metals Corp,Materials
+JP,5019.T,"Idemitsu Kosan Co.,Ltd.",Energy
+JP,5020.T,"ENEOS Holdings, Inc.",Energy
+JP,5021.T,"Cosmo Energy Holdings Co., Ltd.",Energy
+JP,5076.T,INFRONEER Holdings Inc,Industrials
+JP,50765.T,Series 1 Bond-Type Class Shares of INFRONEER Holdings Inc.,Industrials
+JP,5101.T,"The Yokohama Rubber Company, Limited",Consumer Discretionary
+JP,5105.T,Toyo Tire Corporation,Consumer Discretionary
+JP,5108.T,Bridgestone Corporation,Consumer Discretionary
+JP,5110.T,Sumitomo Rubber Industries Ltd,Real Estate
+JP,5201.T,AGC Inc.,Materials
+JP,5214.T,"Nippon Electric Glass Co.,Ltd.",Information Technology
+JP,5233.T,Taiheiyo Cement Corporation,Materials
+JP,5301.T,"Tokai Carbon Co., Ltd.",Materials
+JP,5332.T,Toto Ltd.,Industrials
+JP,5333.T,"NGK Insulators, Ltd.",Industrials
+JP,5334.T,"Niterra Co., Ltd.",Consumer Discretionary
+JP,5344.T,"Maruwa Co., Ltd.",Information Technology
+JP,5393.T,Nichias Corporation,Industrials
+JP,5401.T,Nippon Steel Corporation,Materials
+JP,5406.T,"Kobe Steel, Ltd.",Materials
+JP,5411.T,"JFE Holdings, Inc.",Materials
+JP,543A.T,ARCHION Corporation,Consumer Discretionary
+JP,5444.T,"Yamato Kogyo Co., Ltd.",Materials
+JP,5463.T,Maruichi Steel Tube Ltd.,Materials
+JP,5471.T,"Daido Steel Co., Ltd.",Materials
+JP,5631.T,"The Japan Steel Works,Ltd.",Industrials
+JP,5706.T,"Mitsui Mining & Smelting Co., Ltd.",Materials
+JP,5711.T,Mitsubishi Materials Corporation,Materials
+JP,5713.T,"Sumitomo Metal Mining Co.,Ltd.",Materials
+JP,5714.T,"Dowa Holdings Co., Ltd.",Materials
+JP,5741.T,UACJ Corporation,Materials
+JP,5801.T,"Furukawa Electric Co., Ltd.",Industrials
+JP,5802.T,"Sumitomo Electric Industries,Ltd.",Consumer Discretionary
+JP,5803.T,Fujikura Ltd,Industrials
+JP,5805.T,"SWCC Showa Holdings Co., Ltd.",Industrials
+JP,5830.T,Iyogin Holdings Inc,Financials
+JP,5831.T,Shizuoka Financial Group Inc,Financials
+JP,5832.T,Chugin Financial Group Inc,Financials
+JP,5838.T,Rakuten Bank Ltd,Financials
+JP,5844.T,Kyoto Financial Group Inc,Financials
+JP,5901.T,"Toyo Seikan Group Holdings, Ltd.",Materials
+JP,5929.T,Sanwa Holdings Corporation,Industrials
+JP,5938.T,LIXIL Corporation,Industrials
+JP,5947.T,Rinnai Corporation,Information Technology
+JP,5991.T,"NHK Spring Co., Ltd.",Consumer Discretionary
+JP,6005.T,"Miura Co., Ltd.",Industrials
+JP,6098.T,"Recruit Holdings Co., Ltd.",Industrials
+JP,6113.T,"Amada Co., Ltd.",Industrials
+JP,6134.T,Fuji Corporation,Industrials
+JP,6135.T,"Makino Milling Machine Co., Ltd.",Industrials
+JP,6141.T,"DMG Mori Co., Ltd.",Industrials
+JP,6146.T,DISCO Corp.,Information Technology
+JP,6178.T,"JAPAN POST HOLDINGS Co.,Ltd.",Financials
+JP,6268.T,Nabtesco Corporation,Industrials
+JP,6269.T,"MODEC, Inc.",Energy
+JP,6273.T,SMC Corporation,Industrials
+JP,6301.T,Komatsu Ltd.,Industrials
+JP,6302.T,"Sumitomo Heavy Industries, Ltd.",Industrials
+JP,6305.T,"Hitachi Construction Machinery Co., Ltd.",Industrials
+JP,6323.T,Rorze Corporation,Information Technology
+JP,6324.T,Harmonic Drive Systems Inc.,Industrials
+JP,6326.T,Kubota Corporation,Industrials
+JP,6361.T,Ebara Corporation,Industrials
+JP,6367.T,"Daikin Industries,Ltd.",Industrials
+JP,6368.T,Organo Corporation,Industrials
+JP,6370.T,Kurita Water Industries Ltd.,Industrials
+JP,6383.T,"Daifuku Co., Ltd.",Industrials
+JP,6407.T,CKD Corporation,Industrials
+JP,6417.T,"Sankyo Co., Ltd.",Consumer Discretionary
+JP,6432.T,"Takeuchi Mfg. Co., Ltd.",Industrials
+JP,6448.T,Brother Industries,Industrials
+JP,6454.T,"Max Co., Ltd.",Industrials
+JP,6460.T,Sega Sammy Holdings Inc.,Communication Services
+JP,6465.T,Hoshizaki Corporation,Industrials
+JP,6471.T,NSK Ltd.,Consumer Discretionary
+JP,6473.T,Jtekt Corp.,Consumer Discretionary
+JP,6479.T,MinebeaMitsumi Inc.,Information Technology
+JP,6481.T,"THK Co., Ltd.",Industrials
+JP,6501.T,"Hitachi, Ltd.",Industrials
+JP,6503.T,Mitsubishi Electric Corp.,Industrials
+JP,6504.T,Fuji Electric,Industrials
+JP,6506.T,YASKAWA Electric Corporation,Industrials
+JP,6507.T,"Sinfonia Technology Co.,Ltd.",Industrials
+JP,6508.T,Meidensha Corporation,Industrials
+JP,6525.T,Kokusai Electric,Information Technology
+JP,6526.T,Socionext,Information Technology
+JP,6532.T,"BayCurrent Consulting, Inc.",Industrials
+JP,6586.T,Makita Corporation,Industrials
+JP,6592.T,"Mabuchi Motor Co., Ltd.",Industrials
+JP,6594.T,Nidec Corp.,Industrials
+JP,6622.T,DAIHEN Corporation,Industrials
+JP,6645.T,OMRON Corporation,Information Technology
+JP,6674.T,GS Yuasa Corporation,Industrials
+JP,6701.T,NEC Corporation,Information Technology
+JP,6702.T,Fujitsu Limited,Information Technology
+JP,6723.T,Renesas Electronics Corporation,Information Technology
+JP,6724.T,Seiko Epson Corporation,Information Technology
+JP,6728.T,"ULVAC, Inc.",Information Technology
+JP,6752.T,Panasonic Corporation,Information Technology
+JP,6753.T,Sharp Corporation,Consumer Discretionary
+JP,6754.T,Anritsu Corporation,Information Technology
+JP,6758.T,Sony Group Corporation,Consumer Discretionary
+JP,6762.T,TDK Corporation,Information Technology
+JP,6770.T,"Alps Alpine Co., Ltd.",Information Technology
+JP,6787.T,"Meiko Electronics Co., Ltd.",Information Technology
+JP,6806.T,"Hirose Electric Co.,Ltd.",Information Technology
+JP,6834.T,"SEIKOH GIKEN Co., Ltd.",Information Technology
+JP,6841.T,Yokogawa Electric Corporation,Industrials
+JP,6845.T,Azbil Corporation,Industrials
+JP,6856.T,Horiba Ltd.,Information Technology
+JP,6857.T,Advantest Corporation,Information Technology
+JP,6861.T,Keyence Corporation,Information Technology
+JP,6869.T,Sysmex Corporation,Health Care
+JP,6871.T,"Micronics Japan Co., Ltd.",Information Technology
+JP,6890.T,Ferrotec Holdings Corporation,Information Technology
+JP,6902.T,DENSO Corporation,Consumer Discretionary
+JP,6920.T,Lasertec Corporation,Information Technology
+JP,6923.T,"Stanley Electric Co.,Ltd.",Consumer Discretionary
+JP,6925.T,Ushio Inc.,Industrials
+JP,6951.T,JEOL Ltd.,Information Technology
+JP,6952.T,"Casio Computer Co.,Ltd.",Information Technology
+JP,6954.T,Fanuc Corporation,Industrials
+JP,6960.T,"Fukuda Denshi Co., Ltd.",Health Care
+JP,6963.T,"ROHM Co., Ltd.",Information Technology
+JP,6965.T,Hamamatsu Photonics K.K.,Information Technology
+JP,6971.T,Kyocera Corporation,Information Technology
+JP,6976.T,"Taiyo Yuden Co., Ltd.",Information Technology
+JP,6981.T,"Murata Manufacturing Co., Ltd.",Information Technology
+JP,6988.T,Nitto Denko Corporation,Materials
+JP,7003.T,"MITSUI E&S Co.,Ltd.",Industrials
+JP,7011.T,Mitsubishi Heavy Industries Ltd.,Industrials
+JP,7012.T,"Kawasaki Heavy Industries, Ltd.",Industrials
+JP,7013.T,IHI Corporation,Industrials
+JP,7014.T,"Namura Shipbuilding Co., Ltd.",Industrials
+JP,7164.T,"ZENKOKU HOSHO Co.,Ltd.",Financials
+JP,7167.T,"Mebuki Financial Group, Inc.",Financials
+JP,7173.T,"Tokyo Kiraboshi Financial Group, Inc.",Financials
+JP,7180.T,Kyushu Financial Group Inc,Financials
+JP,7181.T,Japan Post Insurance,Financials
+JP,7182.T,"JAPAN POST BANK Co., Ltd.",Financials
+JP,7186.T,"Concordia Financial Group, Ltd.",Financials
+JP,7189.T,"Nishi-Nippon Financial Holdings,Inc.",Financials
+JP,7201.T,"Nissan Motor Co., Ltd.",Consumer Discretionary
+JP,7202.T,Isuzu Motors Limited,Consumer Discretionary
+JP,7203.T,Toyota Motor Corporation,Consumer Discretionary
+JP,7211.T,Mitsubishi Motors Corporation,Consumer Discretionary
+JP,7259.T,Aisin Corporation,Consumer Discretionary
+JP,7261.T,Mazda Motor Corporation,Consumer Discretionary
+JP,7267.T,"Honda Motor Co., Ltd.",Consumer Discretionary
+JP,7269.T,Suzuki Motor Corporation,Consumer Discretionary
+JP,7270.T,Subaru Corporation,Consumer Discretionary
+JP,7272.T,"Yamaha Motor Co., Ltd.",Consumer Discretionary
+JP,7276.T,"Koito Manufacturing Co., Ltd.",Consumer Discretionary
+JP,7282.T,"Toyoda Gosei Co., Ltd.",Consumer Discretionary
+JP,7309.T,Shimano Inc.,Consumer Discretionary
+JP,7327.T,"Daishi Hokuetsu Financial Group, Inc.",Financials
+JP,7337.T,"Hirogin Holdings, Inc.",Financials
+JP,7380.T,Juroku Financial Group Inc,Financials
+JP,7389.T,Aichi Financial Group Inc,Financials
+JP,7419.T,Nojima Corporation,Consumer Discretionary
+JP,7453.T,"Ryohin Keikaku Co., Ltd.",Consumer Discretionary
+JP,7459.T,MediPal Holdings Corporation,Health Care
+JP,7532.T,Pan Pacific International Holdings Corporation,Consumer Discretionary
+JP,7550.T,"Zensho Holdings Co., Ltd.",Consumer Discretionary
+JP,7564.T,"Workman Co.,Ltd.",Consumer Discretionary
+JP,7581.T,"Saizeriya Co.,Ltd.",Consumer Discretionary
+JP,7649.T,"Sugi Holdings Co.,Ltd.",Consumer Staples
+JP,7701.T,Shimadzu Corporation,Information Technology
+JP,7729.T,"Tokyo Seimitsu Co., Ltd.",Information Technology
+JP,7731.T,Nikon Corporation,Consumer Discretionary
+JP,7733.T,Olympus Corporation,Health Care
+JP,7735.T,"Screen Holdings Co., Ltd",Information Technology
+JP,7741.T,HOYA Corporation,Health Care
+JP,7747.T,"Asahi Intecc Co., Ltd.",Health Care
+JP,7751.T,Canon Inc.,Information Technology
+JP,7752.T,"Ricoh Company, Ltd.",Industrials
+JP,7762.T,"Citizen Watch Co, Ltd.",Consumer Discretionary
+JP,7806.T,"MTG Co.,Ltd.",Consumer Staples
+JP,7832.T,BANDAI NAMCO Holdings Inc.,Consumer Discretionary
+JP,7867.T,"TOMY Company, Ltd.",Consumer Discretionary
+JP,7911.T,"Toppan Printing Co., Ltd.",Industrials
+JP,7912.T,"Dai Nippon Printing Co.,Ltd.",Industrials
+JP,7936.T,ASICS Corporation,Consumer Discretionary
+JP,7951.T,Yamaha Corporation,Consumer Discretionary
+JP,7966.T,LINTEC Corporation,Materials
+JP,7974.T,"Nintendo Co., Ltd.",Communication Services
+JP,7984.T,"Kokuyo Co., Ltd.",Industrials
+JP,7988.T,Nifco Inc.,Consumer Discretionary
+JP,8001.T,ITOCHU Corporation,Industrials
+JP,8002.T,Marubeni Corporation,Industrials
+JP,8012.T,"Nagase & Co., Ltd.",Materials
+JP,8015.T,Toyota Tsusho Corp.,Industrials
+JP,8020.T,Kanematsu Corporation,Information Technology
+JP,8022.T,Mizuno Corporation,Consumer Discretionary
+JP,8031.T,"Mitsui & Co., Ltd.",Industrials
+JP,8035.T,Tokyo Electron Limited,Information Technology
+JP,8050.T,Seiko Group Corp,Consumer Discretionary
+JP,8053.T,Sumitomo Corporation,Industrials
+JP,8056.T,Biprogy Inc.,Information Technology
+JP,8058.T,Mitsubishi Corporation,Industrials
+JP,8060.T,Canon Marketing Japan Inc.,Information Technology
+JP,8078.T,"Hanwa Co., Ltd.",Industrials
+JP,8088.T,IWATANI Corporation,Industrials
+JP,8113.T,Unicharm Corporation,Consumer Staples
+JP,8136.T,Sanrio Co. Ltd.,Consumer Discretionary
+JP,8227.T,"SHIMAMURA Co., Ltd.",Consumer Discretionary
+JP,8233.T,"Takashimaya Company, Limited",Consumer Discretionary
+JP,8242.T,H2O Retailing Corporation,Consumer Discretionary
+JP,8252.T,"Marui Group Co., Ltd.",Financials
+JP,8253.T,"Credit Saison Co., Ltd.",Financials
+JP,8267.T,"Aeon Co., Ltd.",Consumer Discretionary
+JP,8303.T,"Shinsei Bank, Limited",Financials
+JP,8304.T,"Aozora Bank, Ltd.",Financials
+JP,8306.T,"Mitsubishi UFJ Financial Group, Inc.",Financials
+JP,8308.T,"Resona Holdings, Inc.",Financials
+JP,8309.T,"Sumitomo Mitsui Trust Group,Inc.",Financials
+JP,8316.T,"Sumitomo Mitsui Financial Group,Inc.",Financials
+JP,8331.T,"The Chiba Bank, Ltd.",Financials
+JP,8334.T,"The Gunma Bank, Ltd.",Financials
+JP,8341.T,77 Bank Ltd/The,Financials
+JP,8354.T,"Fukuoka Financial Group, Inc.",Financials
+JP,8358.T,Suruga Bank Ltd.,Financials
+JP,8359.T,"The Hachijuni Bank, Ltd.",Financials
+JP,8361.T,"The Ogaki Kyoritsu Bank, Ltd.",Financials
+JP,8366.T,"The Shiga Bank, Ltd.",Financials
+JP,8367.T,"The Nanto Bank, Ltd.",Financials
+JP,8368.T,"The Hyakugo Bank, Ltd.",Financials
+JP,8370.T,"The Kiyo Bank, Ltd.",Financials
+JP,8377.T,"Hokuhoku Financial Group, Inc.",Financials
+JP,8381.T,"The San-in Godo Bank,Ltd.",Financials
+JP,8386.T,"The Hyakujushi Bank, Ltd.",Financials
+JP,8388.T,Awa Bank Ltd/The,Financials
+JP,8410.T,"Seven Bank,Ltd.",Financials
+JP,8411.T,"Mizuho Financial Group, Inc.",Financials
+JP,8418.T,"Yamaguchi Financial Group, Inc.",Financials
+JP,8421.T,Shinkin Central Bank,Financials
+JP,8424.T,"Fuyo General Lease Co., Ltd.",Industrials
+JP,8425.T,"Mizuho Leasing Company, Limited",Financials
+JP,8439.T,Tokyo Century Corp,Financials
+JP,8473.T,"SBI Holdings,Inc.",Financials
+JP,8522.T,"The Bank of Nagoya, Ltd.",Financials
+JP,8524.T,"North Pacific Bank,Ltd.",Financials
+JP,8544.T,"The Keiyo Bank, Ltd.",Financials
+JP,8570.T,AEON Financial Service Co Ltd,Financials
+JP,8572.T,"Acom Co., Ltd.",Financials
+JP,8591.T,ORIX Corp.,Financials
+JP,8593.T,Mitsubishi HC Capital Inc,Financials
+JP,8601.T,Daiwa Securities Group Inc.,Financials
+JP,8604.T,"Nomura Holdings, Inc.",Financials
+JP,8630.T,"Sompo Holdings, Inc.",Financials
+JP,8697.T,Japan Exchange,Financials
+JP,8714.T,"Senshu Ikeda Holdings, Inc.",Financials
+JP,8725.T,"MS&AD Insurance Group Holdings,Inc.",Financials
+JP,8729.T,Sony Financial Group Inc,Financials
+JP,8750.T,Dai-ichi Life,Financials
+JP,8766.T,"Tokio Marine Holdings, Inc.",Financials
+JP,8795.T,T&D Holdings,Financials
+JP,8801.T,"Mitsui Fudosan Co., Ltd.",Real Estate
+JP,8802.T,Mitsubishi Estate,Real Estate
+JP,8804.T,"Tokyo Tatemono Co., Ltd.",Real Estate
+JP,8830.T,"Sumitomo Realty & Development Co.,Ltd.",Real Estate
+JP,8848.T,Leopalace21 Corporation,Real Estate
+JP,8876.T,"Relo Group, Inc.",Industrials
+JP,8952.T,Japan Real Estate Investment,Real Estate
+JP,8954.T,ORIX JREIT Inc.,Real Estate
+JP,8955.T,Japan Prime Realty Investment Corp,Real Estate
+JP,8960.T,United Urban Investment Corp,Real Estate
+JP,8963.T,Invincible Investment Corporation,Real Estate
+JP,8972.T,KDX Realty Investment Corporation,Real Estate
+JP,8984.T,Daiwa House REIT Investment Corporation,Real Estate
+JP,8985.T,Japan Hotel REIT Investment Corp,Real Estate
+JP,9001.T,"Tobu Railway Co., Ltd.",Industrials
+JP,9005.T,Tokyu Corporation,Industrials
+JP,9006.T,Keikyu Corporation,Industrials
+JP,9007.T,"Odakyu Electric Railway Co., Ltd.",Industrials
+JP,9008.T,Keio Corporation,Industrials
+JP,9009.T,"Keisei Electric Railway Co., Ltd.",Industrials
+JP,9020.T,East Japan Railway Company,Industrials
+JP,9021.T,West Japan Railway,Industrials
+JP,9022.T,Central Japan Railway Company,Industrials
+JP,9023.T,Tokyo Metro,Industrials
+JP,9024.T,Seibu Holdings Inc.,Industrials
+JP,9041.T,"Kintetsu Group Holdings Co.,Ltd.",Industrials
+JP,9042.T,"Hankyu Hanshin Holdings, Inc.",Industrials
+JP,9044.T,"Nankai Electric Railway Co., Ltd.",Industrials
+JP,9048.T,"Nagoya Railroad Co., Ltd.",Industrials
+JP,9064.T,"Yamato Holdings Co., Ltd.",Industrials
+JP,9065.T,Sankyu Inc.,Industrials
+JP,9069.T,"SENKO Group Holdings Co., Ltd.",Industrials
+JP,9072.T,"Nikkon Holdings Co., Ltd.",Industrials
+JP,9076.T,"Seino Holdings Co., Ltd.",Industrials
+JP,9101.T,Nippon Yusen Kabushiki Kaisha,Industrials
+JP,9104.T,"Mitsui O.S.K. Lines, Ltd.",Industrials
+JP,9107.T,"Kawasaki Kisen Kaisha, Ltd.",Industrials
+JP,9142.T,Kyushu Railway Company,Industrials
+JP,9143.T,SG Holdings,Industrials
+JP,9147.T,"Nippon Express Holdings,Inc.",Industrials
+JP,9201.T,"Japan Airlines Co.,Ltd.",Industrials
+JP,92015.T,"Series 1 Bond-Type Class Shares of Japan Airlines Co.,Ltd.",Industrials
+JP,9202.T,ANA Holdings Inc.,Industrials
+JP,9301.T,Mitsubishi Logistics Corporation,Industrials
+JP,9336.T,Daiei Kankyo,Industrials
+JP,9364.T,"Kamigumi Co., Ltd.",Industrials
+JP,9401.T,"TBS Holdings,Inc.",Communication Services
+JP,9404.T,"Nippon Television Holdings,Inc.",Communication Services
+JP,9412.T,SKY Perfect JSAT Holdings Inc.,Communication Services
+JP,9418.T,"U-NEXT HOLDINGS Co.,Ltd.",Communication Services
+JP,9432.T,"NTT, Inc.",Communication Services
+JP,9433.T,KDDI Corporation,Communication Services
+JP,9434.T,SoftBank Corp.,Communication Services
+JP,9435.T,"Hikari Tsushin, Inc.",Industrials
+JP,9436.T,Okinawa Cellular Telephone Company,Communication Services
+JP,9449.T,"GMO internet group,Inc.",Communication Services
+JP,9468.T,Kadokawa Corporation,Communication Services
+JP,9501.T,"Tokyo Electric Power Company Holdings, Incorporated",Utilities
+JP,9502.T,"Chubu Electric Power Company,Incorporated",Utilities
+JP,9503.T,"The Kansai Electric Power Company, Incorporated",Utilities
+JP,9504.T,"The Chugoku Electric Power Co., Inc.",Utilities
+JP,9506.T,"Tohoku Electric Power Company, Incorporated",Utilities
+JP,9507.T,"Shikoku Electric Power Company, Incorporated",Utilities
+JP,9513.T,"Electric Power Development Co.,Ltd.",Materials
+JP,9531.T,"Tokyo Gas Co., Ltd.",Utilities
+JP,9532.T,"Osaka Gas Co., Ltd.",Utilities
+JP,9533.T,Toho Gas Co Ltd,Utilities
+JP,9602.T,"Toho Co., Ltd.",Communication Services
+JP,9605.T,"Toei Company, Ltd.",Communication Services
+JP,9684.T,"Square Enix Holdings Co., Ltd.",Communication Services
+JP,9697.T,"Capcom Co., Ltd.",Communication Services
+JP,9706.T,"Japan Airport Terminal Co., Ltd.",Industrials
+JP,9735.T,"SECOM Co., Ltd.",Industrials
+JP,9766.T,Konami Holdings Corporation,Communication Services
+JP,9831.T,"Yamada Holdings Co., Ltd.",Consumer Discretionary
+JP,9843.T,"Nitori Holdings Co., Ltd.",Consumer Discretionary
+JP,9934.T,"Inaba Denki Sangyo Co.,Ltd.",Industrials
+JP,9962.T,MISUMI Group Inc.,Industrials
+JP,9983.T,"Fast Retailing Co., Ltd.",Consumer Discretionary
+JP,9984.T,SoftBank Group Corp.,Communication Services
+JP,9987.T,"Suzuken Co., Ltd.",Health Care
+JP,9989.T,"Sundrug Co.,Ltd.",Health Care
+KR,000080.KS,"HITEJINRO Co., Ltd.",Consumer Staples
+KR,000100.KS,Yuhan Corporation,Health Care
+KR,000120.KS,CJ Logistics Corporation,Industrials
+KR,000150.KS,Doosan Corporation,Industrials
+KR,000210.KS,DL Holdings Co. Ltd.,Materials
+KR,000240.KS,"Hankook & Company Co., Ltd.",Consumer Discretionary
+KR,000270.KS,Kia Corporation,Consumer Discretionary
+KR,000370.KS,"Hanwha General Insurance Co., Ltd.",Financials
+KR,000400.KS,"Lotte Non - Life Insurance Co., Ltd.",Financials
+KR,000500.KS,"GAON CABLE Co., Ltd.",Information Technology
+KR,000640.KS,"Dong-A Socio Holdings Co., Ltd.",Health Care
+KR,000660.KS,SK hynix Inc.,Information Technology
+KR,000670.KS,Young Poong Corporation,Materials
+KR,000720.KS,"Hyundai Engineering & Construction Co.,Ltd.",Industrials
+KR,000810.KS,"Samsung Fire & Marine Insurance Co., Ltd.",Financials
+KR,000880.KS,Hanwha Corporation,Industrials
+KR,000990.KS,"DB Hitek Co., Ltd.",Information Technology
+KR,001040.KS,CJ Corporation,Industrials
+KR,001060.KS,JW Pharmaceutical Corporation,Health Care
+KR,001120.KS,LX International Corp.,Industrials
+KR,001275.KS,"BOOKOOK Securities Co., Ltd.",Financials
+KR,001430.KS,SeAH Besteel Corporation,Materials
+KR,001440.KS,"Taihan Cable & Solution Co., Ltd.",Industrials
+KR,001450.KS,"Hyundai Marine & Fire Insurance Co., Ltd.",Financials
+KR,001500.KS,"Hyundai Motor Securities Co., Ltd.",Financials
+KR,001510.KS,"SK Securities Co., Ltd.",Financials
+KR,001527.KS,Tongyang Inc.,Materials
+KR,001530.KS,Di Dong Il Corporation,Consumer Discretionary
+KR,001680.KS,Daesang Corporation,Consumer Staples
+KR,001720.KS,"Shinyoung Securities Co., Ltd.",Financials
+KR,001740.KS,SK Networks Company Limited,Industrials
+KR,001800.KS,ORION Holdings Corp.,Consumer Staples
+KR,001820.KS,"SAMWHA CAPACITOR Co.,LTD",Information Technology
+KR,002240.KS,Kiswire Ltd.,Materials
+KR,002350.KS,Nexen Tire Corporation,Consumer Discretionary
+KR,002380.KS,KCC Corporation,Materials
+KR,002790.KS,AMOREPACIFIC Group,Consumer Staples
+KR,002840.KS,"Miwon Commercial Co., Ltd.",Materials
+KR,002960.KS,"Hankook Shell Oil Co.,Ltd.",Energy
+KR,002990.KS,"KUMHO Engineering & Construction Co., Ltd.",Industrials
+KR,003000.KS,"Bukwang Pharmaceutical Co., Ltd.",Health Care
+KR,003030.KS,SeAH Steel Holdings Corporation,Materials
+KR,003090.KS,"Daewoong Co., Ltd.",Health Care
+KR,003160.KS,D.I Corporation,Information Technology
+KR,003230.KS,"Samyang Foods Co., Ltd.",Consumer Staples
+KR,003240.KS,"Taekwang Industrial Co., Ltd.",Materials
+KR,003300.KS,"Hanil Holdings Co., Ltd.",Materials
+KR,003470.KS,"Yuanta Securities Korea Co., Ltd.",Financials
+KR,003490.KS,"Korean Air Lines Co., Ltd.",Industrials
+KR,003530.KS,"Hanwha Investment & Securities Co., Ltd.",Financials
+KR,003540.KS,"Daishin Securities Co., Ltd.",Financials
+KR,003550.KS,LG Corp.,Consumer Discretionary
+KR,003570.KS,"Snt Dynamics Co.,Ltd.",Industrials
+KR,003620.KS,KG Mobility Corp.,Consumer Discretionary
+KR,003670.KS,"Posco Future M Co., Ltd.",Materials
+KR,003690.KS,Korean Reinsurance Company,Financials
+KR,003850.KS,"Boryung Pharmaceutical Co., Ltd.",Health Care
+KR,004000.KS,"LOTTE Fine Chemical Co., Ltd.",Materials
+KR,004020.KS,Hyundai Steel Company,Materials
+KR,004170.KS,Shinsegae Inc.,Consumer Discretionary
+KR,004370.KS,"Nongshim Co., Ltd.",Consumer Staples
+KR,004490.KS,"Sebang Global Battery Co., Ltd.",Industrials
+KR,004690.KS,"Samchully Co.,Ltd",Utilities
+KR,004710.KS,"Hansol Technics Co., LTD.",Information Technology
+KR,004800.KS,Hyosung Corporation,Industrials
+KR,004990.KS,LOTTE Corporation,Consumer Staples
+KR,005070.KS,"Cosmo Advanced Materials & Technology Co., Ltd.",Materials
+KR,005090.KS,"SGC Energy Co.,Ltd.",Utilities
+KR,005180.KS,"Binggrae Co., Ltd.",Consumer Staples
+KR,005250.KS,GC Corp.,Health Care
+KR,005300.KS,"Lotte Chilsung Beverage Co.,Ltd.",Consumer Staples
+KR,005380.KS,Hyundai Motor Company,Consumer Discretionary
+KR,005420.KS,"Cosmo Chemical Co., Ltd.",Materials
+KR,005440.KS,"Hyundai G.F. Holdings Co., Ltd.",Consumer Staples
+KR,005490.KS,POSCO Holdings Inc.,Materials
+KR,005690.KS,"Pharmicell Co., Ltd.",Health Care
+KR,005810.KS,Poongsan Holdings Corporation,Materials
+KR,005830.KS,"DB Insurance Co., Ltd.",Financials
+KR,005850.KS,SL Corporation,Consumer Discretionary
+KR,005880.KS,Korea Line Corporation,Industrials
+KR,005930.KS,"Samsung Electronics Co., Ltd.",Information Technology
+KR,005940.KS,"NH Investment & Securities Co., Ltd.",Financials
+KR,006040.KS,"Dongwon Industries Co., Ltd",Consumer Staples
+KR,006110.KS,"Sam-A Aluminium Company, Limited",Materials
+KR,006120.KS,"SK Discovery Co., Ltd.",Financials
+KR,006260.KS,LS Corp.,Industrials
+KR,006280.KS,GC Biopharma Corp.,Health Care
+KR,006340.KS,"Daewon Cable. Co., Ltd.",Industrials
+KR,006360.KS,GS Engineering & Construction Corporation,Industrials
+KR,006400.KS,"Samsung SDI Co., Ltd.",Information Technology
+KR,006650.KS,"Korea Petrochemical Ind. Co., Ltd.",Materials
+KR,006800.KS,Mirae Asset Securities Co. Ltd.,Financials
+KR,007070.KS,"GS Retail Co., Ltd.",Consumer Discretionary
+KR,007310.KS,Otoki Corporation,Consumer Staples
+KR,007340.KS,DTR Automotive Corporation,Consumer Discretionary
+KR,007660.KS,"ISU Petasys Co., Ltd.",Information Technology
+KR,007700.KS,"F&F Holdings Co., Ltd.",Consumer Discretionary
+KR,007810.KS,"Korea Circuit Co., Ltd.",Information Technology
+KR,008060.KS,"Daeduck Co.,Ltd.",Information Technology
+KR,008770.KS,"Hotel Shilla Co.,Ltd",Consumer Discretionary
+KR,008930.KS,"Hanmi Science Co., Ltd.",Health Care
+KR,009150.KS,"Samsung Electro-Mechanics Co., Ltd.",Information Technology
+KR,009240.KS,"Hanssem Co., Ltd.",Consumer Discretionary
+KR,009410.KS,"Taeyoung Engineering & Construction Co.,Ltd.",Industrials
+KR,009420.KS,"Hanall Biopharma Co.,Ltd",Health Care
+KR,009450.KS,"Kyung Dong Navien Co., Ltd.",Industrials
+KR,009540.KS,"Korea Shipbuilding & Offshore Engineering Co., Ltd.",Industrials
+KR,009830.KS,Hanwha Solutions Corporation,Materials
+KR,009900.KS,"Myoung Shin Industrial Co.,Ltd",Consumer Discretionary
+KR,009970.KS,"Youngone Holdings Co., Ltd.",Consumer Discretionary
+KR,010060.KS,OCI Company Ltd.,Materials
+KR,010120.KS,"LS ELECTRIC Co., Ltd.",Industrials
+KR,010130.KS,"Korea Zinc Company, Ltd.",Materials
+KR,010140.KS,"Samsung Heavy Industries Co., Ltd.",Industrials
+KR,010780.KS,"IS DongSeo Co., Ltd.",Industrials
+KR,010950.KS,S-Oil Corporation,Energy
+KR,011070.KS,"LG Innotek Co., Ltd.",Information Technology
+KR,011170.KS,Lotte Chemical Corporation,Materials
+KR,011200.KS,"HMM Co.,Ltd",Industrials
+KR,011210.KS,HYUNDAI WIA Corporation,Consumer Discretionary
+KR,011780.KS,"Kumho Petrochemical Co., Ltd.",Materials
+KR,011790.KS,"SKC Co., Ltd.",Materials
+KR,011930.KS,"Shinsung E&G Co., Ltd.",Information Technology
+KR,012330.KS,"Hyundai Mobis Co.,Ltd",Consumer Discretionary
+KR,012450.KS,"Hanwha Aerospace Co., Ltd.",Industrials
+KR,012630.KS,"HDC HOLDINGS CO.,Ltd",Financials
+KR,0126Z0.KS,Samsung Epis Holdings,Health Care
+KR,012750.KS,S-1 Corporation,Industrials
+KR,014680.KS,"Hansol Chemical Co., Ltd.",Materials
+KR,014820.KS,Dongwon Systems Corporation,Materials
+KR,015590.KS,"DKME Co., Ltd.",Industrials
+KR,015760.KS,Korea Electric Power Corporation,Utilities
+KR,016360.KS,"Samsung Securities Co., Ltd.",Financials
+KR,016380.KS,"KG Dongbu Steel Co.,Ltd.",Materials
+KR,016610.KS,"DB Securities Co., Ltd.",Financials
+KR,017670.KS,"SK Telecom Co., Ltd.",Communication Services
+KR,017800.KS,"Hyundai Elevator Co., Ltd",Industrials
+KR,017900.KS,AUK Corp.,Information Technology
+KR,017940.KS,E1 Corporation,Energy
+KR,017960.KS,"Hankuk Carbon Co., Ltd.",Materials
+KR,018260.KS,"Samsung SDS Co.,Ltd.",Information Technology
+KR,018670.KS,"SK Gas Co., Ltd.",Energy
+KR,018880.KS,Hanon Systems,Consumer Discretionary
+KR,019170.KS,"Shinpoong Pharmaceutical Co., Ltd.",Health Care
+KR,020000.KS,HANDSOME Corp.,Consumer Discretionary
+KR,020150.KS,"ILJIN Materials Co., Ltd.",Industrials
+KR,020560.KS,"Asiana Airlines, Inc.",Industrials
+KR,021240.KS,"COWAY Co., Ltd.",Consumer Discretionary
+KR,022100.KS,Posco Dx Company Ltd.,Information Technology
+KR,023530.KS,"Lotte Shopping Co., Ltd.",Consumer Discretionary
+KR,023590.KS,Daou Technology Inc.,Information Technology
+KR,024110.KS,Industrial Bank of Korea,Financials
+KR,025540.KS,"Korea Electric Terminal Co., Ltd.",Industrials
+KR,026960.KS,Dong Suh Companies Inc.,Consumer Staples
+KR,028050.KS,"Samsung Engineering Co., Ltd.",Industrials
+KR,028260.KS,Samsung C&T Corporation,Industrials
+KR,028670.KS,"Pan Ocean Co., Ltd.",Industrials
+KR,029460.KS,"KC Co., Ltd.",Information Technology
+KR,029780.KS,"Samsung Card Co., Ltd.",Financials
+KR,030000.KS,Cheil Worldwide Inc.,Communication Services
+KR,030190.KS,"NICE Information Service Co., Ltd.",Financials
+KR,030200.KS,KT Corporation,Communication Services
+KR,030610.KS,"Kyobo Securities Co.,Ltd.",Financials
+KR,031210.KS,"Seoul Guarantee Insurance Co., Ltd.",Financials
+KR,032350.KS,"Lotte Tour Development Co., Ltd.",Consumer Discretionary
+KR,032640.KS,LG Uplus Corp.,Communication Services
+KR,032830.KS,"Samsung Life Insurance Co., Ltd.",Financials
+KR,033240.KS,"Jahwa Electronics. Co., Ltd",Information Technology
+KR,033780.KS,KT&G Corporation,Consumer Staples
+KR,034020.KS,"Doosan Heavy Industries & Construction Co., Ltd.",Industrials
+KR,034220.KS,"LG Display Co, Ltd AMERICAN DEPOSITORY SHARES",Information Technology
+KR,034230.KS,"Paradise Co., Ltd.",Consumer Discretionary
+KR,034310.KS,"NICE Holdings Co., Ltd.",Financials
+KR,034730.KS,SK Inc.,Industrials
+KR,035250.KS,"Kangwon Land, Inc.",Consumer Discretionary
+KR,035420.KS,NAVER Corporation,Communication Services
+KR,035720.KS,Kakao Corp.,Communication Services
+KR,036460.KS,Korea Gas Corporation,Utilities
+KR,036530.KS,"SNT Holdings Co., Ltd.",Industrials
+KR,036570.KS,NC Corporation,Communication Services
+KR,039130.KS,Hanatour Service Inc.,Consumer Discretionary
+KR,039490.KS,"Kiwoom Securities Co., Ltd.",Financials
+KR,042660.KS,"Hanwha Ocean Co., Ltd.",Industrials
+KR,042700.KS,"HANMI Semiconductor Co., Ltd.",Information Technology
+KR,047040.KS,"Daewoo Engineering & Construction Co., Ltd.",Industrials
+KR,047050.KS,Posco International Corporation,Materials
+KR,047810.KS,"Korea Aerospace Industries, Ltd.",Industrials
+KR,051600.KS,"KEPCO Plant Service & Engineering Co.,Ltd.",Industrials
+KR,051900.KS,"LG H&H Co., Ltd.",Consumer Staples
+KR,051910.KS,"LG Chem, Ltd.",Materials
+KR,052690.KS,"KEPCO Engineering & Construction Company, Inc.",Industrials
+KR,055550.KS,"Shinhan Financial Group Co., Ltd.",Financials
+KR,058650.KS,SeAH Holdings Corporation,Materials
+KR,062040.KS,"Sanil Electric Co., Ltd.",Industrials
+KR,064350.KS,Hyundai Rotem Company,Industrials
+KR,064400.KS,Lg Cns,Information Technology
+KR,064960.KS,"SNT Motiv Co., Ltd.",Consumer Discretionary
+KR,066570.KS,LG Electronics Inc.,Consumer Discretionary
+KR,068270.KS,"Celltrion, Inc.",Health Care
+KR,069260.KS,Huchems Fine Chemical Corporation,Materials
+KR,069620.KS,"Daewoong pharmaceutical Co.,Ltd.",Health Care
+KR,069960.KS,"Hyundai Department Store Co., Ltd.",Consumer Discretionary
+KR,071050.KS,"Korea Investment Holdings Co., Ltd.",Financials
+KR,071320.KS,Korea District Heating Corp.,Utilities
+KR,071970.KS,"HD-Hyundai Marine Engine Co., Ltd.",Industrials
+KR,072710.KS,"NongShim Holdings Co.,Ltd.",Consumer Staples
+KR,073240.KS,"Kumho Tire Co., Inc.",Consumer Discretionary
+KR,075580.KS,"Sejin Heavy Industries Co., Ltd.",Industrials
+KR,077970.KS,"STX Engine Co.,Ltd.",Industrials
+KR,078930.KS,GS Holdings Corp.,Industrials
+KR,079160.KS,"CJ CGV Co., Ltd.",Communication Services
+KR,079550.KS,"LIG Nex1 Co., Ltd.",Industrials
+KR,081660.KS,Misto Holdings Corp.,Consumer Discretionary
+KR,082740.KS,"Hanwha Engine Co., Ltd.",Industrials
+KR,085620.KS,"Mirae Asset Life Insurance Co., Ltd.",Financials
+KR,086280.KS,"Hyundai Glovis Co., Ltd.",Industrials
+KR,086790.KS,Hana Financial Group Inc.,Financials
+KR,088350.KS,"Hanwha Life Insurance Co., Ltd.",Financials
+KR,089860.KS,"LOTTE rental co.,ltd.",Industrials
+KR,090430.KS,Amorepacific Corporation,Consumer Staples
+KR,090460.KS,"BH Co., Ltd.",Information Technology
+KR,093050.KS,LF Corp.,Consumer Discretionary
+KR,093370.KS,"Foosung Co., Ltd.",Materials
+KR,094800.KS,Mirae Asset Asia Pacific Real Estate 1 Investment Company,Real Estate
+KR,096770.KS,"SK Innovation Co., Ltd.",Energy
+KR,097230.KS,"HJ Shipbuilding & Construction Co., Ltd.",Industrials
+KR,097950.KS,CJ Cheiljedang Corporation,Consumer Staples
+KR,100090.KS,"SK oceanplant Co.,Ltd",Industrials
+KR,100840.KS,"SNT Energy Co., Ltd.",Industrials
+KR,103140.KS,Poongsan Corporation,Industrials
+KR,103590.KS,"Iljin Electric Co.,Ltd",Industrials
+KR,105560.KS,KB Financial Group Inc.,Financials
+KR,108320.KS,"LX Semicon Co., Ltd.",Information Technology
+KR,111770.KS,Youngone Corporation,Consumer Discretionary
+KR,112610.KS,CS Wind Corporation,Industrials
+KR,114090.KS,"Grand Korea Leisure Co., Ltd.",Consumer Discretionary
+KR,120110.KS,"Kolon Industries, Inc.",Materials
+KR,128940.KS,"Hanmi Pharm. Co., Ltd.",Health Care
+KR,137310.KS,"SD BioSensor, Inc",Health Care
+KR,138040.KS,Meritz Financial Group Inc.,Financials
+KR,138930.KS,BNK Financial Group Inc.,Financials
+KR,139130.KS,"DGB Financial Group Co., Ltd.",Financials
+KR,139480.KS,E-MART Inc.,Consumer Staples
+KR,145990.KS,Samyang Corporation,Industrials
+KR,161000.KS,"Aekyungchemical Co., Ltd.",Materials
+KR,161390.KS,"Hankook Tire & Technology Co., Ltd.",Consumer Discretionary
+KR,161890.KS,"Kolmar Korea Co., Ltd.",Consumer Staples
+KR,175330.KS,"JB Financial Group Co., Ltd.",Financials
+KR,178920.KS,"PI Advanced Materials Co., Ltd.",Materials
+KR,180640.KS,Hanjin Kal,Industrials
+KR,181710.KS,NHN Corporation,Communication Services
+KR,185750.KS,Chong Kun Dang Pharmaceutical Corp.,Health Care
+KR,192080.KS,"DoubleUGames Co., Ltd.",Communication Services
+KR,192400.KS,"Cuckoo Holdings Co., Ltd.",Consumer Discretionary
+KR,192650.KS,"DREAMTECH Co., Ltd.",Information Technology
+KR,192820.KS,"Cosmax, Inc.",Consumer Staples
+KR,195870.KS,"HAESUNG DS Co., Ltd.",Information Technology
+KR,204320.KS,Mando Corporation,Consumer Discretionary
+KR,207940.KS,"Samsung Biologics Co.,Ltd.",Health Care
+KR,214320.KS,Innocean Worldwide Inc.,Communication Services
+KR,229640.KS,LS Eco Energy Ltd.,Industrials
+KR,241560.KS,Doosan Bobcat Inc.,Industrials
+KR,248070.KS,"Solum Co., Ltd.",Information Technology
+KR,249420.KS,"Ildong Pharmaceutical Co., Ltd.",Health Care
+KR,251270.KS,Netmarble Corporation,Communication Services
+KR,259960.KS,"KRAFTON, Inc.",Communication Services
+KR,267250.KS,"Hyundai Heavy Industries Holdings Co., Ltd.",Industrials
+KR,267260.KS,HD Hyundai Electric,Industrials
+KR,267270.KS,"HD Construction Equipment Co., Ltd.",Industrials
+KR,268280.KS,"Miwon Specialty Chemical Co., Ltd.",Materials
+KR,271560.KS,ORION Corp.,Consumer Staples
+KR,271940.KS,"Iljin Hysolus Co., Ltd.",Consumer Discretionary
+KR,272210.KS,"Hanwha Systems Co., Ltd.",Industrials
+KR,278470.KS,"APR Co., Ltd.",Consumer Staples
+KR,280360.KS,"Lotte Wellfood Co.,Ltd",Consumer Staples
+KR,281820.KS,"KCTech Co., Ltd.",Information Technology
+KR,282330.KS,BGF retail Co. Ltd.,Consumer Staples
+KR,284740.KS,"CUCKOO Homesys Co., Ltd",Consumer Discretionary
+KR,285130.KS,"SK Chemicals Co., Ltd.",Materials
+KR,293940.KS,"Shinhan Alpha REIT Co., Ltd.",Real Estate
+KR,294870.KS,HDC Hyundai Development Company,Industrials
+KR,298020.KS,Hyosung TNC Corporation,Consumer Discretionary
+KR,298040.KS,Hyosung Heavy Industries Corporation,Industrials
+KR,298050.KS,Hyosung Advanced Materials Corporation,Industrials
+KR,302440.KS,"SK bioscience Co.,Ltd.",Health Care
+KR,307950.KS,Hyundai Autoever Corporation,Information Technology
+KR,316140.KS,Woori Financial Group Inc.,Financials
+KR,323410.KS,KakaoBank Corp.,Financials
+KR,326030.KS,"SK Biopharmaceuticals Co., Ltd.",Health Care
+KR,329180.KS,"Hd Hyundai Heavy Industries Co., Ltd.",Industrials
+KR,336260.KS,"Doosan Fuel Cell Co., Ltd.",Industrials
+KR,352820.KS,"HYBE Co., Ltd.",Communication Services
+KR,353200.KS,"DAEDUCK ELECTRONICS Co.,Ltd.",Information Technology
+KR,373220.KS,"LG Energy Solution, Ltd.",Industrials
+KR,375500.KS,"DL E&C Co.,Ltd.",Industrials
+KR,377300.KS,Kakao Pay Corp.,Financials
+KR,402340.KS,"SK Square Co., Ltd.",Information Technology
+KR,443060.KS,HD Hyundai Marine Solution Co,Industrials
+KR,450080.KS,Ecopro Mat,Materials
+KR,454910.KS,Doosan Robotics Inc.,Industrials
+SA,1010.SR,Riyad Bank,Financials
+SA,1020.SR,Bank AlJazira,Financials
+SA,1030.SR,The Saudi Investment Bank,Financials
+SA,1050.SR,Banque Saudi Fransi,Financials
+SA,1060.SR,Saudi Awwal Bank,Financials
+SA,1080.SR,Arab National Bank,Financials
+SA,1090.SR,Samba Financial Group,Financials
+SA,1111.SR,Saudi Tadawul Group Holding Company,Financials
+SA,1120.SR,Al Rajhi Banking and Investment Corporation,Financials
+SA,1140.SR,Bank Albilad,Financials
+SA,1150.SR,Alinma Bank,Financials
+SA,1180.SR,The Saudi National Bank,Financials
+SA,1183.SR,SHL Finance Co.,Financials
+SA,1202.SR,Middle East Company for Manufacturing and Producing Paper,Materials
+SA,1211.SR,Saudi Arabian Mining Company (Ma'aden),Materials
+SA,1212.SR,Astra Industrial Group Company,Industrials
+SA,1302.SR,Bawan Company,Industrials
+SA,1303.SR,Electrical Industries Company,Industrials
+SA,1304.SR,Al Yamamah Steel Industries Company,Industrials
+SA,1320.SR,Saudi Steel Pipes Company,Materials
+SA,1321.SR,East Pipes Integrated Company for Industry,Materials
+SA,1322.SR,Al Masane Al Kobra Mining Company,Materials
+SA,1810.SR,Seera Holding Group,Consumer Discretionary
+SA,1830.SR,Leejam Sports Company,Consumer Discretionary
+SA,1831.SR,Maharah for Human Resources Company,Industrials
+SA,1833.SR,Almawarid Manpower Company,Industrials
+SA,1834.SR,Saudi Manpower Solutions Co.,Industrials
+SA,1835.SR,Tamkeen Human Resources Company,Industrials
+SA,2001.SR,Methanol Chemicals Company,Materials
+SA,2010.SR,Saudi Basic Industries Corporation,Materials
+SA,2020.SR,SABIC Agri-Nutrients Company,Materials
+SA,2040.SR,Saudi Ceramic Company,Industrials
+SA,2050.SR,Savola Group Company,Consumer Staples
+SA,2060.SR,National Industrialization Company,Materials
+SA,2070.SR,Saudi Pharmaceutical Industries and Medical Appliances Corpo,Health Care
+SA,2080.SR,National Gas & Industerialization Co.,Utilities
+SA,2081.SR,Alkhorayef Water & Power Technologies,Utilities
+SA,2082.SR,ACWA POWER Company,Utilities
+SA,2083.SR,The Power and Water Utility Company for Jubail and Yanbu,Utilities
+SA,2084.SR,Miahona Co.,Utilities
+SA,2110.SR,Saudi Cable Company,Industrials
+SA,2150.SR,The National Company for Glass Industries,Materials
+SA,2170.SR,Alujain Holding Corporation,Energy
+SA,2190.SR,Sustained Infrastructure Holding Company,Industrials
+SA,2222.SR,Saudi Arabian Oil Company,Energy
+SA,2223.SR,Saudi Aramco Base Oil Company - Luberef,Energy
+SA,2230.SR,Saudi Chemical Holding Company,
+SA,2240.SR,Advanced Building Industries Co.,Materials
+SA,2250.SR,Saudi Industrial Investment Group,Materials
+SA,2270.SR,Saudia Dairy & Foodstuff Company,Consumer Staples
+SA,2280.SR,Almarai Company,Consumer Staples
+SA,2281.SR,Tanmiah Food Company,Consumer Staples
+SA,2282.SR,Naqi Water Company,Consumer Staples
+SA,2283.SR,First Milling Co.,Consumer Staples
+SA,2284.SR,Modern Mills for Food Products Co.,Consumer Staples
+SA,2285.SR,Arabian Mills for Food Products,Consumer Staples
+SA,2286.SR,Fourth Milling Co.,Consumer Staples
+SA,2290.SR,Yanbu National Petrochemical Company,Materials
+SA,2300.SR,Saudi Paper Manufacturing Co.,Materials
+SA,2310.SR,Sahara International Petrochemical Company,Materials
+SA,2320.SR,Al-Babtain Power and Telecommunication Co.,Industrials
+SA,2330.SR,Advanced Petrochemical Company,Materials
+SA,2350.SR,Saudi Kayan Petrochemical Company,Materials
+SA,2370.SR,Middle East Specialized Cables Co.,Industrials
+SA,2380.SR,Rabigh Refining and Petrochemical Company,Energy
+SA,2381.SR,Arabian Drilling Company,Energy
+SA,2382.SR,Ades Holding Co.,Energy
+SA,3003.SR,City Cement Company,Materials
+SA,3004.SR,Northern Region Cement Company,Materials
+SA,3010.SR,Arabian Cement Company,Materials
+SA,3020.SR,Yamama Saudi Cement Company,Materials
+SA,3030.SR,Saudi Cement Company,Materials
+SA,3040.SR,Qassim Cement Company,Materials
+SA,3050.SR,Southern Province Cement Company,Materials
+SA,3060.SR,Yanbu Cement Company,Materials
+SA,3080.SR,Eastern Province Cement Co.,Materials
+SA,3092.SR,Riyadh Cement Company,Materials
+SA,4001.SR,Abdullah Al-Othaim Markets Company,Consumer Discretionary
+SA,4002.SR,Mouwasat Medical Services Company,Health Care
+SA,4003.SR,United Electronics Company,Consumer Discretionary
+SA,4004.SR,Dallah Healthcare Company,Health Care
+SA,4005.SR,National Medical Care Company,Health Care
+SA,4007.SR,Al Hammadi Company For Development and Investment,Health Care
+SA,4009.SR,Middle East Healthcare Company,Health Care
+SA,4012.SR,Thob Al Aseel Co.,Consumer Discretionary
+SA,4013.SR,Dr. Sulaiman Al Habib Medical Services Group Company,Health Care
+SA,4015.SR,Jamjoom Pharmaceuticals Factory Company,Health Care
+SA,4016.SR,Middle East Pharmaceutical Industries Company,Health Care
+SA,4017.SR,Dr. Soliman Abdul Kader Fakeeh Hospital Co.,Health Care
+SA,4018.SR,Almoosa Health Company,Health Care
+SA,4019.SR,Specialized Medical Company,Health Care
+SA,4020.SR,Saudi Real Estate Company,Real Estate
+SA,4030.SR,The National Shipping Company of Saudi Arabia,Industrials
+SA,4031.SR,Saudi Ground Services Company,Industrials
+SA,4040.SR,Saudi Public Transport Company,Industrials
+SA,4050.SR,Saudi Automotive Services Company,Consumer Discretionary
+SA,4071.SR,Arabian Contracting Services Company,Communication Services
+SA,4072.SR,MBC Group Co.,Communication Services
+SA,4081.SR,Nayifat Finance Company,Financials
+SA,4083.SR,United International Holding Company,Financials
+SA,4084.SR,Derayah Financial Company,Financials
+SA,4090.SR,Taiba Investments Co.,Real Estate
+SA,4100.SR,Makkah Construction & Development Company,Industrials
+SA,4142.SR,Riyadh Cables Group Company,Industrials
+SA,4143.SR,Al Taiseer Group Talco Industrial Co.,Materials
+SA,4146.SR,Gas Arabian Services Co.,Energy
+SA,4150.SR,Arriyadh Development Co.,Real Estate
+SA,4161.SR,Bin Dawood Holding Company,Consumer Staples
+SA,4162.SR,Almunajem Foods Company,Consumer Staples
+SA,4163.SR,Al-Dawaa Medical Services Company,Health Care
+SA,4164.SR,Nahdi Medical Company,Health Care
+SA,4165.SR,Al Majed Oud Co.,Consumer Staples
+SA,4190.SR,Jarir Marketing Company,Consumer Discretionary
+SA,4192.SR,Al-Saif Stores for Development & Investment Company,Consumer Discretionary
+SA,4193.SR,Nice One Beauty Digital Marketing Company,Consumer Discretionary
+SA,4200.SR,Aldrees Petroleum and Transport Services Company,Consumer Discretionary
+SA,4210.SR,Saudi Research and Media Group,Communication Services
+SA,4220.SR,Emaar The Economic City,Real Estate
+SA,4240.SR,AFG International Company,Consumer Discretionary
+SA,4250.SR,Jabal Omar Development Company,Real Estate
+SA,4260.SR,United International Transportation Company,Financials
+SA,4261.SR,Theeb Rent A Car Company,Industrials
+SA,4262.SR,Lumi Rental Company,Industrials
+SA,4263.SR,SAL Saudi Logistics Services Co,Industrials
+SA,4264.SR,Flynas Co.,Industrials
+SA,4280.SR,Kingdom Holding Company,Financials
+SA,4291.SR,National Company for Learning and Education,Consumer Discretionary
+SA,4292.SR,Ataa Educational Company,Consumer Discretionary
+SA,4300.SR,Dar Al Arkan Real Estate Development Company,Real Estate
+SA,4310.SR,Knowledge Economic City Company,Real Estate
+SA,4320.SR,Alandalus Property Company,Real Estate
+SA,4321.SR,Arabian Centres Company,Real Estate
+SA,4322.SR,Retal Urban Development Company,Real Estate
+SA,4323.SR,Sumou Real Estate Company,Real Estate
+SA,4325.SR,Umm Al Qura for Development and Construction Co.,Real Estate
+SA,4326.SR,Dar Al Majed Real Estate Company,Real Estate
+SA,4327.SR,Alramz Real Estate Co.,Real Estate
+SA,5110.SR,Saudi Electricity Company,Utilities
+SA,6004.SR,Saudi Airlines Catering Company,Industrials
+SA,6010.SR,The National Agricultural Development Company,Consumer Staples
+SA,6017.SR,Jahez International Company for Information Systems Technolo,Information Technology
+SA,6019.SR,Al Masar Al Shamil Education Co,Consumer Discretionary
+SA,6022.SR,Armah Sports Co.,Consumer Discretionary
+SA,6050.SR,Saudi Fisheries Company,Consumer Staples
+SA,7010.SR,Saudi Telecom Company,Communication Services
+SA,7020.SR,Etihad Etisalat Company,Communication Services
+SA,7030.SR,Mobile Telecommunications Company Saudi Arabia,Communication Services
+SA,7040.SR,Etihad Atheeb Telecommunication Company,Communication Services
+SA,7200.SR,Al Moammar Information Systems Company,Information Technology
+SA,7202.SR,Arabian Internet and Communications Services Co. Ltd.,Information Technology
+SA,7203.SR,Elm Company,Information Technology
+SA,7204.SR,Perfect Presentation for Commercial Services Company,Information Technology
+SA,7211.SR,Saudi Azm for Communication and Information Technology Compa,Information Technology
+SA,8010.SR,The Company for Cooperative Insurance,Financials
+SA,8030.SR,The Mediterranean and Gulf Cooperative Insurance and Reinsur,Financials
+SA,8060.SR,Walaa Cooperative Insurance Company,Financials
+SA,8200.SR,Saudi Re for Cooperative Reinsurance Company,Financials
+SA,8210.SR,Bupa Arabia for Cooperative Insurance Company,Financials
+SA,8230.SR,Al Rajhi Company for Cooperative Insurance,Financials
+SA,8250.SR,AXA Cooperative Insurance Company,Financials
+SA,8313.SR,Rasan Information Technology Co.,Financials
+SA,9523.SR,Group Five Pipe Saudi Ltd.,Materials
+SA,9540.SR,National Environmental Recycling Company,Industrials
+SA,9557.SR,Edarat Communication and Information Technology Co.,Information Technology
+SE,AAK.ST,AAK AB (publ.),Consumer Staples
+SE,ACAD.ST,AcadeMedia AB (publ),Consumer Discretionary
+SE,ACAST.ST,Acast AB (publ),Communication Services
+SE,ADDT-B.ST,Addtech AB (publ.),Industrials
+SE,AFRY.ST,AFRY Ab,Industrials
+SE,ALFA.ST,Alfa Laval AB (publ),Industrials
+SE,ALIF-B.ST,AddLife AB (publ),Health Care
+SE,ALIG.ST,Alimak Group AB (publ),Industrials
+SE,ALIV-SDB.ST,Autoliv Inc.,Consumer Discretionary
+SE,ALLEI.ST,Alleima AB,Materials
+SE,ALLIGO-B.ST,Alligo AB (publ),Industrials
+SE,ALTRA.ST,Altra Fastigheter AB (publ),Real Estate
+SE,AMBEA.ST,Ambea AB (publ),Health Care
+SE,ANOD-B.ST,Addnode Group AB (publ),Information Technology
+SE,APOTEA.ST,Apotea AB,Consumer Staples
+SE,AQ.ST,AQ Group AB (publ),Industrials
+SE,ARJO-B.ST,Arjo AB (publ),Health Care
+SE,ASKER.ST,Asker Healthcare Group AB,Health Care
+SE,ASMDEE-B.ST,Asmodee Group AB,Consumer Discretionary
+SE,ASSA-B.ST,ASSA ABLOY AB (publ),Industrials
+SE,ATCO-A.ST,Atlas Copco AB,Industrials
+SE,ATRLJ-B.ST,Atrium Ljungberg AB (publ),Real Estate
+SE,ATT.ST,Attendo AB (publ),Health Care
+SE,AVARDA.ST,Avarda Bank AB (publ),Financials
+SE,AXFO.ST,Axfood AB,Consumer Staples
+SE,AZA.ST,Avanza Bank Holding AB,Financials
+SE,BAHN-B.ST,Bahnhof AB (publ),Communication Services
+SE,BALD-B.ST,Fastighets AB Balder (publ),Real Estate
+SE,BEIA-B.ST,Beijer Alma AB (publ),Industrials
+SE,BEIJ-B.ST,Beijer Ref AB (publ),Industrials
+SE,BERG-B.ST,Bergman & Beving AB (publ),Industrials
+SE,BETS-B.ST,Betsson AB,Consumer Discretionary
+SE,BHG.ST,BHG Group AB (publ),Consumer Discretionary
+SE,BILI-A.ST,Bilia AB (publ),Consumer Discretionary
+SE,BILL.ST,BillerudKorsnäs AB (publ),Materials
+SE,BIOA-B.ST,BioArctic AB (publ),Health Care
+SE,BIOG-B.ST,BioGaia AB (publ),Health Care
+SE,BMAX.ST,Byggmax Group AB (publ),Consumer Discretionary
+SE,BOL.ST,Boliden AB (publ),Materials
+SE,BONEX.ST,Bonesupport Holding AB (publ),Health Care
+SE,BOOZT.ST,Boozt AB (publ),Consumer Discretionary
+SE,BRAV.ST,Bravida Holding AB (publ),Industrials
+SE,BTS-B.ST,BTS Group AB (publ),Industrials
+SE,BUFAB.ST,Bufab AB (publ),Industrials
+SE,BURE.ST,Bure Equity AB,Financials
+SE,CAMX.ST,Camurus AB (publ),Health Care
+SE,CAST.ST,Castellum AB (publ),Real Estate
+SE,CATE.ST,Catena AB (publ),Real Estate
+SE,CEVI.ST,CellaVision AB (publ),Health Care
+SE,CIBUS.ST,Cibus Real Estate AB (publ),Real Estate
+SE,CLA-B.ST,Cloetta AB (publ),Consumer Staples
+SE,CLAS-B.ST,Clas Ohlson AB (publ),Consumer Discretionary
+SE,COFFEE-B.ST,Coffee Stain Studios AB,Communication Services
+SE,COOR.ST,Coor Service Management Holding AB,Industrials
+SE,CORE-D.ST,Corem Property Group AB (publ),Real Estate
+SE,CRED-A.ST,Creades AB,Financials
+SE,DIOS.ST,Dios Fastigheter AB (publ),Real Estate
+SE,DOM.ST,Dometic Group AB,Consumer Discretionary
+SE,DUNI.ST,Duni AB (publ),Consumer Staples
+SE,DYVOX.ST,Dynavox Group AB (publ),Health Care
+SE,EAST.ST,Eastnine AB (publ),Real Estate
+SE,EGTX.ST,Egetis Therapeutics AB (publ),Health Care
+SE,EKTA-B.ST,Elekta AB (publ),Health Care
+SE,ELTEL.ST,Eltel AB (publ),Industrials
+SE,ELUX-A.ST,AB Electrolux (publ),Consumer Discretionary
+SE,EMBRAC-B.ST,Embracer Group AB (publ),Communication Services
+SE,EMIL-B.ST,Fastighetsbolaget Emilshus AB (publ),Real Estate
+SE,ENGCON-B.ST,engcon AB (publ),Industrials
+SE,ENITY.ST,Enity Holding AB,Financials
+SE,EPEN.ST,Ependion AB,Information Technology
+SE,EPI-A.ST,Epiroc AB (publ),Industrials
+SE,EPRO-B.ST,Electrolux Professional AB (publ),Industrials
+SE,EQT.ST,EQT AB (publ),Financials
+SE,ERIC-A.ST,Telefonaktiebolaget LM Ericsson (publ),Information Technology
+SE,ESSITY-A.ST,Essity AB Class A,Consumer Staples
+SE,ESSITY-B.ST,Essity AB Class B,Consumer Staples
+SE,EVO.ST,Evolution Gaming Group AB (publ),Consumer Discretionary
+SE,FABG.ST,Fabege AB (publ),Real Estate
+SE,FAG.ST,Fagerhult Group AB,Industrials
+SE,FMM-B.ST,FM Mattsson Mora Group AB (publ),Industrials
+SE,FPAR-A.ST,FastPartner AB (publ),Real Estate
+SE,GETI-B.ST,Getinge AB,Health Care
+SE,GOTL-A.ST,Rederiaktiebolaget Gotland (publ),Industrials
+SE,GRNG.ST,Granges AB (publ),Materials
+SE,HACK.ST,Hacksaw AB,Communication Services
+SE,HANZA.ST,Hanza Holding AB (publ),Information Technology
+SE,HAYPP.ST,Haypp Group AB (publ),Consumer Staples
+SE,HEBA-B.ST,HEBA Fastighets AB (publ),Real Estate
+SE,HEIM-PREF.ST,Heimstaden AB (publ),Real Estate
+SE,HEM.ST,Hemnet Group AB (publ),Communication Services
+SE,HEXA-B.ST,Hexagon AB,Information Technology
+SE,HM-B.ST,H & M Hennes & Mauritz AB (publ),Consumer Discretionary
+SE,HMS.ST,HMS Networks AB (publ),Information Technology
+SE,HNSA.ST,Hansa Biopharma AB (publ),Health Care
+SE,HOFI.ST,Hoist Finance AB,Financials
+SE,HOLM-A.ST,Holmen AB (publ),Materials
+SE,HPOL-B.ST,Hexpol AB Class B,Materials
+SE,HTRO.ST,Hexatronic Group AB (publ),Information Technology
+SE,HUFV-A.ST,Hufvudstaden AB (publ),Real Estate
+SE,HUM.ST,Humana AB (publ),Health Care
+SE,HUSQ-A.ST,Husqvarna AB Class A,Industrials
+SE,HUSQ-B.ST,Husqvarna AB Class B,Industrials
+SE,IDUN-B.ST,Idun Industrier AB (publ),Financials
+SE,INDT.ST,Indutrade AB (publ),Industrials
+SE,INDU-A.ST,AB Industrivärden (publ),Financials
+SE,INSTAL.ST,Instalco AB,Industrials
+SE,INTEA-B.ST,Intea Fastigheter AB Class B,Real Estate
+SE,INVE-A.ST,Investor AB (publ),Financials
+SE,INWI.ST,Inwido AB,Industrials
+SE,ITAB.ST,ITAB Group AB (publ),Industrials
+SE,IVSO.ST,Invisio AB (publ),Information Technology
+SE,JM.ST,JM AB,Consumer Discretionary
+SE,JOMA.ST,John Mattson Fastighetsforetagen AB (publ),Real Estate
+SE,KAR.ST,Karnov Group AB (publ),Industrials
+SE,KARNEL-B.ST,Karnell Group AB ser. B,Industrials
+SE,KINV-A.ST,Kinnevik AB,Financials
+SE,LAGR-B.ST,Lagercrantz Group AB (publ),Information Technology
+SE,LATO-B.ST,Investment AB Latour (publ),Financials
+SE,LIAB.ST,Lindab International AB,Industrials
+SE,LIFCO-B.ST,Lifco AB (publ),Industrials
+SE,LIME.ST,Lime Technologies AB,Information Technology
+SE,LINC.ST,Linc AB,Financials
+SE,LOGI-B.ST,Logistea AB (publ),Real Estate
+SE,LOOMIS.ST,Loomis AB,Industrials
+SE,LUND-B.ST,L E Lundbergforetagen AB (publ),Financials
+SE,MCAP.ST,MedCap AB (publ),Financials
+SE,MCOV-B.ST,Medicover AB (publ),Health Care
+SE,MEKO.ST,Mekonomen AB (publ),Industrials
+SE,MILDEF.ST,MilDef Group AB (publ),Industrials
+SE,MIPS.ST,MIPS AB (publ),Consumer Discretionary
+SE,MMGR-B.ST,Momentum Group AB (publ),Industrials
+SE,MTG-A.ST,Modern Times Group MTG AB (publ),Communication Services
+SE,MTRS.ST,Munters Group AB (publ),Industrials
+SE,MYCR.ST,Mycronic AB (publ),Information Technology
+SE,NAVIGO-PREF.ST,Navigo Invest Pref,Financials
+SE,NCAB.ST,NCAB Group AB (publ),Information Technology
+SE,NCC-A.ST,NCC AB (publ),Industrials
+SE,NEWA-B.ST,New Wave Group AB (publ),Consumer Discretionary
+SE,NIBE-B.ST,NIBE Industrier AB Class B,Industrials
+SE,NIVI-B.ST,Nivika Fastigheter AB (publ),Real Estate
+SE,NMAN.ST,Nederman Holding AB (publ),Industrials
+SE,NOBA.ST,NOBA Bank Group AB,Financials
+SE,NOLA-B.ST,Nolato AB (publ),Industrials
+SE,NORION.ST,Norion Bank,Financials
+SE,NP3.ST,NP3 Fastigheter AB (publ),Real Estate
+SE,NREST.ST,Nordrest Holding AB (publ),Consumer Discretionary
+SE,OEM-B.ST,OEM International AB (publ),Industrials
+SE,ORES.ST,Investment AB Öresund (publ),Financials
+SE,OVZON.ST,Ovzon AB (publ),Communication Services
+SE,PACT.ST,Proact IT Group AB (publ),Information Technology
+SE,PDX.ST,Paradox Interactive AB,Communication Services
+SE,PEAB-B.ST,Peab AB (publ),Industrials
+SE,PLAZ-B.ST,Platzer Fastigheter Holding AB (publ),Real Estate
+SE,PNDX-B.ST,Pandox AB (publ),Real Estate
+SE,PRISMA.ST,Prisma Properties AB (publ),Real Estate
+SE,PUBLI.ST,PPI Public Property Invest,Real Estate
+SE,RATO-A.ST,Ratos AB (publ),Financials
+SE,RAY-B.ST,RaySearch Laboratories AB Class B,Health Care
+SE,REJL-B.ST,Rejlers AB (publ),Industrials
+SE,ROKO-B.ST,Röko AB (publ),Financials
+SE,RUSTA.ST,Rusta AB (publ),Consumer Discretionary
+SE,RVRC.ST,RVRC Holding AB (publ),Consumer Discretionary
+SE,SAAB-B.ST,Saab AB (publ),Industrials
+SE,SAGA-A.ST,AB Sagax (publ),Real Estate
+SE,SAND.ST,Sandvik AB (publ),Industrials
+SE,SAVE.ST,Nordnet AB,Financials
+SE,SBB-B.ST,Samhallsbyggnadsbolaget i Norden AB (publ),Real Estate
+SE,SCA-A.ST,Svenska Cellulosa AB SCA Class A,Materials
+SE,SCA-B.ST,Svenska Cellulosa AB SCA Class B,Materials
+SE,SCST.ST,Scandi Standard AB (publ),Consumer Staples
+SE,SDIP-B.ST,Sdiptech AB (publ),Industrials
+SE,SEB-A.ST,Skandinaviska Enskilda Banken AB Class A,Financials
+SE,SEB-C.ST,Skandinaviska Enskilda Banken AB Class C,Financials
+SE,SECARE.ST,Swedencare AB (publ),Health Care
+SE,SECT-B.ST,Sectra AB (publ),Health Care
+SE,SECU-B.ST,Securitas AB,Industrials
+SE,SF.ST,Stillfront Group AB,Communication Services
+SE,SFAST.ST,Stenhus Fastigheter i Norden AB (publ),Real Estate
+SE,SHB-A.ST,Svenska Handelsbanken AB (publ),Financials
+SE,SHOT.ST,Scandic Hotels Group AB,Consumer Discretionary
+SE,SINCH.ST,Sinch AB (publ),Communication Services
+SE,SIVE.ST,Sivers Semiconductors AB,Information Technology
+SE,SKA-B.ST,Skanska AB (publ),Industrials
+SE,SKF-A.ST,AB SKF (publ),Industrials
+SE,SKIS-B.ST,SkiStar AB (publ),Consumer Discretionary
+SE,SLP-B.ST,Swedish Logistic Property AB,Real Estate
+SE,SOBI.ST,Swedish Orphan Biovitrum AB,Health Care
+SE,SSAB-A.ST,SSAB AB (publ),Materials
+SE,STEF-B.ST,Stendorren Fastigheter AB (publ),Real Estate
+SE,STOR-B.ST,Storskogen Group AB,Industrials
+SE,STORY-B.ST,Storytel AB,Communication Services
+SE,SVOL-A.ST,Svolder AB (publ),Financials
+SE,SWEC-A.ST,Sweco AB (publ),Industrials
+SE,SWED-A.ST,Swedbank AB (publ),Financials
+SE,SYNSAM.ST,Synsam AB,Consumer Discretionary
+SE,SYSR.ST,Systemair AB (publ),Industrials
+SE,TANGEN-B.ST,Tangen Industrikapital AB Class B,Financials
+SE,TEL2-A.ST,Tele2 AB (publ),Communication Services
+SE,TELIA.ST,Telia Company AB (publ),Communication Services
+SE,TEQ.ST,Teqnion AB (publ),Industrials
+SE,THULE.ST,Thule Group AB (publ),Consumer Discretionary
+SE,TRAC-B.ST,AB Traction,Financials
+SE,TREL-B.ST,Trelleborg AB Class B,Industrials
+SE,TROAX.ST,Troax Group AB (publ),Industrials
+SE,TRUE-B.ST,Truecaller AB,Information Technology
+SE,VBG-B.ST,VBG Group AB (publ),Consumer Discretionary
+SE,VIMIAN.ST,Vimian Group AB,Health Care
+SE,VIT-B.ST,Vitec Software Group AB (publ),Information Technology
+SE,VITR.ST,Vitrolife AB,Health Care
+SE,VOLCAR-B.ST,Volvo Car AB,Consumer Discretionary
+SE,VOLO-PREF.ST,Volati AB,Industrials
+SE,VOLV-A.ST,AB Volvo (publ),Industrials
+SE,VPLAY-A.ST,Viaplay Group AB (publ),Communication Services
+SE,VSURE.ST,Verisure PLC,Industrials
+SE,WALL-B.ST,Wallenstam AB (publ),Real Estate
+SE,WIHL.ST,Wihlborgs Fastigheter AB,Real Estate
+SE,XVIVO.ST,Xvivo Perfusion AB,Health Care
+SE,YUBICO.ST,Yubico AB,Information Technology
+SE,ZZ-B.ST,Zinzino Holding AB,Consumer Staples
+TW,1101.TW,TCC Group Holdings Co Ltd,Materials
+TW,1102.TW,Asia Cement Corporation,Materials
+TW,1104.TW,Universal Cement Corp,Materials
+TW,1203.TW,Ve Wong Corporation,Consumer Staples
+TW,1210.TW,Great Wall Enterprise Co Ltd,Consumer Staples
+TW,1215.TW,"Charoen Pokphand Enterprise(Taiwan) Co., Ltd.",Consumer Staples
+TW,1216.TW,Uni-President Enterprises Corp,Consumer Staples
+TW,1227.TW,Standard Foods Corporation,Consumer Staples
+TW,1229.TW,Lien Hwa Industrial Holdings Corporation,Consumer Staples
+TW,1231.TW,Lian HWA Food Corp,Consumer Staples
+TW,1232.TW,TTET Union Corporation,Consumer Staples
+TW,1234.TW,Hey-Song Corporation,Consumer Staples
+TW,1301.TW,Formosa Plastics Corporation,Materials
+TW,1303.TW,Nan Ya Plastics Corporation,Materials
+TW,1304.TW,USI Corp,Materials
+TW,1307.TW,"San Fang Chemical Industry Co., Ltd.",Consumer Discretionary
+TW,1312.TW,Grand Pacific Petrochemical Corporation,Materials
+TW,1313.TW,UPC Technology Corporation,Materials
+TW,1314.TW,China Petrochemical Development Corporation,Materials
+TW,1319.TW,Tong Yang Industry Co Ltd,Consumer Discretionary
+TW,1326.TW,Formosa Chemicals & Fibre Corporation,Materials
+TW,1402.TW,Far Eastern New Century Corporation,Industrials
+TW,1409.TW,Shinkong Synthetic Fibers Corporation,Consumer Discretionary
+TW,1419.TW,"Shinkong Textile Co.,Ltd.",Consumer Discretionary
+TW,1434.TW,"Formosa Taffeta Co., Ltd.",Consumer Discretionary
+TW,1440.TW,"Tainan Spinning Co., Ltd.",Consumer Discretionary
+TW,1442.TW,"Advancetek Enterprise Co.,Ltd.",Real Estate
+TW,1476.TW,"Eclat Textile Co., Ltd.",Consumer Discretionary
+TW,1477.TW,"Makalot Industrial Co., Ltd.",Consumer Discretionary
+TW,1503.TW,Shihlin Electric & Engineering Corporation,Industrials
+TW,1504.TW,"TECO Electric & Machinery Co., Ltd.",Industrials
+TW,1513.TW,Chung-Hsin Electric and Machinery Manufacturing Corp.,Industrials
+TW,1514.TW,"Allis Electric Co.,Ltd.",Industrials
+TW,1519.TW,Fortune Electric Co Ltd,Industrials
+TW,1536.TW,"Hota Industrial Mfg. Co., Ltd.",Consumer Discretionary
+TW,1560.TW,Kinik Company,Industrials
+TW,1563.TW,"SuperAlloy Industrial Co., Ltd.",Consumer Discretionary
+TW,1582.TW,Syncmold Enterprise Corp.,Information Technology
+TW,1590.TW,AirTAC International Group,Industrials
+TW,1597.TW,"Chieftek Precision Co., Ltd.",Industrials
+TW,1605.TW,Walsin Lihwa Corporation,Industrials
+TW,1608.TW,"Hua Eng Wire & Cable Co., Ltd.",Industrials
+TW,1609.TW,Ta Ya Electric Wire & Cable,Industrials
+TW,1612.TW,"Hong Tai Electric Industrial Co., Ltd.",Industrials
+TW,1707.TW,Grape King Bio Ltd,Health Care
+TW,1708.TW,Sesoda Corporation,Materials
+TW,1709.TW,Formosan Union Chemical Corp.,Materials
+TW,1710.TW,Oriental Union Chemical Corporation,Materials
+TW,1711.TW,Everlight Chemical Industrial Corporation,Materials
+TW,1712.TW,Sinon Corporation,Materials
+TW,1714.TW,Ho Tung Chemical Corp.,Materials
+TW,1717.TW,"Eternal Materials Co., Ltd.",Materials
+TW,1718.TW,China Man-Made Fiber Corp,Materials
+TW,1720.TW,Standard Chem & Pharm Co. Ltd.,Health Care
+TW,1722.TW,Taiwan Fertilizer Co Ltd,Materials
+TW,1723.TW,China Steel Chemical Corp,Materials
+TW,1726.TW,"Yung Chi Paint & Varnish Mfg.Co.,Ltd",Materials
+TW,1727.TW,"Chung Hwa Chemical Industrial Works, Ltd.",Materials
+TW,1736.TW,"Johnson Health Tech. Co., Ltd.",Consumer Discretionary
+TW,1773.TW,Shiny Chemical Industrial Company Limited,Materials
+TW,1789.TW,"ScinoPharm Taiwan, Ltd.",Health Care
+TW,1795.TW,"Lotus Pharmaceutical Co., Ltd.",Health Care
+TW,1802.TW,Taiwan Glass Industry Corp,Industrials
+TW,1808.TW,Run Long Construction Co Ltd,Industrials
+TW,1903.TW,Shihlin Paper Corporation,Materials
+TW,1904.TW,Cheng Loong Corporation,Materials
+TW,1905.TW,Chung Hwa Pulp Corporation,Materials
+TW,1907.TW,YFY Inc.,Materials
+TW,1909.TW,"Longchen Paper & Packaging Co., Ltd.",Consumer Discretionary
+TW,2002.TW,China Steel Corporation,Materials
+TW,2006.TW,Tung Ho Steel Enterprise Corp.,Materials
+TW,2009.TW,"First Copper Technology Co., Ltd.",Materials
+TW,2010.TW,"Chun Yuan Steel Industry Co., Ltd.",Materials
+TW,2014.TW,Chung Hung Steel Corporation,Materials
+TW,2015.TW,"Feng Hsin Steel Co.,Ltd",Materials
+TW,2023.TW,"Yieh Phui Enterprise Co., Ltd.",Materials
+TW,2027.TW,"Ta Chen Stainless Pipe Co., Ltd.",Materials
+TW,2030.TW,"Froch Enterprise Co., Ltd.",Materials
+TW,2031.TW,Hsin Kuang Steel Company Limited,Materials
+TW,2034.TW,"YC Inox Co.,Ltd",Materials
+TW,2049.TW,Hiwin Technologies Corp.,Industrials
+TW,2059.TW,"King Slide Works Co., Ltd.",Information Technology
+TW,2072.TW,"Century Wind Power Co., Ltd.",Industrials
+TW,2101.TW,"Nankang Rubber Tire Corp.,Ltd.",Consumer Discretionary
+TW,2103.TW,TSRC Corporation,Materials
+TW,2104.TW,"International CSRC Investment Holdings Co., Ltd.",Materials
+TW,2105.TW,"Cheng Shin Rubber Ind. Co., Ltd.",Consumer Discretionary
+TW,2106.TW,Kenda Rubber Industrial Co. Ltd.,Consumer Discretionary
+TW,2108.TW,"NANTEX Industry Co., Ltd.",Materials
+TW,2201.TW,Yulon Motor Company Ltd.,Consumer Discretionary
+TW,2204.TW,China Motor Corp,Consumer Discretionary
+TW,2206.TW,"Sanyang Motor Co., Ltd.",Consumer Discretionary
+TW,2207.TW,"Hotai Motor Co.,Ltd.",Consumer Discretionary
+TW,2208.TW,CSBC Corporation,Industrials
+TW,2211.TW,EVERGREEN Steel Corp,Materials
+TW,2227.TW,"Yulon Nissan Motor Co., Ltd",Consumer Discretionary
+TW,2231.TW,Cub Elecparts Inc.,Consumer Discretionary
+TW,2233.TW,"TURVO International Co., Ltd.",Industrials
+TW,2247.TW,Pan German Universal Motors Ltd.,Consumer Discretionary
+TW,2258.TW,"Foxtron Vehicle Technologies Co., Ltd.",Consumer Discretionary
+TW,2301.TW,Lite-On Technology Corporation,Information Technology
+TW,2303.TW,United Microelectronics Corporation,Information Technology
+TW,2305.TW,"Microtek International, Inc.",Information Technology
+TW,2308.TW,Delta Electronics,Information Technology
+TW,2312.TW,"Kinpo Electronics, Inc.",Information Technology
+TW,2313.TW,"Compeq Manufacturing Co., Ltd.",Information Technology
+TW,2316.TW,"WUS Printed Circuit Co., Ltd.",Information Technology
+TW,2317.TW,"Hon Hai Precision Industry Co., Ltd.",Information Technology
+TW,2323.TW,CMC Magnetics Corporation,Information Technology
+TW,2324.TW,"Compal Electronics, Inc.",Information Technology
+TW,2327.TW,Yageo Corporation,Information Technology
+TW,2328.TW,Pan-International Industrial Corp,Information Technology
+TW,2329.TW,Orient Semiconductor Electronics Ltd,Information Technology
+TW,2330.TW,Taiwan Semiconductor Manufacturing Company Limited,Information Technology
+TW,2331.TW,"Elitegroup Computer Systems Co.,Ltd.",Information Technology
+TW,2332.TW,D-Link Corp,Information Technology
+TW,2337.TW,"Macronix International Co., Ltd.",Information Technology
+TW,2338.TW,Taiwan Mask Corporation,Information Technology
+TW,2340.TW,Taiwan-Asia Semiconductor Corp,Information Technology
+TW,2344.TW,Winbond Electronics Corporation,Information Technology
+TW,2345.TW,Accton Technology Corporation,Information Technology
+TW,2347.TW,Synnex Technology International Corporation,Information Technology
+TW,2348.TW,"Hiyes International Co., Ltd.",Real Estate
+TW,2351.TW,SDI Corporation,Information Technology
+TW,2352.TW,Qisda Corporation,Information Technology
+TW,2353.TW,Acer Incorporated,Information Technology
+TW,2354.TW,"Foxconn Technology Co., Ltd.",Information Technology
+TW,2355.TW,Chin-Poon Industrial Co Ltd,Information Technology
+TW,2356.TW,Inventec Corporation,Information Technology
+TW,2357.TW,ASUSTeK Computer Inc.,Information Technology
+TW,2359.TW,Solomon Technology Corporation,Information Technology
+TW,2360.TW,Chroma ATE Inc.,Information Technology
+TW,2362.TW,Clevo Co.,Information Technology
+TW,2363.TW,Silicon Integrated Systems Corp,Information Technology
+TW,2367.TW,Unitech Printed Circuit Board Corp.,Information Technology
+TW,2368.TW,Gold Circuit Electronics Ltd.,Information Technology
+TW,2369.TW,"Lingsen Precision Industries, Ltd.",Information Technology
+TW,2371.TW,"Tatung Co., Ltd.",Industrials
+TW,2373.TW,Aurora Corporation,Industrials
+TW,2374.TW,"Ability Enterprise Co., Ltd.",Information Technology
+TW,2375.TW,Kaimei Electronic Corp.,Information Technology
+TW,2376.TW,"Giga-Byte Technology Co., Ltd.",Information Technology
+TW,2377.TW,Micro-Star International,Information Technology
+TW,2379.TW,Realtek Semiconductor Corp.,Information Technology
+TW,2382.TW,Quanta Computer Inc.,Information Technology
+TW,2383.TW,Elite Material,Information Technology
+TW,2385.TW,"Chicony Electronics Co., Ltd.",Information Technology
+TW,2388.TW,Via Technologies Inc,Information Technology
+TW,2392.TW,"Cheng Uei Precision Industry Co., Ltd.",Information Technology
+TW,2393.TW,"Everlight Electronics Co., Ltd.",Information Technology
+TW,2395.TW,"Advantech Co., Ltd.",Information Technology
+TW,2401.TW,Sunplus Technology Company Limited,Information Technology
+TW,2402.TW,"Ichia Technologies, Inc.",Information Technology
+TW,2404.TW,United Integrated Services,Industrials
+TW,2406.TW,Gigastorage Corporation,Information Technology
+TW,2408.TW,Nanya Technology Corporation,Information Technology
+TW,2409.TW,AUO Corporation,Information Technology
+TW,2412.TW,"Chunghwa Telecom Co., Ltd.",Communication Services
+TW,2421.TW,"Sunonwealth Electric Machine Industry Co., Ltd.",Industrials
+TW,2423.TW,"Good Will Instrument Co., Ltd.",Information Technology
+TW,2426.TW,Tyntek Corporation,Information Technology
+TW,2428.TW,"Thinking Electronic Industrial Co., Ltd.",Information Technology
+TW,2436.TW,"Weltrend Semiconductor, Inc.",Information Technology
+TW,2439.TW,"Merry Electronics Co., Ltd.",Information Technology
+TW,2441.TW,Greatek Electronics Inc.,Information Technology
+TW,2449.TW,King Yuan Electronics,Information Technology
+TW,2451.TW,"Transcend Information, Inc.",Information Technology
+TW,2454.TW,MediaTek Inc.,Information Technology
+TW,2455.TW,"Visual Photonics Epitaxy Co., Ltd.",Information Technology
+TW,2458.TW,ELAN Microelectronics Corporation,Information Technology
+TW,2464.TW,Mirle Automation Corporation,Industrials
+TW,2466.TW,Cosmo Electronics Corporation,Information Technology
+TW,2467.TW,C Sun Manufacturing Ltd,Industrials
+TW,2472.TW,Lelon Electronics Corp.,Information Technology
+TW,2474.TW,"Catcher Technology Co., Ltd.",Industrials
+TW,2476.TW,G Shank Enterprise Co Ltd,Industrials
+TW,2478.TW,TA-I Technology Co Ltd,Information Technology
+TW,2480.TW,"Stark Technology, Inc.",Information Technology
+TW,2481.TW,Panjit International Inc.,Information Technology
+TW,2484.TW,"Siward Crystal Technology Co., Ltd",Information Technology
+TW,2485.TW,Zinwell Corporation,Information Technology
+TW,2486.TW,I-Chiun Precision Industry Co Ltd,Information Technology
+TW,2489.TW,"AmTRAN Technology Co.,Ltd",Consumer Discretionary
+TW,2492.TW,Walsin Technology Corporation,Industrials
+TW,2493.TW,"Ampoc Far-East Co., Ltd.",Information Technology
+TW,2495.TW,"Infortrend Technology, Inc.",Information Technology
+TW,2498.TW,HTC Corporation,Information Technology
+TW,2501.TW,Cathay Real Estate Development Co Ltd,Real Estate
+TW,2504.TW,Goldsun Building Materials Co Ltd,Materials
+TW,2511.TW,Prince Housing & Development Corp.,Real Estate
+TW,2515.TW,BES Engineering Corp,Industrials
+TW,2520.TW,"Kindom Development Co., Ltd.",Real Estate
+TW,2524.TW,"King's Town Construction Co., Ltd.",Real Estate
+TW,2527.TW,Hung Ching Development & Construction Co. Ltd.,Real Estate
+TW,2530.TW,"Delpha Construction Co.,Ltd.",Real Estate
+TW,2535.TW,"Da-Cin Construction Co.,Ltd.",Industrials
+TW,2539.TW,"Sakura Development Co.,Ltd",Real Estate
+TW,2540.TW,JSL Construction & Development Co Ltd,Real Estate
+TW,2542.TW,Highwealth Construction Corp.,Real Estate
+TW,2543.TW,"Hwang Chang General Contractor Co., Ltd",Industrials
+TW,2545.TW,Huang Hsiang Construction Corporation,Real Estate
+TW,2546.TW,"Kedge Construction Co., Ltd.",Industrials
+TW,2547.TW,"Radium Life Technology Co., Ltd.",Real Estate
+TW,2548.TW,"Huaku Development Co., Ltd.",Real Estate
+TW,2603.TW,Evergreen Marine Corp Taiwan Ltd,Industrials
+TW,2606.TW,U-Ming Marine Transport Corp,Industrials
+TW,2609.TW,Yang Ming Marine Transport Corporation,Industrials
+TW,2610.TW,"China Airlines, Ltd.",Industrials
+TW,2615.TW,Wan Hai Lines Ltd,Industrials
+TW,2618.TW,EVA Airways Corp.,Industrials
+TW,2633.TW,Taiwan High Speed Rail Corporation,Industrials
+TW,2645.TW,Evergreen Aviation Technologies Corp,Industrials
+TW,2801.TW,"Chang Hwa Commercial Bank, Ltd.",Financials
+TW,2812.TW,"Taichung Commercial Bank Co., Ltd.",Financials
+TW,2834.TW,Taiwan Business Bank,Financials
+TW,2838.TW,Union Bank of Taiwan,Financials
+TW,2855.TW,President Securities Corporation,Financials
+TW,2880.TW,"Hua Nan Financial Holdings Co., Ltd.",Financials
+TW,2881.TW,"Fubon Financial Holding Co., Ltd.",Financials
+TW,2882.TW,"Cathay Financial Holding Co., Ltd.",Financials
+TW,2883.TW,KGI Financial Holding Co Ltd,Financials
+TW,2884.TW,"E.SUN Financial Holding Company, Ltd.",Financials
+TW,2885.TW,Yuanta Financial Holding Co Ltd,Financials
+TW,2886.TW,Mega Financial Holding Co Ltd,Financials
+TW,2887.TW,"Taishin Financial Holding Co., Ltd.",Financials
+TW,2890.TW,SinoPac Financial Holdings Company Limited,Financials
+TW,2891.TW,"CTBC Financial Holding Co., Ltd.",Financials
+TW,2892.TW,First Financial Holding,Financials
+TW,2912.TW,President Chain Store Corporation,Consumer Staples
+TW,3005.TW,Getac Technology Corporation,Information Technology
+TW,3006.TW,Elite Semiconductor Microelectronics Tech Inc,Information Technology
+TW,3008.TW,"LARGAN Precision Co.,Ltd",Information Technology
+TW,3017.TW,Asia Vital Components,Information Technology
+TW,3023.TW,"SINBON Electronics Co., Ltd.",Information Technology
+TW,3026.TW,"Holy Stone Enterprise Co.,Ltd.",Information Technology
+TW,3030.TW,Test Research Inc,Information Technology
+TW,3034.TW,Novatek Microelectronics Corp.,Information Technology
+TW,3036.TW,"WT Microelectronics Co., Ltd.",Information Technology
+TW,3037.TW,Unimicron Technology Corp.,Information Technology
+TW,3042.TW,TXC Corporation,Information Technology
+TW,3044.TW,Tripod Technology Corporation,Information Technology
+TW,3045.TW,Taiwan Mobile Co Ltd,Communication Services
+TW,3167.TW,"Taliang Technology Co., Ltd.",Industrials
+TW,3189.TW,Kinsus Interconnect Technology Corp.,Information Technology
+TW,3231.TW,Wistron Corporation,Information Technology
+TW,3406.TW,"Genius Electronic Optical Co., Ltd",Information Technology
+TW,3443.TW,Global Unichip Corp.,Information Technology
+TW,3450.TW,Elite Advanced Laser,Information Technology
+TW,3481.TW,Innolux Corporation,Information Technology
+TW,3532.TW,Formosa Sumco Technology Corporation,Information Technology
+TW,3533.TW,"Lotes Co., Ltd",Information Technology
+TW,3653.TW,"Jentech Precision Industrial Co., Ltd",Information Technology
+TW,3661.TW,"Alchip Technologies, Limited",Information Technology
+TW,3665.TW,Bizlink Holding Inc.,Information Technology
+TW,3702.TW,WPG Holdings Limited,Information Technology
+TW,3706.TW,MiTAC Holdings Corporation,Information Technology
+TW,3711.TW,"ASE Technology Holding Co., Ltd.",Information Technology
+TW,4904.TW,"Far EasTone Telecommunications Co., Ltd.",Communication Services
+TW,4938.TW,Pegatron Corporation,Information Technology
+TW,5269.TW,ASMedia Technology Inc.,Information Technology
+TW,5434.TW,"Topco Scientific Co.,Ltd.",Information Technology
+TW,5871.TW,Chailease Holding Company Limited,Financials
+TW,5876.TW,Shanghai Commercial & Savings Bank,Financials
+TW,5880.TW,"Taiwan Cooperative Financial Holding Co., Ltd.",Financials
+TW,6005.TW,Capital Securities Corporation,Financials
+TW,6139.TW,L&K Engineering,Industrials
+TW,6196.TW,Marketech International Corp.,Information Technology
+TW,6213.TW,ITEQ Corporation,Information Technology
+TW,6239.TW,Powertech Technology Inc.,Information Technology
+TW,6257.TW,Sigurd Microelectronics Corporation,Information Technology
+TW,6278.TW,Taiwan Surface Mounting Technology Corp.,Information Technology
+TW,6285.TW,WNC Corporation,Information Technology
+TW,6409.TW,Voltronic Power Technology Corp.,Industrials
+TW,6442.TW,EZconn Corporation,Information Technology
+TW,6446.TW,PharmaEssentia,Health Care
+TW,6505.TW,Formosa Petrochemical Corporation,Energy
+TW,6515.TW,"WinWay Technology Co., Ltd.",Information Technology
+TW,6526.TW,Airoha Technology Corp,Information Technology
+TW,6531.TW,AP Memory Technology Corporation,Information Technology
+TW,6669.TW,Wiwynn Corporation,Information Technology
+TW,6691.TW,"Yankey Engineering Co., Ltd.",Industrials
+TW,6770.TW,Powerchip Semiconductor Manufacturing Corp.,Information Technology
+TW,6781.TW,"Advanced Energy Solution Holding Co., Ltd.",Industrials
+TW,6789.TW,VisEra Technologies Company Ltd.,Information Technology
+TW,6805.TW,Fositek Corp.,Information Technology
+TW,6919.TW,Caliway Biopharmaceuticals,Health Care
+TW,6944.TW,"Mega Union Technology, Inc.",Industrials
+TW,7610.TW,Lianyou Metals Co. Ltd.,Materials
+TW,7750.TW,"Syntec Technology Co., Ltd.",Industrials
+TW,7769.TW,"Hon. Precision, Inc.",Information Technology
+TW,8021.TW,"Topoint Technology Co., Ltd.",Industrials
+TW,8039.TW,"Taiflex Scientific Co., Ltd.",Information Technology
+TW,8046.TW,Nan Ya Printed Circuit Board Corporation,Information Technology
+TW,8150.TW,ChipMOS TECHNOLOGIES INC.,Information Technology
+TW,8210.TW,"Chenbro Micom Co., Ltd.",Information Technology
+TW,8464.TW,"Nien Made Enterprise Co., LTD.",Consumer Discretionary
+TW,8996.TW,"Kaori Heat Treatment Co., Ltd.",Industrials
+TW,9904.TW,Pou Chen Corporation,Consumer Discretionary
+TW,9910.TW,"Feng Tay Enterprises Co., Ltd.",Consumer Discretionary
+TW,9945.TW,"Ruentex Development Co.,Ltd.",Industrials
+US,A,"Agilent Technologies, Inc.",Health Care
+US,AAPL,Apple Inc.,Information Technology
+US,ABBV,AbbVie Inc.,Health Care
+US,ABNB,"Airbnb, Inc. Class A",Consumer Discretionary
+US,ABT,Abbott Laboratories,Health Care
+US,ACM,Aecom,Industrials
+US,ADBE,Adobe Inc.,Information Technology
+US,ADI,"Analog Devices, Inc.",Information Technology
+US,ADM,Archer-Daniels-Midland Company,Consumer Staples
+US,ADP,"Automatic Data Processing, Inc.",Industrials
+US,ADSK,"Autodesk, Inc.",Information Technology
+US,AEE,Ameren Corporation,Utilities
+US,AEP,"American Electric Power Company, Inc.",Utilities
+US,AFG,"American Financial Group, Inc.",Financials
+US,AFL,Aflac Incorporated,Financials
+US,AFRM,"Affirm Holdings, Inc.",Financials
+US,AGNC,AGNC Investment Corp.,Financials
+US,AHR,American Healthcare REIT Inc.,Real Estate
+US,AIG,"American International Group, Inc.",Financials
+US,AIT,"Applied Industrial Technologies, Inc.",Industrials
+US,AIZ,"Assurant, Inc.",Financials
+US,AJG,Arthur J. Gallagher & Co.,Financials
+US,AKAM,"Akamai Technologies, Inc.",Information Technology
+US,ALAB,Astera Labs Inc.,Information Technology
+US,ALL,The Allstate Corporation,Financials
+US,ALLY,Ally Financial Inc.,Financials
+US,ALNY,"Alnylam Pharmaceuticals, Inc.",Health Care
+US,AMAT,"Applied Materials, Inc.",Information Technology
+US,AMD,"Advanced Micro Devices, Inc.",Information Technology
+US,AME,"AMETEK, Inc.",Industrials
+US,AMGN,Amgen Inc.,Health Care
+US,AMH,American Homes 4 Rent,Real Estate
+US,AMP,"Ameriprise Financial, Inc.",Financials
+US,AMT,American Tower Corporation,Real Estate
+US,AMZN,"Amazon.com, Inc.",Consumer Discretionary
+US,ANET,"Arista Networks, Inc.",Information Technology
+US,ANT,Anthropic PBC,Information Technology
+US,APA,APA Corporation,Energy
+US,APD,"Air Products and Chemicals, Inc.",Materials
+US,APG,APi Group Corporation,Industrials
+US,APH,Amphenol Corporation Class A,Information Technology
+US,APO,"Apollo Global Management, Inc.",Financials
+US,APP,AppLovin Corp. Class A,Information Technology
+US,ARCC,Ares Capital Corporation,Financials
+US,ARES,Ares Management Corporation,Financials
+US,ARMK,Aramark,Consumer Discretionary
+US,ARXS,Arxis Inc.,Industrials
+US,ATI,ATI Inc.,Materials
+US,ATO,Atmos Energy Corporation,Utilities
+US,AVGO,Broadcom Inc.,Information Technology
+US,AVY,Avery Dennison Corporation,Materials
+US,AWK,"American Water Works Company, Inc.",Utilities
+US,AXON,Axon Enterprise Inc,Industrials
+US,AXP,American Express Company,Financials
+US,AZO,"AutoZone, Inc.",Consumer Discretionary
+US,BA,The Boeing Company,Industrials
+US,BAC,Bank of America Corporation,Financials
+US,BAH,Booz Allen Hamilton Holding Corporation Class A,Industrials
+US,BALL,Ball Corporation,Materials
+US,BAM,Brookfield Asset Management Ltd.,Financials
+US,BAX,Baxter International Inc.,Health Care
+US,BBIO,"BridgeBio Pharma, Inc.",Health Care
+US,BBY,"Best Buy Co., Inc.",Consumer Discretionary
+US,BDX,"Becton, Dickinson and Company",Health Care
+US,BE,Bloom Energy Corporation,Industrials
+US,BEN,"Franklin Resources, Inc.",Financials
+US,BF-A,Brown-Forman Corporation,Consumer Staples
+US,BG,Bunge Limited,Consumer Staples
+US,BIIB,Biogen Inc.,Health Care
+US,BIO-B,Bio-Rad Laboratories Inc.,Health Care
+US,BJ,"BJ's Wholesale Club Holdings, Inc.",Consumer Staples
+US,BKNG,Booking Holdings Inc.,Consumer Discretionary
+US,BKR,Baker Hughes Company Class A,Energy
+US,BLK,"BlackRock, Inc.",Financials
+US,BMRN,BioMarin Pharmaceutical Inc.,Health Care
+US,BMY,Bristol-Myers Squibb Company,Health Care
+US,BNY,The Bank of New York Mellon Corporation,Financials
+US,BR,"Broadridge Financial Solutions, Inc.",Information Technology
+US,BRK-A,Berkshire Hathaway Inc.,Financials
+US,BRO,"Brown & Brown, Inc.",Financials
+US,BSX,Boston Scientific Corporation,Health Care
+US,BSY,"Bentley Systems, Incorporated Class B",Information Technology
+US,BTSG,BrightSpring Health Services Inc.,Health Care
+US,BTSGU,BrightSpring Health Services Inc. Tangible Equity Unit,Health Care
+US,BURL,"Burlington Stores, Inc.",Consumer Discretionary
+US,BWXT,"BWX Technologies, Inc.",Industrials
+US,BX,Blackstone Inc.,Financials
+US,C,Citigroup Inc.,Financials
+US,C-PN,Citigroup Capital XIII TR PFD SECS,Financials
+US,CACI,CACI International Inc,Information Technology
+US,CAH,"Cardinal Health, Inc.",Health Care
+US,CARR,Carrier Global Corp.,Industrials
+US,CART,Maplebear Inc.,Consumer Staples
+US,CASY,"Casey's General Stores, Inc.",Consumer Staples
+US,CAT,Caterpillar Inc.,Industrials
+US,CBRE,"CBRE Group, Inc. Class A",Real Estate
+US,CBRS,Cerebras Systems Inc.,Information Technology
+US,CCI,Crown Castle Inc.,Real Estate
+US,CCK,"Crown Holdings, Inc.",Materials
+US,CCL,Carnival Corporation & plc,Consumer Discretionary
+US,CDE,"Coeur Mining, Inc.",Materials
+US,CDNS,"Cadence Design Systems, Inc.",Information Technology
+US,CDW,CDW Corporation,Information Technology
+US,CEG,Constellation Energy Corporation,Utilities
+US,CF,"CF Industries Holdings, Inc.",Materials
+US,CFG,"Citizens Financial Group, Inc.",Financials
+US,CG,The Carlyle Group Inc.,Financials
+US,CHD,"Church & Dwight Co., Inc.",Consumer Staples
+US,CHRW,"C.H. Robinson Worldwide, Inc.",Industrials
+US,CHTR,"Charter Communications, Inc. Class A",Communication Services
+US,CHWY,"Chewy, Inc.",Consumer Discretionary
+US,CHYM,Chime Financial Inc.,Financials
+US,CI,Cigna Corporation,Health Care
+US,CIEN,Ciena Corporation,Information Technology
+US,CINF,Cincinnati Financial Corporation,Financials
+US,CL,Colgate-Palmolive Company,Consumer Staples
+US,CLH,"Clean Harbors, Inc.",Industrials
+US,CLX,The Clorox Company,Consumer Staples
+US,CMCSA,Comcast Corporation,Communication Services
+US,CME,CME Group Inc.,Financials
+US,CMG,"Chipotle Mexican Grill, Inc.",Consumer Discretionary
+US,CMI,Cummins Inc.,Industrials
+US,CMS,CMS Energy Corporation,Utilities
+US,CMS-PB,Consumers Energy Company,Utilities
+US,CNA,CNA Financial Corporation,Financials
+US,CNC,Centene Corporation,Health Care
+US,CNP,"CenterPoint Energy, Inc.",Utilities
+US,COF,Capital One Financial Corporation,Financials
+US,COHR,"Coherent, Inc.",Information Technology
+US,COIN,"Coinbase Global, Inc. Class A",Financials
+US,COKE,"Coca-Cola Consolidated, Inc.",Consumer Staples
+US,COO,"The Cooper Companies, Inc.",Health Care
+US,COP,ConocoPhillips,Energy
+US,COR,"Cencora, Inc.",Health Care
+US,COST,Costco Wholesale Corporation,Consumer Staples
+US,CPAY,Corpay Inc.,Financials
+US,CPRT,"Copart, Inc.",Industrials
+US,CQP,"Cheniere Energy Partners, L.P.",Energy
+US,CR,Crane Co.,Industrials
+US,CRBG,Corebridge Financial Inc.,Financials
+US,CRCL,Circle Internet Group Inc.,Financials
+US,CRDO,Credo Technology Group Holding Ltd,Information Technology
+US,CRL,"Charles River Laboratories International, Inc.",Health Care
+US,CRM,"Salesforce, Inc.",Information Technology
+US,CRS,Carpenter Technology Corporation,Materials
+US,CRWD,"CrowdStrike Holdings, Inc. Class A",Information Technology
+US,CRWV,CoreWeave Inc.,Information Technology
+US,CSCO,"Cisco Systems, Inc.",Information Technology
+US,CSGP,"CoStar Group, Inc.",Real Estate
+US,CSL,Carlisle Companies Incorporated,Industrials
+US,CSX,CSX Corporation,Industrials
+US,CTA-PA,"EIDP, Inc.",Materials
+US,CTA-PB,"EIDP, Inc. USD 4.50 Cum Pfd Registered Shs",Materials
+US,CTAS,Cintas Corporation,Industrials
+US,CTSH,Cognizant Technology Solutions Corporation Class A,Information Technology
+US,CVNA,Carvana Co.,Consumer Discretionary
+US,CVS,CVS Health Corporation,Health Care
+US,CVX,Chevron Corporation,Energy
+US,CW,Curtiss-Wright Corporation,Industrials
+US,D,"Dominion Energy, Inc.",Utilities
+US,DAL,"Delta Air Lines, Inc.",Industrials
+US,DASH,"DoorDash, Inc.",Communication Services
+US,DD,"DuPont de Nemours, Inc.",Materials
+US,DDOG,"Datadog, Inc. Class A",Information Technology
+US,DDS,"Dillard's, Inc.",Consumer Discretionary
+US,DE,Deere & Company,Industrials
+US,DELL,Dell Technologies Inc.,Information Technology
+US,DG,Dollar General Corporation,Consumer Discretionary
+US,DGX,Quest Diagnostics Incorporated,Health Care
+US,DHI,"D.R. Horton, Inc.",Consumer Discretionary
+US,DHR,Danaher Corporation,Health Care
+US,DINO,HF Sinclair Corporation,Energy
+US,DIS,Walt Disney Company,Communication Services
+US,DKS,"Dick's Sporting Goods, Inc.",Consumer Discretionary
+US,DLR,"Digital Realty Trust, Inc.",Real Estate
+US,DLTR,"Dollar Tree, Inc.",Consumer Discretionary
+US,DOC,"Healthpeak Properties, Inc.",Real Estate
+US,DOCU,"DocuSign, Inc.",Information Technology
+US,DOV,Dover Corporation,Industrials
+US,DOW,Dow Inc.,Materials
+US,DPZ,"Domino's Pizza, Inc.",Consumer Discretionary
+US,DRI,"Darden Restaurants, Inc.",Consumer Discretionary
+US,DT,"Dynatrace, Inc.",Information Technology
+US,DTE,DTE Energy Company,Utilities
+US,DTM,DT Midstream Inc.,Energy
+US,DUK,Duke Energy Corporation,Utilities
+US,DVN,Devon Energy Corporation,Energy
+US,DXCM,"DexCom, Inc.",Health Care
+US,EBAY,eBay Inc.,Consumer Discretionary
+US,ECHO,EchoStar Corporation,Information Technology
+US,ECL,Ecolab Inc.,Materials
+US,ED,"Consolidated Edison, Inc.",Utilities
+US,EFX,Equifax Inc.,Industrials
+US,EGP,"EastGroup Properties, Inc.",Real Estate
+US,EHC,Encompass Health Corporation,Health Care
+US,EIX,Edison International,Utilities
+US,EL,The Estee Lauder Companies Inc.,Consumer Staples
+US,ELAN,Elanco Animal Health Incorporat,Health Care
+US,ELS,"Equity LifeStyle Properties, Inc.",Real Estate
+US,ELV,Elevance Health Inc.,Health Care
+US,EME,"EMCOR Group, Inc.",Industrials
+US,EMR,Emerson Electric Co.,Industrials
+US,ENSG,"The Ensign Group, Inc.",Health Care
+US,ENTG,"Entegris, Inc.",Information Technology
+US,EOG,"EOG Resources, Inc.",Energy
+US,EP-PC,El Paso Energy Capital Trust I PFD CV TR SECS,Energy
+US,EPD,Enterprise Products Partners L.P.,Energy
+US,EQH,"Equitable Holdings, Inc.",Financials
+US,EQIX,"Equinix, Inc.",Real Estate
+US,EQT,EQT Corporation,Energy
+US,ERIE,Erie Indemnity Company,Financials
+US,ES,Eversource Energy,Utilities
+US,ESS,"Essex Property Trust, Inc.",Real Estate
+US,ET,Energy Transfer LP,Energy
+US,ETR,Entergy Corporation,Utilities
+US,EVR,Evercore Inc.,Financials
+US,EVRG,"Evergy, Inc.",Utilities
+US,EW,Edwards Lifesciences Corporation,Health Care
+US,EWBC,"East West Bancorp, Inc.",Financials
+US,EXC,Exelon Corporation,Utilities
+US,EXE,Expand Energy Corporation,Energy
+US,EXEL,"Exelixis, Inc.",Health Care
+US,EXPD,"Expeditors International of Washington, Inc.",Industrials
+US,EXPE,"Expedia Group, Inc.",Consumer Discretionary
+US,EXR,Extra Space Storage Inc.,Real Estate
+US,F,Ford Motor Company,Consumer Discretionary
+US,FANG,"Diamondback Energy, Inc.",Energy
+US,FAST,Fastenal Company,Industrials
+US,FCNCA,"First Citizens BancShares, Inc.",Financials
+US,FCX,"Freeport-McMoRan, Inc.",Materials
+US,FDS,FactSet Research Systems Inc.,Financials
+US,FDX,FedEx Corporation,Industrials
+US,FDXF,FedEx Freight Holding Company Inc.,Industrials
+US,FE,FirstEnergy Corp.,Utilities
+US,FFIV,"F5, Inc.",Information Technology
+US,FICO,Fair Isaac Corporation,Information Technology
+US,FIS,"Fidelity National Information Services, Inc.",Financials
+US,FISV,Fiserv Inc.,Financials
+US,FITB,Fifth Third Bancorp,Financials
+US,FIX,"Comfort Systems USA, Inc.",Industrials
+US,FLUT,Flutter Entertainment plc,Consumer Discretionary
+US,FNF,"Fidelity National Financial, Inc.",Financials
+US,FOX,Fox Corporation,Communication Services
+US,FOXA,Fox Corporation Class A,Communication Services
+US,FROG,JFrog Ltd.,Information Technology
+US,FSLR,"First Solar, Inc.",Information Technology
+US,FTAI,FTAI Aviation Ltd.,Industrials
+US,FTNT,"Fortinet, Inc.",Information Technology
+US,FTV,Fortive Corporation,Information Technology
+US,FWONA,Formula One Group,Communication Services
+US,FWONK,Liberty Media Corporation,Communication Services
+US,GD,General Dynamics Corporation,Industrials
+US,GDDY,GoDaddy Inc.,Information Technology
+US,GE,GE Aerospace,Industrials
+US,GEHC,GE HealthCare Technologies Inc.,Health Care
+US,GEN,Gen Digital Inc.,Information Technology
+US,GEV,GE Vernova Inc.,Industrials
+US,GFS,GlobalFoundries Inc.,Information Technology
+US,GGG,Graco Inc.,Industrials
+US,GH,"Guardant Health, Inc.",Health Care
+US,GILD,"Gilead Sciences, Inc.",Health Care
+US,GIS,"General Mills, Inc.",Consumer Staples
+US,GKOS,Glaukos Corp,Health Care
+US,GL,Globe Life Inc.,Financials
+US,GLPI,"Gaming and Leisure Properties, Inc.",Real Estate
+US,GLW,Corning Inc,Information Technology
+US,GM,General Motors Company,Consumer Discretionary
+US,GME,GameStop Corp.,Consumer Discretionary
+US,GMED,"Globus Medical, Inc.",Health Care
+US,GNRC,Generac Holdings Inc.,Industrials
+US,GOOG,Alphabet Inc.,Communication Services
+US,GPC,Genuine Parts Company,Consumer Discretionary
+US,GPN,Global Payments Inc.,Financials
+US,GS,"The Goldman Sachs Group, Inc.",Financials
+US,GSAT,"Globalstar, Inc.",Communication Services
+US,GWRE,"Guidewire Software, Inc.",Information Technology
+US,GWW,"W.W. Grainger, Inc.",Industrials
+US,H,Hyatt Hotels Corporation,Consumer Discretionary
+US,HAL,Halliburton Company,Energy
+US,HALO,"Halozyme Therapeutics, Inc.",Health Care
+US,HAS,"Hasbro, Inc.",Consumer Discretionary
+US,HBAN,Huntington Bancshares Incorporated,Financials
+US,HCA,"HCA Healthcare, Inc.",Health Care
+US,HD,"Home Depot, Inc.",Consumer Discretionary
+US,HEI,HEICO Corporation,Industrials
+US,HIG,"The Hartford Financial Services Group, Inc.",Financials
+US,HII,"Huntington Ingalls Industries, Inc.",Industrials
+US,HLT,Hilton Worldwide Holdings Inc.,Consumer Discretionary
+US,HON,Honeywell International Inc.,Industrials
+US,HONA,Honeywell Aerospace Inc.,Industrials
+US,HOOD,Robinhood Markets Inc.,Financials
+US,HPE,Hewlett Packard Enterprise Co.,Information Technology
+US,HPQ,HP Inc.,Information Technology
+US,HRL,Hormel Foods Corporation,Consumer Staples
+US,HST,"Host Hotels & Resorts, Inc.",Real Estate
+US,HSY,The Hershey Company,Consumer Staples
+US,HUBB,Hubbell Incorporated,Industrials
+US,HUM,Humana Inc.,Health Care
+US,HWM,Howmet Aerospace Inc.,Industrials
+US,HZN,Bright Horizon Energy Corporation,Utilities
+US,IBKR,"Interactive Brokers Group, Inc. Class A",Financials
+US,IBM,International Business Machines Corporation,Information Technology
+US,ICE,"Intercontinental Exchange, Inc.",Financials
+US,IDXX,"IDEXX Laboratories, Inc.",Health Care
+US,IEX,IDEX Corporation,Industrials
+US,IFF,International Flavors & Fragrances Inc.,Materials
+US,ILMN,"Illumina, Inc.",Health Care
+US,INCY,Incyte Corporation,Health Care
+US,INSM,Insmed Incorporated,Health Care
+US,INTC,Intel Corporation,Information Technology
+US,INTU,Intuit Inc.,Information Technology
+US,INVH,Invitation Homes Inc.,Real Estate
+US,IONQ,IonQ Inc.,Information Technology
+US,IOT,Samsara Inc.,Information Technology
+US,IP,International Paper Company,Materials
+US,IQV,IQVIA Holdings Inc,Health Care
+US,IR,Ingersoll Rand Inc.,Industrials
+US,IRM,Iron Mountain Incorporated,Real Estate
+US,ISRG,"Intuitive Surgical, Inc.",Health Care
+US,IT,"Gartner, Inc.",Information Technology
+US,ITT,ITT Inc.,Industrials
+US,ITW,Illinois Tool Works Inc.,Industrials
+US,IVZ,Invesco Ltd.,Financials
+US,J,Jacobs Solutions Inc.,Industrials
+US,JAN,"Janus Living, Inc.",Real Estate
+US,JBHT,"J.B. Hunt Transport Services, Inc.",Industrials
+US,JBL,Jabil Inc.,Information Technology
+US,JKHY,"Jack Henry & Associates, Inc.",Information Technology
+US,JLL,Jones Lang LaSalle Incorporated,Real Estate
+US,JNJ,Johnson & Johnson,Health Care
+US,JPM,JPMorgan Chase & Co.,Financials
+US,KDP,Keurig Dr Pepper Inc.,Consumer Staples
+US,KEY,KeyCorp,Financials
+US,KEYS,Keysight Technologies Inc,Information Technology
+US,KHC,Kraft Heinz Company,Consumer Staples
+US,KIM,Kimco Realty Corporation,Real Estate
+US,KKR,KKR & Co. Inc.,Financials
+US,KLAC,KLA Corporation,Information Technology
+US,KMB,Kimberly-Clark Corporation,Consumer Staples
+US,KMI,Kinder Morgan Inc Class P,Energy
+US,KO,Coca-Cola Company,Consumer Staples
+US,KR,The Kroger Co.,Consumer Staples
+US,KRYS,"Krystal Biotech, Inc.",Health Care
+US,KYMR,"Kymera Therapeutics, Inc.",Health Care
+US,L,Loews Corporation,Financials
+US,LAMR,Lamar Advertising Company,Real Estate
+US,LDOS,"Leidos Holdings, Inc.",Information Technology
+US,LECO,"Lincoln Electric Holdings, Inc.",Industrials
+US,LEN,Lennar Corporation,Consumer Discretionary
+US,LH,Labcorp Holdings Inc.,Health Care
+US,LHX,L3Harris Technologies Inc,Industrials
+US,LII,Lennox International Inc.,Industrials
+US,LITE,Lumentum Holdings Inc.,Information Technology
+US,LLY,Eli Lilly and Company,Health Care
+US,LLYVA,Liberty Media Corporation Series A Liberty Live,Communication Services
+US,LLYVK,Liberty Media Corporation Series C Liberty Live,Communication Services
+US,LMT,Lockheed Martin Corporation,Industrials
+US,LNG,"Cheniere Energy, Inc.",Energy
+US,LNT,Alliant Energy Corporation,Utilities
+US,LOW,"Lowe's Companies, Inc.",Consumer Discretionary
+US,LPLA,LPL Financial Holdings Inc.,Financials
+US,LRCX,Lam Research Corporation,Information Technology
+US,LSCC,Lattice Semiconductor Corporation,Information Technology
+US,LTH,Life Time Group Holdings Inc.,Consumer Discretionary
+US,LUV,Southwest Airlines Co.,Industrials
+US,LVS,Las Vegas Sands Corp.,Consumer Discretionary
+US,LYB,LyondellBasell Industries NV,Materials
+US,LYV,"Live Nation Entertainment, Inc.",Communication Services
+US,MA,Mastercard Incorporated Class A,Financials
+US,MAA,"Mid-America Apartment Communities, Inc.",Real Estate
+US,MAIR,Madison Air Solutions Corporation,Industrials
+US,MANH,"Manhattan Associates, Inc.",Information Technology
+US,MAR,"Marriott International, Inc. Class A",Consumer Discretionary
+US,MAS,Masco Corporation,Industrials
+US,MCD,McDonald's Corporation,Consumer Discretionary
+US,MCHP,Microchip Technology Incorporated,Information Technology
+US,MCK,McKesson Corporation,Health Care
+US,MCO,Moody's Corporation,Financials
+US,MDB,"MongoDB, Inc. Class A",Information Technology
+US,MDGL,"Madrigal Pharmaceuticals, Inc.",Health Care
+US,MDLN,Medline Inc.,Health Care
+US,MDLZ,"Mondelez International, Inc. Class A",Consumer Staples
+US,MEDP,"Medpace Holdings, Inc.",Health Care
+US,MET,"MetLife, Inc.",Financials
+US,META,"Meta Platforms, Inc.",Communication Services
+US,MKC,"McCormick & Company, Incorporated",Consumer Staples
+US,MKL,Markel Corporation,Financials
+US,MKSI,"MKS Instruments, Inc.",Information Technology
+US,MLI,"Mueller Industries, Inc.",Industrials
+US,MLM,"Martin Marietta Materials, Inc.",Materials
+US,MMM,3M Company,Industrials
+US,MNST,Monster Beverage Corporation,Consumer Staples
+US,MO,"Altria Group, Inc.",Consumer Staples
+US,MOD,Modine Manufacturing Company,Consumer Discretionary
+US,MOG-A,Moog Inc.,Industrials
+US,MOH,"Molina Healthcare, Inc.",Health Care
+US,MPC,Marathon Petroleum Corporation,Energy
+US,MPLX,MPLX Lp,Energy
+US,MPWR,"Monolithic Power Systems, Inc.",Information Technology
+US,MRK,"Merck & Co., Inc.",Health Care
+US,MRNA,"Moderna, Inc.",Health Care
+US,MRSH,Marsh,Financials
+US,MRVL,"Marvell Technology, Inc.",Information Technology
+US,MS,Morgan Stanley,Financials
+US,MSCI,MSCI Inc.,Financials
+US,MSFT,Microsoft Corporation,Information Technology
+US,MSI,"Motorola Solutions, Inc.",Information Technology
+US,MSTR,Strategy Inc,Information Technology
+US,MTB,M&T Bank Corporation,Financials
+US,MTD,"Mettler-Toledo International, Inc.",Health Care
+US,MTSI,"MACOM Technology Solutions Holdings, Inc.",Information Technology
+US,MTZ,"MasTec, Inc.",Industrials
+US,MU,"Micron Technology, Inc.",Information Technology
+US,NBIX,"Neurocrine Biosciences, Inc.",Health Care
+US,NDAQ,"Nasdaq, Inc.",Financials
+US,NDSN,Nordson Corporation,Industrials
+US,NEE,"NextEra Energy, Inc.",Utilities
+US,NEM,Newmont Corporation,Materials
+US,NET,"Cloudflare, Inc.",Information Technology
+US,NFLX,"Netflix, Inc.",Communication Services
+US,NI,NiSource Inc,Utilities
+US,NKE,"Nike, Inc.",Consumer Discretionary
+US,NLY,"Annaly Capital Management, Inc.",Financials
+US,NOC,Northrop Grumman Corp.,Industrials
+US,NOW,"ServiceNow, Inc.",Information Technology
+US,NRG,"NRG Energy, Inc.",Utilities
+US,NSC,Norfolk Southern Corporation,Industrials
+US,NTAP,"NetApp, Inc.",Information Technology
+US,NTNX,"Nutanix, Inc. Class A",Information Technology
+US,NTRA,"Natera, Inc.",Health Care
+US,NTRS,Northern Trust Corporation,Financials
+US,NTSK,Netskope Inc.,Information Technology
+US,NUE,Nucor Corporation,Materials
+US,NVDA,NVIDIA Corporation,Information Technology
+US,NVR,"NVR, Inc.",Real Estate
+US,NWS,News Corporation,Communication Services
+US,NXT,Nextpower Inc.,Industrials
+US,NYT,New York Times Company Class A,Communication Services
+US,O,Realty Income Corporation,Real Estate
+US,ODFL,"Old Dominion Freight Line, Inc.",Industrials
+US,OGE,OGE Energy Corp.,Utilities
+US,OHI,"Omega Healthcare Investors, Inc.",Real Estate
+US,OKE,"ONEOK, Inc.",Energy
+US,OKTA,"Okta, Inc. Class A",Information Technology
+US,OMC,Omnicom Group Inc.,Communication Services
+US,ON,ON Semiconductor Corporation,Information Technology
+US,ORCL,Oracle Corporation,Information Technology
+US,ORLY,"O'Reilly Automotive, Inc.",Consumer Discretionary
+US,OTIS,Otis Worldwide Corporation,Industrials
+US,OVV,Ovintiv Inc. (DE),Energy
+US,OWL,Blue Owl Capital Inc.,Financials
+US,OXY,Occidental Petroleum Corporatio,Energy
+US,P,Everpure Inc.,Information Technology
+US,PAA,"Plains All American Pipeline, L.P.",Energy
+US,PAG,"Penske Automotive Group, Inc.",Consumer Discretionary
+US,PANW,"Palo Alto Networks, Inc.",Information Technology
+US,PAYC,"Paycom Software, Inc.",Information Technology
+US,PAYX,"Paychex, Inc.",Industrials
+US,PCAR,PACCAR Inc,Industrials
+US,PCG,PG&E Corporation,Utilities
+US,PCOR,Procore Technologies Inc.,Information Technology
+US,PEG,Public Service Enterprise Group Inc,Utilities
+US,PEN,"Penumbra, Inc.",Health Care
+US,PEP,"PepsiCo, Inc.",Consumer Staples
+US,PFE,"Pfizer, Inc.",Health Care
+US,PFG,"Principal Financial Group, Inc.",Financials
+US,PFGC,Performance Food Group Company,Consumer Staples
+US,PG,The Procter & Gamble Company,Consumer Staples
+US,PGR,Progressive Corporation,Financials
+US,PH,Parker-Hannifin Corporation,Industrials
+US,PHM,"PulteGroup, Inc.",Consumer Discretionary
+US,PINS,"Pinterest, Inc.",Communication Services
+US,PKG,Packaging Corporation of America,Materials
+US,PLD,"Prologis, Inc.",Real Estate
+US,PLTR,Palantir Technologies Inc. Class A,Information Technology
+US,PM,Philip Morris International Inc.,Consumer Staples
+US,PNC,"The PNC Financial Services Group, Inc.",Financials
+US,PNFP,"Pinnacle Financial Partners, Inc.",Financials
+US,PNW,Pinnacle West Capital Corp,Utilities
+US,PPG,"PPG Industries, Inc.",Materials
+US,PPL,PPL Corporation,Utilities
+US,PPLC,PPL Corporation Corporate Units,Utilities
+US,PR,Permian Resources Corporation,Energy
+US,PRAX,"Praxis Precision Medicines, Inc.",Health Care
+US,PRU,"Prudential Financial, Inc.",Financials
+US,PS,Pershing Square Inc.,Financials
+US,PSA,Public Storage,Real Estate
+US,PSX,Phillips 66,Energy
+US,PTC,PTC Inc.,Information Technology
+US,PWR,"Quanta Services, Inc.",Industrials
+US,PYPL,"PayPal Holdings, Inc.",Financials
+US,Q,Qnity Electronics Inc.,Information Technology
+US,QCOM,QUALCOMM Incorporated,Information Technology
+US,QNT,Quantinuum Inc.,Information Technology
+US,QXO,QXO Inc.,Industrials
+US,R,"Ryder System, Inc.",Industrials
+US,RBA,"RB Global, Inc.",Industrials
+US,RBC,RBC Bearings Incorporated,Industrials
+US,RBLX,Roblox Corporation,Communication Services
+US,RBRK,Rubrik Inc.,Information Technology
+US,RCL,Royal Caribbean Group,Consumer Discretionary
+US,RDDT,Reddit Inc.,Communication Services
+US,REG,Regency Centers Corporation,Real Estate
+US,REGN,"Regeneron Pharmaceuticals, Inc.",Health Care
+US,RF,Regions Financial Corporation,Financials
+US,RGA,"Reinsurance Group of America, Incorporated",Financials
+US,RGEN,Repligen Corporation,Health Care
+US,RGLD,"Royal Gold, Inc.",Materials
+US,RIVN,Rivian Automotive Inc.,Consumer Discretionary
+US,RJF,"Raymond James Financial, Inc.",Financials
+US,RKLB,Rocket Lab USA Inc.,Industrials
+US,RKT,"Rocket Companies, Inc.",Financials
+US,RL,Ralph Lauren Corporation Class A,Consumer Discretionary
+US,RMD,ResMed Inc.,Health Care
+US,ROK,"Rockwell Automation, Inc.",Industrials
+US,ROL,"Rollins, Inc.",Industrials
+US,ROP,"Roper Technologies, Inc.",Information Technology
+US,ROST,"Ross Stores, Inc.",Consumer Discretionary
+US,RPM,RPM International Inc.,Materials
+US,RPRX,Royalty Pharma Plc Class A,Health Care
+US,RRC,Range Resources Corporation,Energy
+US,RRX,Regal Rexnord Corporation,Industrials
+US,RS,Reliance Steel & Aluminum Co.,Materials
+US,RSG,"Republic Services, Inc.",Industrials
+US,RTX,RTX Corporation,Industrials
+US,RVMD,"Revolution Medicines, Inc.",Health Care
+US,RVTY,Revvity Inc.,Health Care
+US,RYAN,Ryan Specialty Holdings Inc.,Financials
+US,S,SentinelOne Inc.,Information Technology
+US,SAIL,SailPoint Inc.,Information Technology
+US,SBAC,SBA Communications Corporation,Real Estate
+US,SBUX,Starbucks Corporation,Consumer Discretionary
+US,SCCO,Southern Copper Corporation,Materials
+US,SCHW,The Charles Schwab Corporation,Financials
+US,SEIC,SEI Investments Company,Financials
+US,SF-PB,Stifel Financial Corp.,Financials
+US,SGI,Somnigroup International Inc.,Consumer Discretionary
+US,SHW,Sherwin-Williams Company,Materials
+US,SIRI,Sirius XM Holdings Inc.,Communication Services
+US,SITM,SiTime Corporation,Information Technology
+US,SJM,J.M. Smucker Company,Consumer Staples
+US,SKYD,Skydance Corporation,Communication Services
+US,SLB,Slb N.V.,Energy
+US,SLMBP,SLM Corporation,Financials
+US,SMCI,"Super Micro Computer, Inc.",Information Technology
+US,SMMT,Summit Therapeutics Inc.,Health Care
+US,SMTC,Semtech Corporation,Information Technology
+US,SNA,Snap-on Incorporated,Industrials
+US,SNDK,Sandisk Corporation,Information Technology
+US,SNOW,"Snowflake, Inc.",Information Technology
+US,SNPS,"Synopsys, Inc.",Information Technology
+US,SNX,TD SYNNEX Corporation,Information Technology
+US,SO,The Southern Company,Utilities
+US,SOFI,"SoFi Technologies, Inc.",Financials
+US,SOLV,Solventum Corporation,Health Care
+US,SOMN,Southern Company (The) 2025 Series A Corporate Units,Utilities
+US,SPCX,Space Exploration Technologies Corp.,Industrials
+US,SPG,"Simon Property Group, Inc.",Real Estate
+US,SPGI,S&P Global Inc.,Financials
+US,SRE,Sempra Energy,Utilities
+US,SSNC,"SS&C Technologies Holdings, Inc.",Information Technology
+US,STLD,"Steel Dynamics, Inc.",Materials
+US,STT,State Street Corporation,Financials
+US,STZ,"Constellation Brands, Inc.",Consumer Staples
+US,SUI,"Sun Communities, Inc.",Real Estate
+US,SUNB,Sunbelt Rentals Holdings Inc.,Industrials
+US,SWK,"Stanley Black & Decker, Inc.",Industrials
+US,SWKS,"Skyworks Solutions, Inc.",Information Technology
+US,SYF,Synchrony Financial,Financials
+US,SYK,Stryker Corporation,Health Care
+US,SYM,Symbotic Inc.,Industrials
+US,SYY,Sysco Corporation,Consumer Staples
+US,T,AT&T Inc.,Communication Services
+US,TDG,TransDigm Group Incorporated,Industrials
+US,TDY,Teledyne Technologies Incorporated,Information Technology
+US,TEM,Tempus AI Inc.,Health Care
+US,TER,"Teradyne, Inc.",Information Technology
+US,TFC,Truist Financial Corporation,Financials
+US,TGT,Target Corporation,Consumer Discretionary
+US,THC,Tenet Healthcare Corporation,Health Care
+US,TJX,TJX Companies Inc,Consumer Discretionary
+US,TKO,TKO Group Holdings Inc.,Communication Services
+US,TLN,Talen Energy Corporation,Utilities
+US,TMO,Thermo Fisher Scientific Inc.,Health Care
+US,TMUS,"T-Mobile US, Inc.",Communication Services
+US,TOL,"Toll Brothers, Inc.",Consumer Discretionary
+US,TOST,Toast Inc.,Information Technology
+US,TPL,Texas Pacific Land Corporation,Energy
+US,TPR,"Tapestry, Inc.",Consumer Discretionary
+US,TRGP,Targa Resources Corp.,Energy
+US,TRMB,Trimble Inc.,Information Technology
+US,TROW,"T. Rowe Price Group, Inc.",Financials
+US,TRU,TransUnion,Industrials
+US,TRV,"Travelers Companies, Inc.",Financials
+US,TSCO,Tractor Supply Company,Consumer Discretionary
+US,TSLA,"Tesla, Inc.",Consumer Discretionary
+US,TSN,"Tyson Foods, Inc. Class A",Consumer Staples
+US,TTWO,"Take-Two Interactive Software, Inc.",Communication Services
+US,TW,"Tradeweb Markets, Inc. Class A",Financials
+US,TWLO,Twilio Inc.,Information Technology
+US,TXN,Texas Instruments Incorporated,Information Technology
+US,TXRH,"Texas Roadhouse, Inc.",Consumer Discretionary
+US,TXT,Textron Inc.,Industrials
+US,TYL,"Tyler Technologies, Inc.",Information Technology
+US,U,Unity Software Inc.,Information Technology
+US,UAL,"United Airlines Holdings, Inc.",Industrials
+US,UBER,"Uber Technologies, Inc.",Information Technology
+US,UDR,"UDR, Inc.",Real Estate
+US,UHAL,U-Haul Holding Company,Industrials
+US,UHS,"Universal Health Services, Inc. Class B",Health Care
+US,UI,Ubiquiti Inc.,Information Technology
+US,ULS,UL Solutions Inc.,Industrials
+US,ULTA,Ulta Beauty Inc.,Consumer Discretionary
+US,UNH,UnitedHealth Group Incorporated,Health Care
+US,UNM,Unum Group,Financials
+US,UNP,Union Pacific Corporation,Industrials
+US,UPS,"United Parcel Service, Inc.",Industrials
+US,URI,"United Rentals, Inc.",Industrials
+US,USB,U.S. Bancorp,Financials
+US,USFD,US Foods Holding Corp.,Consumer Staples
+US,UTHR,United Therapeutics Corporation,Health Care
+US,V,Visa Inc.,Financials
+US,VEEV,Veeva Systems Inc Class A,Health Care
+US,VG,Venture Global Inc.,Energy
+US,VICI,VICI Properties Inc.,Real Estate
+US,VLO,Valero Energy Corporation,Energy
+US,VLTO,Veralto Corp,Industrials
+US,VLYPO,Valley National Bancorp,Financials
+US,VMC,Vulcan Materials Company,Materials
+US,VMRK,Vivmark Residential,Real Estate
+US,VNOM,Viper Energy Partners LP,Energy
+US,VRSK,"Verisk Analytics, Inc.",Industrials
+US,VRSN,"VeriSign, Inc.",Information Technology
+US,VRT,Vertiv Holdings Co,Industrials
+US,VRTX,Vertex Pharmaceuticals Incorporated,Health Care
+US,VST,Vistra Corp.,Utilities
+US,VTR,"Ventas, Inc.",Real Estate
+US,VTRS,"Viatris, Inc.",Health Care
+US,VYLR,Vylor Inc.,Materials
+US,VZ,Verizon Communications Inc.,Communication Services
+US,W,Wayfair Inc.,Consumer Discretionary
+US,WAB,Westinghouse Air Brake Technologies Corporation,Industrials
+US,WAT,Waters Corporation,Health Care
+US,WCC,"WESCO International, Inc.",Industrials
+US,WDAY,"Workday, Inc. Class A",Information Technology
+US,WDC,Western Digital Corporation,Information Technology
+US,WEC,WEC Energy Group Inc,Utilities
+US,WELL,Welltower Inc.,Real Estate
+US,WES,"Western Midstream Partners, LP",Energy
+US,WFC,Wells Fargo & Company,Financials
+US,WM,"Waste Management, Inc.",Industrials
+US,WMB,"The Williams Companies, Inc.",Energy
+US,WMG,Warner Music Group Corp. Class A,Communication Services
+US,WMT,Walmart Inc.,Consumer Staples
+US,WPC,W. P. Carey Inc.,Real Estate
+US,WRB,W. R. Berkley Corporation,Financials
+US,WRB-PF,W.R. Berkley Corporation 5.10%,Financials
+US,WRB-PG,W.R. Berkley Corporation 4.25%,Financials
+US,WRB-PH,W.R. Berkley Corporation 4.125%,Financials
+US,WSM,"Williams-Sonoma, Inc.",Consumer Discretionary
+US,WSO,"Watsco, Inc.",Industrials
+US,WST,"West Pharmaceutical Services, Inc.",Health Care
+US,WTRG,"Essential Utilities, Inc.",Utilities
+US,WTS,"Watts Water Technologies, Inc. Class A",Industrials
+US,WWD,"Woodward, Inc.",Industrials
+US,WY,Weyerhaeuser Company,Real Estate
+US,XEL,Xcel Energy Inc.,Utilities
+US,XOM,Exxon Mobil Corporation,Energy
+US,XPO,"XPO, Inc.",Industrials
+US,XYL,Xylem Inc.,Industrials
+US,XYZ,Block Inc.,Financials
+US,YUM,"Yum! Brands, Inc.",Consumer Discretionary
+US,ZBH,"Zimmer Biomet Holdings, Inc.",Health Care
+US,ZBRA,Zebra Technologies Corporation Class A,Information Technology
+US,ZM,"Zoom Video Communications, Inc.",Information Technology
+US,ZS,"Zscaler, Inc.",Information Technology
+US,ZTS,Zoetis Inc.,Health Care

@@ -30,6 +30,8 @@ tmp_output/
 # sourced reference data that ships with the code
 !investbot/config/index_history/*.csv
 !investbot/config/charges_history/*.csv
+!investbot/config/asset_history/*.csv
+!investbot/world/companies.csv
 *.parquet
 
 # Large / personal docs
