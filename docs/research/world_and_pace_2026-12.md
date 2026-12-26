@@ -67,4 +67,4 @@ A round trip costs about 0.7% before 20% tax. Only bad results move far enough i
 
 A first run showed FASTIN losing 12% a year. That was a bug (a company with two events in one week was on the list twice, paid for twice and held once). Fixed, tested, and the simulator now refuses such lists; the table is the corrected run.
 
-**Still open:** real bulk and block deals with the buyer's name. The registers found start in 2026. We save NSE's file every day from 2026-12-24 (`investbot/nse/deals.py`); history since 2004 sits behind NSE's website.
+**Real bulk and block deals:** tested afterwards on NSE's archive since 2004, `big_money_2026-12.md`. 0 of 8 pass, but it is the one signal that did better weekly than monthly.

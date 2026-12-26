@@ -41,7 +41,8 @@ or left them equal (within 0.01x). Yearly rebalancing made falls smaller without
 **The move to cash** halves the worst fall on every decision day tried, but its extra return belonged to month-end only (average day 18.7% a year, not 22.4%).
 **Weekly decisions** (`cadence_2026-12.md`): 0 of 4 tests pass; the lead of up to 1 point is smaller than what changing the starting week does.
 
-**What improves it (`improve_2026-12.md`):** nothing we could test passes: 15 changes, 6 stand-ins for value, 6 ways to read events faster. 30 companies stay: 10 to 30 are alike, above 45 it gets worse.
+**What improves it (`improve_2026-12.md`):** nothing we could test passes: 15 changes, 6 stand-ins for value, 6 ways to read events faster, 10 uses of big deals. 30 companies stay: 10 to 30 are alike, above 45 it gets worse.
+**Following big money (`big_money_2026-12.md`):** 0 of 8 pass on 22 years of named bulk and block deals. Reading funds' deals weekly added up to 1.6 points a year, inside the noise. Watched, not used.
 **What is missing (`world_and_pace_2026-12.md`):** value from real accounts. It would have added most to this rule in India and in 20 of 21 other countries. Collector: `slow filings`.
 **Is it an accident of Indian history?** No: the nearest published relative was positive in all 21 other countries tested. The same rule now runs on paper in 13 of them (`docs/WORLD.md`).
 
@@ -76,7 +77,7 @@ A failed audit logs nothing. A month missed is not made up later; the book holds
 1. Paper log every month, India and 13 countries (first ones 1 to 10 January 2027).
 2. **Value and profit growth from NSE's own filings** (from 2018, dated by the minute): collect, check, pre-register, one test.
 3. Money pilot from April 2027: at most 5% of equity, placed by Ankit by hand, after 3 clean decisions. The 25% step stays at month 12.
-4. Bulk and block deals: saved daily; tested when there is enough, or when the history is downloaded.
+4. Bulk and block deals: tested, not used. Saved daily; looked at again with 12 new months (January 2028).
 5. The smallest amount of money the sleeve works with.
 
 **Apart for now (Ankit, 2026-12-26):** Dynora's goals and household plans stay out of InvestBot's design, tests and reports until the strategy has proven itself. The one-way contract stays as it is.

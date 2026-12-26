@@ -20,6 +20,7 @@ RULES = ("PATIENT", "TAXDATE", "TOP5PCT", "SMALLER", "PAYERS", "RESULTS", "DELIV
 SPLIT, SMALL_FLOOR = "2015-12", 1e7
 WINDOW = {"PAYERS": ("2010-01", "2018-06"), "RESULTS": ("2018-09", "2022-10"), "DELIVERY": ("2020-11", "2023-11")}  # first month, last of the early half
 WEIGHT = 1 / 3
+AVOID_DAYS = 183
 LITE = ("REVERSAL", "YIELD", "SEASON")  # PREREG_value_lite.md
 WINDOW["YIELD"] = WINDOW["PAYERS"]
 
@@ -29,6 +30,8 @@ class Extra:
     dividends: pd.DataFrame  # root, d, amount per adjusted share
     results: pd.DataFrame  # root, filed, ready, value
     delivery: pd.DataFrame  # root, m, x at every decision day
+    deals: pd.DataFrame | None = None  # root, m, x likewise (PREREG_big_money.md)
+    unknown: pd.DataFrame | None = None  # root, d: big one-way trades by parties that aren't known investors (PREREG_avoid_unknown.md)
 
 
 @dataclass
@@ -66,7 +69,11 @@ class Day:
 
     def ranks(self, base: str, rules: tuple = ()) -> dict:
         u = self.universe(SMALL_FLOOR if "SMALLER" in rules else signals.FLOORS["LIQ"], "PAYERS" in rules)
-        for name in ("RESULTS", "DELIVERY", *LITE):
+        if "AVOID" in rules:
+            seen = extra.as_of(self.extra.unknown, self.decide, "d", None, AVOID_DAYS)[["root", "m"]]
+            u = u.merge(seen, on=["root", "m"], how="left", indicator="_seen")
+            u = u[u["_seen"] == "left_only"].drop(columns="_seen")
+        for name in ("RESULTS", "DELIVERY", "DEALS", *LITE):
             if name in rules:
                 x = self.score(name)
                 u = u.drop(columns="x", errors="ignore").merge(x, on=["root", "m"], how="left")
@@ -78,6 +85,8 @@ class Day:
         """(root, m, x): higher is better, known by the decision day."""
         if name == "DELIVERY":
             return self.extra.delivery
+        if name == "DEALS":
+            return self.extra.deals
         if name == "RESULTS":
             return extra.as_of(self.extra.results, self.decide, "ready", "value", extra.FRESH, "filed")
         if name == "YIELD":

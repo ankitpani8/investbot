@@ -86,3 +86,4 @@
 - 2026-12-26 Other countries, missing information, a pace per indicator (`PREREG_world_and_pace.md`): the rule's relative is positive in all 21 other countries; value is the information most worth having; reading events faster loses. Value stand-ins: 0 of 6.
 - 2026-12-26 World paper book: 13 countries (`python main.py world`, `docs/WORLD.md`). Clerk also saves NSE's bulk and block deals daily (`slow deals`).
 - 2026-12-26 `slow filings` collects NSE's quarterly results (value, profit growth). The simulator refuses a list with a company twice. Household twins left the paper report.
+- 2026-12-26 Bulk and block deals since 2004 (`PREREG_big_money.md`, `PREREG_avoid_unknown.md`, `scripts/study_big_money.py`): 0 of 10 pass; funds' deals read weekly are the nearest miss.

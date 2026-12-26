@@ -99,7 +99,7 @@ and the master plan. The research runs on the panel in `~/investbot_data/nse`, n
    it to make something pass. A model replaces the simple rule only by beating it there.
 4. **Allowed research now:** the smallest workable capital, a point-in-time fundamentals source. The fall-reducing rules were tested once
    (`docs/research/risk_rules_2026-12.md`, none passes), and so were weekly decisions (`cadence_2026-12.md`): don't retest them on the same history.
-   Same for the rules in `improve_2026-12.md` and `world_and_pace_2026-12.md`. Report any new monthly rule over several decision days, not month-end alone. No third model on
+   Same for the rules in `improve_2026-12.md`, `world_and_pace_2026-12.md` and `big_money_2026-12.md`. Report any new monthly rule over several decision days, not month-end alone. No third model on
    the same price features: two have failed. A new model needs new information first.
    Settings live in `config/sleeve.yaml` (registered values in `investbot/slow/settings.py`). Agents never edit the yaml:
    only Ankit changes what the paper book runs on.

@@ -50,3 +50,11 @@ def collect(folder: Path = sources.DATA_DIR, get: Callable[[str], bytes | None] 
             g.to_csv(out / f"{day:%Y-%m-%d}_{kind}.csv", index=False)
         said.append(f"{kind}: {len(d)} deals of {d['d'].max():%Y-%m-%d}" if len(d) else f"{kind}: none")
     return "; ".join(said)
+
+
+def history(folder: Path = sources.DATA_DIR) -> pd.DataFrame:
+    """The archive since 2004 (deals_history/nse_<kind>_deals_2004_2026.csv, saved from NSE's website) and the days collected since."""
+    old = pd.concat([parse((folder / "deals_history" / f"nse_{k}_deals_2004_2026.csv").read_bytes(), k) for k in KINDS], ignore_index=True)
+    new = [pd.read_csv(f, parse_dates=["d"]) for f in sorted((folder / "deals").glob("*.csv"))]
+    new = [x[x["d"] > old["d"].max()] for x in new]
+    return pd.concat([old, *[x for x in new if len(x)]], ignore_index=True)

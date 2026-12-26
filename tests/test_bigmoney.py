@@ -40,3 +40,12 @@ def test_the_archive_header_is_read():
     body = b'"Date ","Symbol ","Security Name ","Client Name ","Buy / Sell ","Quantity Traded ","Trade Price / Wght. Avg. Price ","Remarks "\n"04-JAN-2004","AXLES","A","B FUND ","SELL","1,01,235","1,595.00","-"\n'
     x = deals.parse(body, "bulk").iloc[0]
     assert (x["quantity"], x["price"], x["side"]) == (101235, 1595.0, "SELL")
+
+
+def test_avoided_companies_come_back_after_half_a_year():
+    from investbot.slow import extra
+    from investbot.slow.improve import AVOID_DAYS
+
+    e = pd.DataFrame({"root": ["A"], "d": pd.to_datetime(["2026-01-05"])})
+    m = pd.DatetimeIndex(["2026-01-02", "2026-01-05", "2026-07-07", "2026-07-08"])
+    assert extra.as_of(e, m, "d", None, AVOID_DAYS)["m"].tolist() == [m[1], m[2]]

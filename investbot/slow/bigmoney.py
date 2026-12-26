@@ -62,7 +62,8 @@ def net_bought(flow: pd.DataFrame, daily: pd.DataFrame, days: pd.DatetimeIndex) 
     roll = lambda c: by[c].transform(lambda s: s.rolling(WINDOW, min_periods=1).sum())  # noqa: E731
     x["x"] = np.where(roll("any") > 0, roll("value") / roll("tv"), np.nan)
     x = x.dropna(subset=["x"]).sort_values("d")
-    want = pd.DataFrame({"m": days.sort_values()})
+    x["d"] = x["d"].astype("datetime64[ns]")
+    want = pd.DataFrame({"m": days.sort_values().astype("datetime64[ns]")})
     parts = []
     for root, g in x.groupby("root", sort=False):
         y = pd.merge_asof(want, g[["d", "x"]], left_on="m", right_on="d", tolerance=pd.Timedelta(days=10)).dropna(subset=["x"])
