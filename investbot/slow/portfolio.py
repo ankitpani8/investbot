@@ -152,6 +152,8 @@ def simulate(
     """
     free_order = lambda side, value, day: SimpleNamespace(brokerage=0.0, total=0.0, stt=0.0)  # noqa: E731
     order_cost = _order_cost if charges else free_order
+    if any(len(np.unique(x)) != len(x) for x in ranks.values()):
+        raise ValueError("a company appears twice on a list: it would be paid for twice and held once")
     slip = market.slip * slip_multiple
     can_sell = np.isfinite(market.fill) & ~(respect_circuits & (market.locked < 0))
     can_buy = np.isfinite(market.fill) & ~(respect_circuits & (market.locked > 0))

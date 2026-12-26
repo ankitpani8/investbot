@@ -94,3 +94,8 @@ def test_fund_windows_need_a_full_record():
     assert funds.window(r, "2023-12", 3).index.tolist() == ["a"]
     assert funds.window(r, "2023-12", 3)["a"] == pytest.approx(1.01**12 - 1)
     assert funds.place(pd.Series([0.1, 0.2, 0.3, 0.4]), 0.25) == 0.5
+
+
+def test_a_list_with_a_company_twice_is_refused():
+    with pytest.raises(ValueError, match="twice"):
+        _run(_market(np.full((3, 2), 100.0)), [[0, 0, 1]] * 3)
