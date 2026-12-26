@@ -21,7 +21,7 @@ NAMES = {"Date": "d", "Symbol": "symbol", "Client Name": "client", "Buy/Sell": "
 def parse(body: bytes, kind: str) -> pd.DataFrame:
     """d, symbol, client, side, quantity, price, kind. Raises when it isn't the deals file."""
     d = pd.read_csv(io.BytesIO(body), dtype=str, skipinitialspace=True)
-    d.columns = [str(c).strip() for c in d.columns]
+    d.columns = [str(c).strip().replace(" / ", "/", 1) if str(c).startswith("Buy") else str(c).strip() for c in d.columns]  # the archive writes "Buy / Sell "
     price = next((c for c in d.columns if c.startswith("Trade Price")), None)
     if price is None or not set(NAMES) <= set(d.columns):
         raise ValueError(f"{kind}.csv has other columns than expected")

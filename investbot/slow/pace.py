@@ -80,11 +80,12 @@ def fading(events: pd.DataFrame, opens: np.ndarray, closes: np.ndarray, eligible
     return pd.DataFrame(rows)
 
 
-def overlay(slow: dict, ends: pd.DatetimeIndex, events: pd.DataFrame, roots: np.ndarray, out: bool, into: bool) -> dict[pd.Timestamp, np.ndarray]:
+def overlay(slow: dict, ends: pd.DatetimeIndex, events: pd.DataFrame, roots: np.ndarray, out: bool, into: bool,
+            goods=GOOD, bads=BAD) -> dict[pd.Timestamp, np.ndarray]:
     """Weekly lists from the month's list plus the events known by each week-end."""
     e = events[events["root"].isin(roots)]
     col, week = np.searchsorted(roots, e["root"].to_numpy(str)), ends.searchsorted(e["d"])
-    good, bad = e["kind"].isin(GOOD).to_numpy(), e["kind"].isin(BAD).to_numpy()
+    good, bad = e["kind"].isin(goods).to_numpy(), e["kind"].isin(bads).to_numpy()
     lists, base, dropped = {}, None, set()
     ups = [np.unique(col[(week == w) & good]) for w in range(len(ends))]  # two events in a week are one company
     downs = [col[(week == w) & bad] for w in range(len(ends))]
@@ -114,7 +115,7 @@ def overlay(slow: dict, ends: pd.DatetimeIndex, events: pd.DataFrame, roots: np.
 RULES = {"FASTOUT": (True, False), "FASTIN": (False, True), "OWNPACE": (True, True)}
 
 
-def run_tests(grid: cadence.Grid, events: pd.DataFrame) -> pd.DataFrame:
+def run_tests(grid: cadence.Grid, events: pd.DataFrame, goods=GOOD, bads=BAD) -> pd.DataFrame:
     rows = []
     for base in ("COMBO", "MOMVOL"):
         slow = grid.ranks(base, grid.month_last)
@@ -122,7 +123,7 @@ def run_tests(grid: cadence.Grid, events: pd.DataFrame) -> pd.DataFrame:
         ref = {k: grid.run(slow, **w) for k, w in spans.items()}
         rows.append({"base": base, "rule": "monthly", **cadence.describe(ref["cagr"], grid.rf), "early": ref["early"].cagr, "late": ref["late"].cagr})
         for rule, (out, into) in RULES.items():
-            lists = overlay(slow, grid.ends[grid.ends >= pd.Timestamp(study.START)], events, grid.market.roots, out, into)
+            lists = overlay(slow, grid.ends[grid.ends >= pd.Timestamp(study.START)], events, grid.market.roots, out, into, goods, bads)
             runs: dict[str, portfolio.Run] = {k: grid.run(lists, **w) for k, w in spans.items()}
             rows.append({"base": base, "rule": rule, **cadence.describe(runs["cagr"], grid.rf), "early": runs["early"].cagr, "late": runs["late"].cagr,
                          "p": cadence.lead_p(runs["cagr"].nav, ref["cagr"].nav), "ahead": all(runs[k].cagr > ref[k].cagr for k in spans)})
