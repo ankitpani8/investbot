@@ -99,3 +99,15 @@ def test_fund_windows_need_a_full_record():
 def test_a_list_with_a_company_twice_is_refused():
     with pytest.raises(ValueError, match="twice"):
         _run(_market(np.full((3, 2), 100.0)), [[0, 0, 1]] * 3)
+
+
+def test_reversal_season_and_yield_by_hand():
+    m = pd.date_range("2018-01-31", periods=73, freq="ME")
+    close = pd.DataFrame({"A": np.arange(100.0, 173.0)}, index=m)
+    assert extra.long_reversal(close)["A"].iloc[72] == pytest.approx(-(160 / 112 - 1))
+    # at the end of January 2024 the coming month is February: February 2019 to 2022
+    want = np.mean([close["A"].iloc[i + 1] / close["A"].iloc[i] - 1 for i in (48, 36, 24, 12)])
+    assert extra.same_month(close)["A"].iloc[72] == pytest.approx(want)
+    pd.testing.assert_frame_equal(extra.same_month(close).iloc[:60], extra.same_month(close.iloc[:60]))
+    pay = pd.DataFrame({"root": ["A"] * 3, "d": pd.to_datetime(["2023-01-31", "2023-06-01", "2024-02-01"]), "amount": [9.0, 2.0, 9.0]})
+    assert extra.yearly_yield(pay, pd.DataFrame({"root": ["A", "B"], "m": m[72], "c": [100.0, 50.0]}))["x"].tolist() == [0.02, 0.0]

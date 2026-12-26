@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from investbot.nse import audit
+from investbot.nse import audit, deals, filings
 from investbot.nse.store import DECISIONS, Store
 from investbot.slow import (
     cadence, contract, extra, features, gold, improve, metrics, mix, ml, overlays, paper, portfolio, report, review, risk, settings, signals, study, twins,
@@ -25,6 +25,24 @@ from investbot.slow import (
 MARKET_PREMIUM = settings.S["assumptions"]["market_premium"]
 NOT_DUE = 3  # exit code
 FUNDS = ("nifty 500", "nifty200 momentum 30", "nifty midcap150 momentum 50")
+
+
+def cmd_deals(_args) -> None:
+    print(deals.collect())
+
+
+def cmd_filings(args) -> None:
+    """Read NSE's results filings of every company that was ever large enough to buy since 2018."""
+    if os.environ.get("INVESTBOT_AGENT"):
+        raise ValueError("agents don't download")
+    store = Store()
+    folder, months = store.folder / "extra", store.months()
+    if not (folder / "results_filings.csv").exists():
+        filings.fetch_list(folder)
+    late = months[months["m"] >= "2018-01-01"]
+    roots = set(late.loc[signals.in_universe(late, signals.FLOORS["LIQ"]), "root"])
+    names = store.symbols()
+    print(filings.collect(folder, 60 * args.hours, set(names[names.isin(roots)].index)))
 
 
 def cmd_universe(argv: list[str]) -> None:
@@ -341,20 +359,6 @@ def cmd_decide(args) -> None:
     print(f"BUY ({len(buy)}): {', '.join(buy) or '-'}\nSELL ({len(sell)}): {', '.join(sell) or '-'}")
 
 
-def _paper_twins(store: Store, navs: dict[str, pd.Series], index: pd.Series, rates: pd.Series) -> pd.DataFrame | None:
-    """The registered households, all starting at the first paper decision, on the paper books' own results."""
-    ends = index.index
-    if len(ends) < 2:
-        return None
-    etf = _gold_and_intl(store, [f"{m:%Y-%m}" for m in ends[1:]])
-    rate = rates.reindex(ends[1:]).to_numpy()
-    books = np.array([[study.monthly(navs[b]).to_numpy()] * len(twins.BANDS) for b in twins.BOOKS])
-    ret = twins.Returns([f"{m:%Y-%m}" for m in ends[1:]], study.monthly(index).to_numpy() - FUND_FEE / 12, rate, etf["gold"].to_numpy(),
-                        rate * (1 - settings.S["assumptions"]["cash_tax"]), etf["intl"].to_numpy(), books, np.ones(len(twins.BOOKS)))
-    longest = max(len(ends), 132)
-    return twins.score([twins.since(twins.households(longest=longest), twins.settings(), ret)], twins.settings())
-
-
 MOMENTUM_FUND = "MOMOMENTUM"  # rung 2 of docs/BENCHMARK.md: if the sleeve can't beat it, buy it and stop
 
 
@@ -463,7 +467,7 @@ def cmd_review(args) -> None:
 def cmd_paper(_args) -> None:
     store = Store()
     months, sessions, log = store.months(), store.sessions(), paper.read_log(store.decisions)
-    rows, orders, hold, lives = [], pd.DataFrame(), [], None
+    rows, orders, hold = [], pd.DataFrame(), []
     if log:
         market, runs, rates = _paper_runs(store, months, sessions, log)
         navs = {}
@@ -488,14 +492,13 @@ def cmd_paper(_args) -> None:
         rows.append({"book": "NIFTY 500 (price index)", "value": f"Rs {portfolio.CAPITAL * n.iloc[-1] / n.iloc[0]:,.0f}",
                      "return": report.pct(n.iloc[-1] / n.iloc[0] - 1), "worst fall": report.pct(study.drawdown(n)), "costs": "–"})
         hold = paper.target_names(log)[0]
-        lives = _paper_twins(store, navs, n, rates)
     r = paper.feature_relevance(months)
     r = r.reindex(r["recent"].abs().sort_values(ascending=False).index).head(10)
     table = pd.DataFrame({"feature": r.index, "last 36 months": r["recent"].map("{:+.3f}".format), "before": r["before"].map("{:+.3f}".format),
                           "t (36 months)": r["t_recent"].map("{:+.1f}".format)})
     text = report.paper(date=_now().astimezone(paper.IST).date().isoformat(), last=f"{sessions[-1]:%Y-%m-%d}", failures=_checks(store, months, log), log=log,
                         results=pd.DataFrame(rows), orders=orders, hold=hold, relevance=table,
-                        capacity=paper.capacity(months, hold) if hold else 0.0, lives=lives)
+                        capacity=paper.capacity(months, hold) if hold else 0.0)
     out = store.decisions.with_name("REPORT.md")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text)
@@ -564,6 +567,10 @@ def cmd_slow(argv: list[str]) -> None:
     i.add_argument("--out", default="docs/research/improve_2026-12.md")
     i.add_argument("--reuse", action="store_true", help="tabulate the saved runs again")
     i.set_defaults(run=cmd_improve)
+    f = sub.add_parser("filings", help="collect NSE's quarterly results for value and profit growth; stop and restart as you like")
+    f.add_argument("--hours", type=float, default=8.0)
+    f.set_defaults(run=cmd_filings)
+    sub.add_parser("deals", help="save NSE's bulk and block deals of the latest session").set_defaults(run=cmd_deals)
     sub.add_parser("try", help="backtest the current settings and compare with earlier tries").set_defaults(run=cmd_try)
     k = sub.add_parser("dynora", help="print the row for Dynora's signals table")
     k.add_argument("--json", action="store_true")

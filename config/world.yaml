@@ -1,0 +1,17 @@
+# Markets of the world paper book (docs/WORLD.md). A new market is one block here plus its companies in investbot/world/companies.csv.
+# Chosen before any of their results were seen: free daily data, 100+ liquid companies, open to foreigners, spread over regions.
+#   suffix: Yahoo's ending of the symbol    unit: 0.01 when prices are quoted in pence or cents    usd: dollars per unit of currency (liquidity floor only, Dec 2026, rough)
+#   cost: share lost per order, slippage, broker and local transaction tax together (estimate, on the careful side)    fund: a listed fund on the local market
+US: {name: United States, region: Americas, suffix: "", unit: 1, usd: 1.0, cost: 0.0010, fund: VTI}
+CA: {name: Canada, region: Americas, suffix: .TO, unit: 1, usd: 0.72, cost: 0.0015, fund: XIC.TO}
+BR: {name: Brazil, region: Americas, suffix: .SA, unit: 1, usd: 0.18, cost: 0.0025, fund: BOVA11.SA}
+GB: {name: United Kingdom, region: Europe, suffix: .L, unit: 0.01, usd: 1.30, cost: 0.0040, fund: VMID.L}
+DE: {name: Germany, region: Europe, suffix: .DE, unit: 1, usd: 1.15, cost: 0.0015, fund: EXS1.DE}
+FR: {name: France, region: Europe, suffix: .PA, unit: 1, usd: 1.15, cost: 0.0035, fund: CAC.PA}
+SE: {name: Sweden, region: Europe, suffix: .ST, unit: 1, usd: 0.10, cost: 0.0015, fund: XACT-OMXS30.ST}
+SA: {name: Saudi Arabia, region: Middle East and Africa, suffix: .SR, unit: 1, usd: 0.27, cost: 0.0030, fund: 9400.SR}
+IL: {name: Israel, region: Middle East and Africa, suffix: .TA, unit: 0.01, usd: 0.30, cost: 0.0025, fund: TA125.TA}
+JP: {name: Japan, region: Asia-Pacific, suffix: .T, unit: 1, usd: 0.0066, cost: 0.0015, fund: 1306.T}
+KR: {name: South Korea, region: Asia-Pacific, suffix: .KS, unit: 1, usd: 0.0007, cost: 0.0025, fund: 069500.KS}
+TW: {name: Taiwan, region: Asia-Pacific, suffix: .TW, unit: 1, usd: 0.031, cost: 0.0030, fund: 0050.TW}
+AU: {name: Australia, region: Asia-Pacific, suffix: .AX, unit: 1, usd: 0.65, cost: 0.0015, fund: STW.AX}

@@ -51,6 +51,10 @@ leveraged returns among people who chose to enter, so they reward luck and size 
 of portfolio managers once a year. Five years to November 2026, before tax: managers' median 11.5%, best tenth above 18.5% (538 strategies, Wright Research from APMI data);
 NIFTY200 Momentum 30 10.1%. Our **backtests** over the same span: COMBO 16.9%, MOMTREND 25.4% on day 0, MOMVOL 28.5%, market index 12.5%. A backtest is not a track record.
 
+**Against real mutual funds** (`docs/research/improve_2026-12.md`, 883 equity funds since 2006, closed ones included; before the investor's tax, dividends included): COMBO's backtest beat 82% of funds over the 3 years to November 2026, 92% over 5 and 98% over 10,
+and was in the top quarter in every one of 15 five-year windows. The best fund alive for all of the last 20 years made 15.7% a year, COMBO 17.5%. Funds in the best fifth repeat it no more often than chance.
+Our earlier figures left out dividends (about 0.9 points a year), while the index and the funds include them.
+
 ## Borrowing
 Tested 2026-12-26 at 14.95% a year (Groww's MTF rate). It lowers the Sharpe of every book and lowers the return of the index fund and MOMVOL. Only MOMTREND's return rises (22.4% to 26.2%
 at 1.5x, on the lucky day 0) and its worst fall goes from -36% to -53%. Reconsider only after a live record on rung 3, and never above 1.25x.

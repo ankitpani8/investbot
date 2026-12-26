@@ -82,3 +82,7 @@
 - 2026-12-26 Weekly decisions, trend-timed gold purchases, borrowing and the length of the paper run (`PREREG_cadence.md`, `slow cadence`): 0 of 4 weekly tests and 0 of 2 gold rules pass; borrowing lowers every Sharpe.
 - 2026-12-26 Correction: MOMTREND's 22.4% needed the month-end decision day. The average of 11 days is 18.7%, Sharpe 0.62, worst fall -39%.
 - 2026-12-26 The paper report follows a momentum fund anyone can buy (MOMOMENTUM), rung 2 of the ladder.
+- 2026-12-26 Leaks, number of companies and 15 improvement rules (`PREREG_improve.md`, `slow improve`): 0 pass, 30 names stay. Compared with 883 real equity funds.
+- 2026-12-26 Other countries, missing information, a pace per indicator (`PREREG_world_and_pace.md`): the rule's relative is positive in all 21 other countries; value is the information most worth having; reading events faster loses. Value stand-ins: 0 of 6.
+- 2026-12-26 World paper book: 13 countries (`python main.py world`, `docs/WORLD.md`). Clerk also saves NSE's bulk and block deals daily (`slow deals`).
+- 2026-12-26 `slow filings` collects NSE's quarterly results (value, profit growth). The simulator refuses a list with a company twice. Household twins left the paper report.

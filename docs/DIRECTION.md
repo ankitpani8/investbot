@@ -41,6 +41,10 @@ or left them equal (within 0.01x). Yearly rebalancing made falls smaller without
 **The move to cash** halves the worst fall on every decision day tried, but its extra return belonged to month-end only (average day 18.7% a year, not 22.4%).
 **Weekly decisions** (`cadence_2026-12.md`): 0 of 4 tests pass; the lead of up to 1 point is smaller than what changing the starting week does.
 
+**What improves it (`improve_2026-12.md`):** nothing we could test passes: 15 changes, 6 stand-ins for value, 6 ways to read events faster. 30 companies stay: 10 to 30 are alike, above 45 it gets worse.
+**What is missing (`world_and_pace_2026-12.md`):** value from real accounts. It would have added most to this rule in India and in 20 of 21 other countries. Collector: `slow filings`.
+**Is it an accident of Indian history?** No: the nearest published relative was positive in all 21 other countries tested. The same rule now runs on paper in 13 of them (`docs/WORLD.md`).
+
 **It is not a mass product.** The 30 names can absorb about Rs 150 crore in all. Scale review: `docs/SCALE.md` in the Dynora repo.
 
 ## Stages and gates
@@ -69,10 +73,13 @@ logs the decision on days 1 to 10, writes `docs/paper/REPORT.md` and pushes both
 A failed audit logs nothing. A month missed is not made up later; the book holds.
 
 ## Next, in this order
-1. Paper log every month (the only thing with a deadline; first one 1 to 10 January 2027).
-2. Point-in-time quality and value for all companies: new information, where more models on the same prices have stopped helping.
-3. The smallest amount of money the sleeve works with.
-4. Gold and debt tilts for Dynora, only if a pre-registered test passes.
+1. Paper log every month, India and 13 countries (first ones 1 to 10 January 2027).
+2. **Value and profit growth from NSE's own filings** (from 2018, dated by the minute): collect, check, pre-register, one test.
+3. Money pilot from April 2027: at most 5% of equity, placed by Ankit by hand, after 3 clean decisions. The 25% step stays at month 12.
+4. Bulk and block deals: saved daily; tested when there is enough, or when the history is downloaded.
+5. The smallest amount of money the sleeve works with.
+
+**Apart for now (Ankit, 2026-12-26):** Dynora's goals and household plans stay out of InvestBot's design, tests and reports until the strategy has proven itself. The one-way contract stays as it is.
 
 ## Parked
 Intraday scoring, regime labels, multi-timeframe work, news sentiment, Black-Litterman and PID execution. The code stays

@@ -59,7 +59,7 @@ def render(result: dict, purchasable: list[dict], stress: pd.DataFrame, lag: dic
 
 
 def paper(*, date: str, last: str, failures: list[str], log: list[dict], results: pd.DataFrame, orders: pd.DataFrame,
-          hold: list[str], relevance: pd.DataFrame, capacity: float = 0.0, lives: pd.DataFrame | None = None) -> str:
+          hold: list[str], relevance: pd.DataFrame, capacity: float = 0.0) -> str:
     """The monthly paper report (docs/paper/REPORT.md)."""
     x = log[-1] if log else None
     parts = ["# Paper report", f"Written {date}, prices to {last}. Paper only: no order is placed anywhere. Not investment advice.",
@@ -75,7 +75,6 @@ def paper(*, date: str, last: str, failures: list[str], log: list[dict], results
         f"## Champion's portfolio after the {x['month_end']} decision", ", ".join(hold),
         f"Room: about Rs {capacity / 1e7:,.0f} crore in total can follow this list before its own orders move the prices.", "### Orders", _table(orders) if len(orders) else
         "None filled yet: they fill at the first open after the decision was logged.",
-        *_paper_lives(lives),
         "## What the model leans on now", ", ".join(f"{k} {100 * v:.0f}%" for k, v in x["model_leans_on"].items()),
         "## Which features have ranked next-month returns lately", _table(relevance),
         "Average monthly rank correlation. For reading, not for hand-picking features (PREREG_ml_v2.md).",
@@ -135,16 +134,6 @@ def _lives(rows: list[tuple[str, pd.Series]]) -> str:
         "lost buying power": pct(x["lost_money"], 0), "worst fall, middle": pct(x["usual_fall"], 0), "worst fall, 1 in 20": pct(x["fall"], 0),
         "goals met": pct(x["goals_met"]), "ran out of money": pct(x["broke"]), "sold shares when jobless": pct(x["forced"]),
     } for name, x in rows]))
-
-
-def _paper_lives(lives: pd.DataFrame | None) -> list[str]:
-    if lives is None:
-        return []
-    base = {"risk": "balanced", "emergency": 6, "book": "INDEX", "share": 0, "rebalance": "new money only"}
-    rows = [("today's default", _row(lives, base))]
-    rows += [(f"{s}% of equity in {b}", _row(lives, base | {"book": b, "share": s})) for b in ("COMBO", "MOMVOL", "MOMTREND") for s in (25, 40, 60)]
-    return ["## Digital twins since the first decision (balanced; 360,000 in all)", _lives(rows),
-            "No default is changed from this table before 24 months (PREREG_twins.md)."]
 
 
 def twins(scores: dict, choice: dict, whole: dict, meta: dict) -> str:

@@ -20,6 +20,8 @@ RULES = ("PATIENT", "TAXDATE", "TOP5PCT", "SMALLER", "PAYERS", "RESULTS", "DELIV
 SPLIT, SMALL_FLOOR = "2015-12", 1e7
 WINDOW = {"PAYERS": ("2010-01", "2018-06"), "RESULTS": ("2018-09", "2022-10"), "DELIVERY": ("2020-11", "2023-11")}  # first month, last of the early half
 WEIGHT = 1 / 3
+LITE = ("REVERSAL", "YIELD", "SEASON")  # PREREG_value_lite.md
+WINDOW["YIELD"] = WINDOW["PAYERS"]
 
 
 @dataclass
@@ -64,13 +66,25 @@ class Day:
 
     def ranks(self, base: str, rules: tuple = ()) -> dict:
         u = self.universe(SMALL_FLOOR if "SMALLER" in rules else signals.FLOORS["LIQ"], "PAYERS" in rules)
-        for name in ("RESULTS", "DELIVERY"):
+        for name in ("RESULTS", "DELIVERY", *LITE):
             if name in rules:
-                x = self.extra.delivery if name == "DELIVERY" else extra.as_of(self.extra.results, self.decide, "ready", "value", extra.FRESH, "filed")
+                x = self.score(name)
                 u = u.drop(columns="x", errors="ignore").merge(x, on=["root", "m"], how="left")
                 by = u.groupby("m")
                 u = u.assign(**{base: (1 - WEIGHT) * by[base].rank(pct=True) + WEIGHT * by["x"].rank(pct=True).fillna(0.5)})
         return signals.rank_lists(u[u["m"] >= pd.Timestamp(study.START)], base, self.market.roots)
+
+    def score(self, name: str) -> pd.DataFrame:
+        """(root, m, x): higher is better, known by the decision day."""
+        if name == "DELIVERY":
+            return self.extra.delivery
+        if name == "RESULTS":
+            return extra.as_of(self.extra.results, self.decide, "ready", "value", extra.FRESH, "filed")
+        if name == "YIELD":
+            return extra.yearly_yield(self.extra.dividends, self.frame[["root", "m", "c"]])
+        close = self.frame.pivot(index="m", columns="root", values="c")
+        x = extra.long_reversal(close) if name == "REVERSAL" else extra.same_month(close)
+        return x.stack().rename("x").reset_index()[["root", "m", "x"]]
 
     def run(self, base: str, rules: tuple = (), start: str = study.START, names: int = portfolio.N_NAMES, move_to_cash: bool = False,
             dividends: bool = False, **options) -> portfolio.Run:
@@ -117,6 +131,23 @@ def jobs() -> list[tuple[str, dict]]:
     out += [("MOMVOL|cash no tax", dict(base="MOMVOL", move_to_cash=True, tax=False)),
             ("MOMVOL|cash no tax, dividends", dict(base="MOMVOL", move_to_cash=True, tax=False, dividends=True))]
     return out
+
+
+def lite_jobs() -> list[tuple[str, dict]]:
+    out = []
+    for b in BASES:
+        out += [(f"{b}|base", dict(base=b)), (f"{b}|base for YIELD", dict(base=b, start=first_day("YIELD"))),
+                (f"{b}|base for YIELD, dividends", dict(base=b, start=first_day("YIELD"), dividends=True)),
+                (f"{b}|YIELD, dividends", dict(base=b, rules=("YIELD",), start=first_day("YIELD"), dividends=True))]
+        out += [(f"{b}|{r}", dict(base=b, rules=(r,), start=first_day(r))) for r in LITE]
+    return out
+
+
+def lite_tests(returns: dict[str, pd.Series], rf: pd.Series) -> pd.DataFrame:
+    t = pd.DataFrame([{"base": b, "rule": r, **compare(r, returns[f"{b}|{r}"], returns[f"{b}|base for {r}" if r in WINDOW else f"{b}|base"], rf)}
+                      for b in BASES for r in LITE])
+    t["q"] = bh_adjust(t["p"].astype(float))
+    return t.assign(passes=t["better"] & (t["q"] < 0.10))
 
 
 def summary(run: portfolio.Run) -> dict:

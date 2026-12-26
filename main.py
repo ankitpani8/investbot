@@ -647,7 +647,7 @@ COMMANDS = {
 }
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in (*COMMANDS, "universe", "slow"):
+    if len(sys.argv) < 2 or sys.argv[1] not in (*COMMANDS, "universe", "slow", "world"):
         print(__doc__)
         sys.exit(1)
 
@@ -655,6 +655,10 @@ if __name__ == "__main__":
         from investbot.slow import cli
 
         (cli.cmd_universe if sys.argv[1] == "universe" else cli.cmd_slow)(sys.argv[2:])
+    elif sys.argv[1] == "world":
+        from investbot.world.cli import cmd_world
+
+        cmd_world(sys.argv[2:])
     elif sys.argv[1] == "ingest":
         cmd_ingest(sys.argv[2:])
     elif sys.argv[1] == "coverage":

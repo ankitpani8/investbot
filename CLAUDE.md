@@ -30,6 +30,7 @@ anything that changes the architecture.
 main.py                         CLI: setup | ingest | run | status | gaps | dq | score | evaluate | constituents | coverage | backtest | universe | slow
 investbot/nse/                  survivorship-free panel of all NSE companies (python main.py universe)
 investbot/slow/                 monthly slow-factor sleeve: features, simulator, study, ML, paper log, Dynora contract
+investbot/world/                the same rule on paper in 13 countries (python main.py world), docs/WORLD.md
 investbot/config/               settings (.env), tickers, tax regimes
 investbot/data/                 SQLAlchemy models, db session, seed, ingestion (yfinance)
 investbot/scheduler/            APScheduler jobs
@@ -60,6 +61,9 @@ python main.py slow risk             # the 12 risk-rule tests and the settings g
 python main.py slow twins            # 360,000 digital twins under every setting, about 6 minutes
 python main.py slow mix              # gold and T-bills beside the books, about 5 minutes
 python main.py slow cadence          # weekly against monthly, decision days, gold purchases, borrowing, about 7 minutes
+python main.py slow improve          # leaks, number of companies, improvement tests (needs extra/ files)
+python main.py slow filings          # collect NSE results filings, resumable (a human step)
+python main.py world check           # 13 countries: fetch and rank, log nothing (a human step, hits Yahoo)
 python main.py slow try              # backtest the settings you have now; keeps count of what was tried
 bash tools/start.sh                  # laptop: update, test, build data, start clerk and agents
 ```
@@ -87,7 +91,7 @@ bias fixed, a model with indicators as features.** Read `docs/DIRECTION.md` firs
 and the master plan. The research runs on the panel in `~/investbot_data/nse`, not on the SQLite DB.
 
 1. **Paper log.** The clerk (`tools/paper/monthly.sh`) logs one decision in the first 10 days of each month.
-   Agents never write, edit or back-fill `docs/paper/decisions.jsonl`, `docs/paper/reviews` or `docs/paper/proposals`, and never start work from a proposal.
+   Agents never write, edit or back-fill `docs/paper/decisions.jsonl`, `docs/paper/world`, `docs/paper/reviews` or `docs/paper/proposals`, and never start work from a proposal.
 2. **Pre-register before testing.** New rule, feature set or model: commit `docs/research/PREREG_<name>.md` (universe,
    costs, tax, benchmark, pass rule, number of tests) *before* the code that computes a result. One shot, null results are kept.
    Never edit an existing PREREG file above its last line.
@@ -95,7 +99,7 @@ and the master plan. The research runs on the panel in `~/investbot_data/nse`, n
    it to make something pass. A model replaces the simple rule only by beating it there.
 4. **Allowed research now:** the smallest workable capital, a point-in-time fundamentals source. The fall-reducing rules were tested once
    (`docs/research/risk_rules_2026-12.md`, none passes), and so were weekly decisions (`cadence_2026-12.md`): don't retest them on the same history.
-   Report any new monthly rule over several decision days, not month-end alone. No third model on
+   Same for the rules in `improve_2026-12.md` and `world_and_pace_2026-12.md`. Report any new monthly rule over several decision days, not month-end alone. No third model on
    the same price features: two have failed. A new model needs new information first.
    Settings live in `config/sleeve.yaml` (registered values in `investbot/slow/settings.py`). Agents never edit the yaml:
    only Ankit changes what the paper book runs on.
@@ -103,7 +107,7 @@ and the master plan. The research runs on the panel in `~/investbot_data/nse`, n
    PID execution, any tuning of TECH_SCORE. Also blocked tasks 080, 090, 100-technical-batch-scoring, 370 and 380.
 6. **Fundamentals must be point-in-time**: a filing counts only from its publication date, or period end + 45 days (quarterly) /
    + 60 days (annual), SEBI LODR Reg. 33. Balance-sheet and cash-flow rules follow Ankit's notes. Don't invent them.
-7. **Dynora** (the family finance app, in its own repo) is the consumer. Change `investbot/slow/contract.py` only together with
+7. **Dynora** (the family finance app, in its own repo) is the consumer, kept apart until the strategy has proven itself: no household goals in designs, tests or reports here. Change `investbot/slow/contract.py` only together with
    `docs/DYNORA_CONTRACT.md`, and never put household amounts anywhere in this repo.
 
 ## Non-negotiable engineering rules

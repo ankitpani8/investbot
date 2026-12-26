@@ -3,6 +3,7 @@
 #   - days 1 to 10 of a month: refresh the data, log the month's decision once, write the report
 #   - after that decision: one Claude review of the month before it (docs/paper/reviews)
 #   - otherwise: refresh the report when it is a week old
+#   - every day: save NSE's bulk and block deals; days 1 to 10: the same rule in 13 other countries (docs/WORLD.md)
 # Works in its own git worktree, so it never touches files you are editing. Places no orders.
 set -uo pipefail
 REPO="$(git -C "$(dirname "$(readlink -f "$0")")" rev-parse --show-toplevel)"
@@ -50,9 +51,22 @@ review() {
   say "review failed twice; the answer is in $t"; return 1
 }
 
+# Other countries: one try a day until every market is logged. Trouble here never touches India's log.
+world() {
+  local today="$HOME_DIR/world_tried_$(date +%F)" out rc
+  [ -e "$today" ] && [ "${1:-}" != "--force" ] && return 0
+  rm -f "$HOME_DIR"/world_tried_*; touch "$today"
+  out=$("$PY" main.py world run 2>>"$LOG"); rc=$?
+  [ $rc = 3 ] && return 0
+  say "${out:-world run failed (see $LOG)}"
+  publish "World paper log $(date +%F)"
+}
+
+say "Deals: $("$PY" main.py slow deals 2>>"$LOG" || echo "failed (see $LOG)")"
+
 if [ "${1:-}" != "--force" ]; then
   "$PY" main.py slow due 2>>"$LOG"; due=$?
-  [ $due = 3 ] && { review; exit $?; }
+  [ $due = 3 ] && { world || true; review; exit $?; }
   [ $due = 0 ] || { say "FAILED: could not check what is due (see $LOG)"; exit 1; }
 fi
 
@@ -61,5 +75,6 @@ say "Refreshing the panel"
 if out=$("$PY" main.py slow decide 2>&1); then say "$out"; rc=0; else say "NOT LOGGED: $out"; rc=1; fi
 "$PY" main.py slow paper >>"$LOG" 2>&1 || { say "report failed"; rc=1; }
 publish "Paper log $(date +%F)" || exit 1
+world "${1:-}" || true
 review "${1:-}" || true
 exit $rc
