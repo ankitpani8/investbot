@@ -50,6 +50,7 @@ COLUMNS = ["file", "symbol", "public_at", "status", *TEXT, *FIELDS]
 LARGEST = 12_000_000
 BATCH, WORKERS, EVERY = 30, 3, 0.4  # saved after every batch; at most three at a time and one new request per 0.4 seconds
 SLOWEST, LONGEST_WAIT, GIVE_UP = 3.2, 900, 10  # seconds between requests, seconds of waiting, refusals in a row
+TIMEOUT, IDLE = (10, 12), 5  # seconds to connect and to answer (0.4 is usual); a connection unused for longer than IDLE is not trusted
 TRIES = 3  # for a file that is missing or broken
 
 
@@ -105,12 +106,35 @@ def _listed(folder: Path, wanted: set[str] | None) -> pd.DataFrame:
 _mine = threading.local()
 
 
+def _session() -> requests.Session:
+    s = requests.Session()
+    s.headers.update({"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)", "Accept": "*/*"})
+    return s
+
+
 def fetch(name: str) -> bytes | None:
-    """The file, or None if NSE says there is none."""
-    if not hasattr(_mine, "session"):  # one open connection per worker
-        _mine.session = requests.Session()
-        _mine.session.headers.update({"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)", "Accept": "*/*"})
-    with _mine.session.get(HOST + name, timeout=(20, 40), stream=True) as r:
+    """The file, or None if NSE says there is none. Each worker keeps one connection open.
+
+    A connection left idle can die without a word, and the next request on it then hangs. So an idle one is replaced, and a hang gets one more go on a new one.
+    """
+    for last in (False, True):
+        if last or time.monotonic() - getattr(_mine, "used", float("-inf")) > IDLE:
+            if hasattr(_mine, "session"):
+                _mine.session.close()
+            _mine.session = _session()
+        try:
+            return _ask(name)
+        except Refused:
+            raise
+        except OSError:
+            if last:
+                raise
+        finally:
+            _mine.used = time.monotonic()
+
+
+def _ask(name: str) -> bytes | None:
+    with _mine.session.get(HOST + name, timeout=TIMEOUT, stream=True) as r:
         if r.status_code == 404:
             return None
         if r.status_code != 200:
@@ -184,7 +208,7 @@ def collect(folder: Path, minutes: float, wanted: set[str] | None = None, get: C
 
     with _alone(folder), closing(_open(folder)) as db, ThreadPoolExecutor(WORKERS) as pool:
         start = said = clock()
-        end, usual, done, trouble, refusals, calm = start + 60 * minutes, every, 0, 0, 0, 0
+        end, usual, done, trouble, refusals, calm, before = start + 60 * minutes, every, 0, 0, 0, 0, 0
         queue: deque = deque()
         while clock() < end:
             if not queue:
@@ -208,7 +232,9 @@ def collect(folder: Path, minutes: float, wanted: set[str] | None = None, get: C
                                (x.file, x.symbol, x.broadcast_ts, status, zlib.compress(body, 9) if status in ("ok", "broken") else None))
             done += len(good)
             queue.extend(x for x, a in zip(batch, answers) if isinstance(a, OSError))  # to the back: one bad file must not hold up the rest
-            if errors:
+            if errors and len(errors) <= len(batch) // 3 and not any(isinstance(e, Refused) for e in errors):
+                every, calm = max(every, min(2 * every, 2 * usual)), 0  # a few slow answers: ease off a little, but don't stop
+            elif errors:
                 trouble, calm = trouble + 1, 0
                 if any(isinstance(e, Refused) for e in errors):
                     refusals += 1
@@ -225,8 +251,9 @@ def collect(folder: Path, minutes: float, wanted: set[str] | None = None, get: C
                 if calm % 20 == 0:
                     every = max(usual, every / 2)
             if clock() - said >= 120 or done == len(batch):
-                said, left = clock(), len(_left(db, todo))
-                pace = done / max(said - start, 1e-9)
+                now, left = clock(), len(_left(db, todo))
+                pace = (done - before) / max(now - said, 1e-9)  # since the last line, so a slowdown shows
+                said, before = now, done
                 log(f"{len(todo) - left:,} of {len(todo):,} filings here, {60 * pace:.0f} a minute" + (f", about {left / pace / 3600:.1f} hours to go" if pace else ""))
     return {"downloaded now": done, **progress(folder, wanted)}
 

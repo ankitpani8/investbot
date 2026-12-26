@@ -90,3 +90,4 @@
 - 2026-12-26 Fixed: the company lists of the 13 countries and the gold history were ignored by git, so they were missing on every other machine; `tests/test_shipped_files.py` guards it. One bad market no longer stops the others.
 - 2026-12-26 `world check` ran live on the laptop: 13 of 13 markets ready. 80 listed funds, preference shares and second share classes crossed out before the first decision (`investbot/world/left_out.csv`).
 - 2026-12-26 `slow filings` rebuilt: originals kept in `extra/filings.db`, saved every 12 seconds, resumes after a kill, a closed window, sleep or a lost network; slows down when NSE refuses; about 8 hours instead of 20. `--status`, `--figures`.
+- 2026-12-26 `slow filings`: one hung answer no longer drags the rest into a loop of 70-second pauses (idle connections are replaced, a hang is retried at once, a single failure stops nothing). The hours to go use the pace of the last two minutes.

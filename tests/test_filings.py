@@ -3,6 +3,7 @@
 import multiprocessing
 import os
 import signal
+import threading
 import time
 
 import pandas as pd
@@ -157,13 +158,53 @@ def test_what_nse_sends_is_checked(monkeypatch):
             yield self.body
 
     def answer(code, body):
-        filings._mine.session = type("S", (), {"get": lambda self, *a, **k: Answer(code, body)})()
-        try:
-            return filings.fetch("a.xml")
-        finally:
-            del filings._mine.session
+        monkeypatch.setattr(filings, "_session", lambda: type("S", (), {"get": lambda self, *a, **k: Answer(code, body), "close": lambda self: None})())
+        monkeypatch.setattr(filings, "_mine", threading.local())
+        return filings.fetch("a.xml")
 
     assert answer(200, GOOD) == GOOD and answer(404, b"") is None
     for code, body in ((403, b""), (503, b""), (200, b"<!DOCTYPE html><html>Access denied</html>")):
         with pytest.raises(filings.Refused):
             answer(code, body)
+
+
+def test_a_dead_connection_is_replaced(monkeypatch):
+    opened, now = [], [100.0]
+
+    class Line:
+        """Goes silent for good after ten idle seconds."""
+        def __init__(self):
+            self.last = now[0]
+            opened.append(self)
+
+        def close(self):
+            pass
+
+        def ask(self):
+            if now[0] - self.last > 10 or self is hangs[0]:
+                raise ConnectionError("read timed out")
+            self.last = now[0]
+            return GOOD
+
+    hangs = [None]
+    monkeypatch.setattr(filings, "_mine", threading.local())
+    monkeypatch.setattr(filings, "_session", Line)
+    monkeypatch.setattr(filings, "_ask", lambda name: filings._mine.session.ask())
+    monkeypatch.setattr(filings.time, "monotonic", lambda: now[0])
+    assert filings.fetch("a") == filings.fetch("b") == GOOD and len(opened) == 1  # one connection while it is busy
+    now[0] += 60
+    assert filings.fetch("c") == GOOD and len(opened) == 2  # not trusted after a pause
+    hangs[0] = opened[-1]
+    assert filings.fetch("d") == GOOD and len(opened) == 3  # a hang: once more on a new one
+
+
+def test_one_slow_answer_does_not_stop_the_rest(tmp_path):
+    waits, slow = [], {"7.xml": 1, "50.xml": 1}
+
+    def get(name):
+        if slow.pop(name, None):
+            raise ConnectionError("read timed out")
+        return GOOD
+
+    x = filings.collect(_folder(tmp_path, 120), 600, get=get, every=0.4, log=lambda x: None, sleep=waits.append)
+    assert x["saved"] == 120 and max(waits) <= 0.8
