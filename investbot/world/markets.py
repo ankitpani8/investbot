@@ -32,8 +32,13 @@ def countries() -> dict[str, Country]:
 
 @lru_cache(maxsize=1)
 def companies() -> pd.DataFrame:
-    """market, symbol, name, sector. Frozen on 2026-12-26 from FinanceDatabase (MIT licence, Jeroen Bouma)."""
-    return pd.read_csv(Path(__file__).with_name("companies.csv"), keep_default_na=False)
+    """market, symbol, name, sector. Frozen on 2026-12-26 from FinanceDatabase (MIT licence, Jeroen Bouma).
+
+    ``left_out.csv`` is what a person reading that list crossed out before the first decision: listed funds, preference shares, second share classes.
+    """
+    here = Path(__file__)
+    c, out = (pd.read_csv(here.with_name(f), keep_default_na=False) for f in ("companies.csv", "left_out.csv"))
+    return c[~c["symbol"].isin(out["symbol"])].reset_index(drop=True)
 
 
 def symbols(code: str) -> list[str]:

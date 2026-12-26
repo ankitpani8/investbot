@@ -62,7 +62,7 @@ python main.py slow twins            # 360,000 digital twins under every setting
 python main.py slow mix              # gold and T-bills beside the books, about 5 minutes
 python main.py slow cadence          # weekly against monthly, decision days, gold purchases, borrowing, about 7 minutes
 python main.py slow improve          # leaks, number of companies, improvement tests (needs extra/ files)
-python main.py slow filings          # collect NSE results filings, resumable (a human step)
+python main.py slow filings          # collect NSE results filings, about 8 hours, resumable; --status, --figures (a human step)
 python main.py world check           # 13 countries: fetch and rank, log nothing (a human step, hits Yahoo)
 python main.py slow try              # backtest the settings you have now; keeps count of what was tried
 bash tools/start.sh                  # laptop: update, test, build data, start clerk and agents

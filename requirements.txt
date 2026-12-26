@@ -19,3 +19,4 @@ duckdb>=1.0
 lightgbm>=4.3
 scikit-learn>=1.3  # lightgbm.LGBMRegressor needs it and does not install it
 pyyaml>=6
+requests>=2.31

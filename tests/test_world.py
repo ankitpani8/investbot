@@ -189,3 +189,11 @@ def test_the_check_goes_on_after_a_bad_market_and_logs_nothing(monkeypatch, caps
     said = capsys.readouterr().out
     assert "NOT READY: RuntimeError: something new" in said and "130 eligible at 2026-12-31" in said and "Nothing was logged" in said
     assert not (tmp_path / "decisions.jsonl").exists()
+
+
+def test_funds_preference_shares_and_second_classes_are_left_out():
+    listed = set(markets.companies()["symbol"])
+    assert not listed & {"HICL.L", "INPP.L", "UKW.L", "MFF.AX", "C-PN", "WRB-PF", "SEB-C.ST", "FOX"}
+    assert {"SEB-A.ST", "FOXA", "BLK", "INVE-A.ST", "SOL.AX", "SHEL.L"} <= listed  # businesses, and the class that stays
+    out = pd.read_csv(markets.Path(markets.__file__).with_name("left_out.csv"), keep_default_na=False)
+    assert out["symbol"].is_unique and set(out["why"]) == {"listed fund", "preference share", "second share class"}

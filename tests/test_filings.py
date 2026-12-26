@@ -1,5 +1,10 @@
 """Results filings: the right quarter, the right figures, and a collector that can be stopped."""
 
+import multiprocessing
+import os
+import signal
+import time
+
 import pandas as pd
 import pytest
 
@@ -41,27 +46,124 @@ def _folder(tmp_path, n=6):
     return tmp_path
 
 
-def test_the_collector_resumes_and_only_wants_what_it_is_told(tmp_path):
+GOOD = _xml(("OneD", QUARTER))
+QUIET = dict(every=0, log=lambda x: None, sleep=lambda s: None)
+
+
+def test_it_goes_on_where_it_stopped_and_tries_doubtful_files_three_times(tmp_path):
     f, asked = _folder(tmp_path), []
 
     def get(name):
         asked.append(name)
-        return {"5.xml": None, "3.xml": b"<broken"}.get(name, _xml(("OneD", QUARTER)))
+        return {"5.xml": None, "3.xml": GOOD[:-20]}.get(name, GOOD)
 
-    quiet = dict(get=get, pause=0, log=lambda x: None, sleep=lambda s: None)
-    ticks = iter([0, 0, 0, 999])
-    assert filings.collect(f, 1, clock=lambda: next(ticks), **quiet)["read now"] == 2
-    assert asked == ["5.xml", "4.xml"]  # newest first
-    assert filings.collect(f, 1, {"A"}, **quiet)["read now"] == 2 and asked[2:] == ["2.xml", "0.xml"]
-    assert filings.collect(f, 1, **quiet) == {"read now": 2, "read in all": 6, "listed": 6}
+    assert filings.collect(f, 1, {"A"}, get=get, **QUIET)["left"] == 0 and sorted(asked) == ["0.xml", "2.xml", "4.xml"]
+    x = filings.collect(f, 1, get=get, **QUIET)
+    assert (x["saved"], x["missing"], x["broken"], x["left"]) == (4, 1, 1, 0)
+    assert (asked.count("5.xml"), asked.count("3.xml"), asked.count("4.xml"), asked.count("1.xml")) == (3, 3, 1, 1)
+    asked.clear()
+    assert filings.collect(f, 1, get=get, **QUIET)["downloaded now"] == 0 and not asked
+    assert filings.figures(f) == {"filings": 6, "without figures": 2}
     d = pd.read_csv(f / "results.csv").set_index("file")
-    assert d.loc["5.xml", "status"] == "missing" and d.loc["3.xml", "status"].startswith("unreadable") and d.loc["4.xml", "revenue"] == 100
+    assert d.loc["5.xml", "status"] == "missing" and d.loc["3.xml", "status"] == "broken" and d.loc["4.xml", "revenue"] == 100
 
 
-def test_a_refusal_stops_the_collector_and_loses_nothing(tmp_path):
-    def refused(name):
-        raise ConnectionError("no")
+def test_half_a_file_today_is_a_whole_one_tomorrow(tmp_path):
+    f, sent = _folder(tmp_path, 2), []
 
-    f = _folder(tmp_path)
-    assert filings.collect(f, 1, get=refused, pause=0, log=lambda x: None, sleep=lambda s: None)["read now"] == 0
-    assert not (f / "results.csv").exists()
+    def get(name):
+        sent.append(name)
+        return GOOD[:-20] if sent.count(name) == 1 else GOOD
+
+    assert filings.collect(f, 1, get=get, **QUIET)["saved"] == 2
+
+
+def test_a_lost_network_is_waited_out_and_a_refusal_slows_it_down(tmp_path):
+    f, waits, calls = _folder(tmp_path), [], [0]
+
+    def get(name):
+        calls[0] += 1
+        if calls[0] <= 9:
+            raise ConnectionError("no route") if calls[0] <= 8 else filings.Refused("NSE answered 429")
+        return GOOD
+
+    x = filings.collect(f, 600, get=get, every=0.4, log=lambda x: None, sleep=waits.append)
+    assert x["saved"] == 6 and x["left"] == 0
+    assert [w for w in waits if w >= 30] == [30, 60, 120, 240] and waits[-1] == 0.8
+
+
+def test_a_refusing_nse_is_left_alone_and_nothing_is_written_off(tmp_path):
+    said = []
+
+    def refuse(name):
+        raise filings.Refused("NSE answered 403")
+
+    x = filings.collect(_folder(tmp_path), 600, get=refuse, every=0, log=said.append, sleep=lambda s: None)
+    assert x["saved"] == x["missing"] == x["broken"] == 0 and x["left"] == 6 and "stopped" in said[-1]
+
+
+def test_thirty_missing_files_in_a_row_mean_the_archive_moved(tmp_path):
+    x = filings.collect(_folder(tmp_path, 60), 600, get=lambda n: None, **QUIET)
+    assert x["missing"] == 0 and x["left"] == 60
+
+
+def test_one_file_that_always_fails_does_not_hold_up_the_rest(tmp_path):
+    def get(name):
+        if name == "99.xml":
+            raise filings.Refused("NSE answered 500")
+        return GOOD
+
+    x = filings.collect(_folder(tmp_path, 100), 600, get=get, **QUIET)
+    assert x["saved"] == 99 and x["left"] == 1
+
+
+def _slow_run(folder):
+    def get(name):
+        time.sleep(0.01)
+        return GOOD
+    filings.collect(folder, 5, get=get, every=0.01, log=lambda x: None)
+
+
+def test_a_killed_run_keeps_its_files_and_frees_the_lock(tmp_path):
+    f = _folder(tmp_path, 600)
+    p = multiprocessing.get_context("fork").Process(target=_slow_run, args=(f,))
+    p.start()
+    for _ in range(200):
+        time.sleep(0.05)
+        if (f / "filings.db").exists() and filings.progress(f)["saved"] >= 30:
+            break
+    with pytest.raises(ValueError, match="another window"):
+        filings.collect(f, 1, get=lambda n: GOOD, **QUIET)
+    os.kill(p.pid, signal.SIGKILL)
+    p.join()
+    had = filings.progress(f)["saved"]
+    assert 30 <= had < 600
+    x = filings.collect(f, 5, get=lambda n: GOOD, **QUIET)
+    assert x["downloaded now"] == 600 - had and x["saved"] == 600
+
+
+def test_what_nse_sends_is_checked(monkeypatch):
+    class Answer:
+        def __init__(self, code, body):
+            self.status_code, self.body = code, body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def iter_content(self, n):
+            yield self.body
+
+    def answer(code, body):
+        filings._mine.session = type("S", (), {"get": lambda self, *a, **k: Answer(code, body)})()
+        try:
+            return filings.fetch("a.xml")
+        finally:
+            del filings._mine.session
+
+    assert answer(200, GOOD) == GOOD and answer(404, b"") is None
+    for code, body in ((403, b""), (503, b""), (200, b"<!DOCTYPE html><html>Access denied</html>")):
+        with pytest.raises(filings.Refused):
+            answer(code, body)

@@ -31,7 +31,7 @@ tmp_output/
 !investbot/config/index_history/*.csv
 !investbot/config/charges_history/*.csv
 !investbot/config/asset_history/*.csv
-!investbot/world/companies.csv
+!investbot/world/*.csv
 *.parquet
 
 # Large / personal docs

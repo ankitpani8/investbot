@@ -88,3 +88,5 @@
 - 2026-12-26 `slow filings` collects NSE's quarterly results (value, profit growth). The simulator refuses a list with a company twice. Household twins left the paper report.
 - 2026-12-26 Bulk and block deals since 2004 (`PREREG_big_money.md`, `PREREG_avoid_unknown.md`, `scripts/study_big_money.py`): 0 of 10 pass; funds' deals read weekly are the nearest miss.
 - 2026-12-26 Fixed: the company lists of the 13 countries and the gold history were ignored by git, so they were missing on every other machine; `tests/test_shipped_files.py` guards it. One bad market no longer stops the others.
+- 2026-12-26 `world check` ran live on the laptop: 13 of 13 markets ready. 80 listed funds, preference shares and second share classes crossed out before the first decision (`investbot/world/left_out.csv`).
+- 2026-12-26 `slow filings` rebuilt: originals kept in `extra/filings.db`, saved every 12 seconds, resumes after a kill, a closed window, sleep or a lost network; slows down when NSE refuses; about 8 hours instead of 20. `--status`, `--figures`.

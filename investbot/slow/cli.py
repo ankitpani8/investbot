@@ -42,7 +42,18 @@ def cmd_filings(args) -> None:
     late = months[months["m"] >= "2018-01-01"]
     roots = set(late.loc[signals.in_universe(late, signals.FLOORS["LIQ"]), "root"])
     names = store.symbols()
-    print(filings.collect(folder, 60 * args.hours, set(names[names.isin(roots)].index)))
+    wanted = set(names[names.isin(roots)].index)
+    if args.status:
+        print(filings.progress(folder, wanted))
+        return
+    if not args.figures:
+        try:
+            print(filings.collect(folder, 60 * args.hours, wanted, log=lambda x: print(f"{datetime.now():%H:%M}  {x}", flush=True)))
+        except KeyboardInterrupt:
+            print("\nstopped. Everything downloaded is saved; the same command goes on from here.")
+            return
+    print("reading the figures into results.csv (no network)", flush=True)
+    print(filings.figures(folder))
 
 
 def cmd_universe(argv: list[str]) -> None:
@@ -568,7 +579,9 @@ def cmd_slow(argv: list[str]) -> None:
     i.add_argument("--reuse", action="store_true", help="tabulate the saved runs again")
     i.set_defaults(run=cmd_improve)
     f = sub.add_parser("filings", help="collect NSE's quarterly results for value and profit growth; stop and restart as you like")
-    f.add_argument("--hours", type=float, default=8.0)
+    f.add_argument("--hours", type=float, default=12.0, help="stop after this long; it stops by itself when everything is here")
+    f.add_argument("--status", action="store_true", help="how much is here, without downloading")
+    f.add_argument("--figures", action="store_true", help="only read the saved originals into results.csv again")
     f.set_defaults(run=cmd_filings)
     sub.add_parser("deals", help="save NSE's bulk and block deals of the latest session").set_defaults(run=cmd_deals)
     sub.add_parser("try", help="backtest the current settings and compare with earlier tries").set_defaults(run=cmd_try)

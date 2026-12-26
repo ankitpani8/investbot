@@ -1,0 +1,81 @@
+market,symbol,why
+AU,AFI.AX,listed fund
+AU,ALI.AX,listed fund
+AU,ARG.AX,listed fund
+AU,AUI.AX,listed fund
+AU,BKI.AX,listed fund
+AU,CIN.AX,listed fund
+AU,DJW.AX,listed fund
+AU,FGG.AX,listed fund
+AU,FGX.AX,listed fund
+AU,GCI.AX,listed fund
+AU,HM1.AX,listed fund
+AU,MA1.AX,listed fund
+AU,MFF.AX,listed fund
+AU,MIR.AX,listed fund
+AU,MOT.AX,listed fund
+AU,MXT.AX,listed fund
+AU,PCI.AX,listed fund
+AU,PIC.AX,listed fund
+AU,PL8.AX,listed fund
+CA,BK.TO,listed fund
+CA,CGI.TO,listed fund
+CA,CYB.TO,listed fund
+CA,DFN.TO,listed fund
+CA,FFN.TO,listed fund
+CA,LBS.TO,listed fund
+CA,U-U.TO,listed fund
+CA,U-UN.TO,listed fund
+GB,AAEV.L,listed fund
+GB,AAS.L,listed fund
+GB,AATG.L,listed fund
+GB,ARR.L,listed fund
+GB,ATR.L,listed fund
+GB,BSV.L,listed fund
+GB,CLDN.L,listed fund
+GB,CYN.L,listed fund
+GB,GCP.L,listed fund
+GB,GSF.L,listed fund
+GB,HHI.L,listed fund
+GB,HICL.L,listed fund
+GB,IBT.L,listed fund
+GB,INPP.L,listed fund
+GB,JMGI.L,listed fund
+GB,LWDB.L,listed fund
+GB,LWI.L,listed fund
+GB,NAS.L,listed fund
+GB,PCT.L,listed fund
+GB,PIN.L,listed fund
+GB,PNL.L,listed fund
+GB,RCP.L,listed fund
+GB,UEM.L,listed fund
+GB,UKW.L,listed fund
+FR,LTA.PA,listed fund
+SE,SVOL-A.ST,listed fund
+SE,ORES.ST,listed fund
+US,ARCC,listed fund
+CA,BPO-PY.TO,preference share
+CA,PWF-PA.TO,preference share
+CA,TA-PH.TO,preference share
+SE,HEIM-PREF.ST,preference share
+SE,NAVIGO-PREF.ST,preference share
+SE,VOLO-PREF.ST,preference share
+US,C-PN,preference share
+US,CMS-PB,preference share
+US,CTA-PA,preference share
+US,CTA-PB,preference share
+US,EP-PC,preference share
+US,SF-PB,preference share
+US,WRB-PF,preference share
+US,WRB-PG,preference share
+US,WRB-PH,preference share
+KR,001527.KS,preference share
+JP,8421.T,preference share
+CA,CCL-A.TO,second share class
+CA,RCI-A.TO,second share class
+SE,ESSITY-A.ST,second share class
+SE,HUSQ-A.ST,second share class
+SE,SEB-C.ST,second share class
+SE,SCA-A.ST,second share class
+US,FOX,second share class
+US,LLYVA,second share class
